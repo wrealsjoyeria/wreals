@@ -347,15 +347,21 @@
 
                 <!-- Admin Login -->
                 <div id="admin-login-box" class="p-8 space-y-4">
-                    <p class="text-sm text-charcoal/80">Ingresa la clave de administrador </p>
+                    <p class="text-sm text-charcoal/80">Ingresa con el correo y la contraseña de tu cuenta en Firebase</p>
+                    <input type="email" id="admin-email-input" placeholder="Correo electrónico" class="w-full px-4 py-2.5 border border-cream-300 rounded-lg text-sm">
                     <input type="password" id="admin-pass-input" placeholder="Contraseña" class="w-full px-4 py-2.5 border border-cream-300 rounded-lg text-sm">
-                    <button onclick="verifyAdmin()" class="gold-btn text-white text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
+                    <button id="admin-login-btn" onclick="verifyAdmin()" class="gold-btn text-white text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
                         Ingresar al Panel
                     </button>
                 </div>
 
                 <!-- Admin Content -->
                 <div id="admin-content-box" class="hidden p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+                    <div class="flex justify-between items-center bg-cream-50 px-4 py-2.5 rounded-lg border border-cream-200 text-xs">
+                        <span class="text-charcoal/75">Sesión activa: <strong id="admin-active-email"></strong></span>
+                        <button onclick="logoutAdmin()" class="text-red-600 hover:underline font-semibold">Cerrar Sesión</button>
+                    </div>
+
                     <!-- Store Settings -->
                     <div class="bg-cream-50 p-4 rounded-xl border border-cream-200 space-y-4">
                         <h4 class="font-bold text-sm uppercase tracking-wider text-gold-700">Configuración General de la Tienda</h4>
@@ -414,7 +420,24 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZyACcc9mTBD2hQJTvxHqr5A2gDVWQ8Nk",
+            authDomain: "wreals-joyeria.firebaseapp.com",
+            projectId: "wreals-joyeria",
+            storageBucket: "wreals-joyeria.firebasestorage.app",
+            messagingSenderId: "1060291393266",
+            appId: "1:1060291393266:web:5b618848e5f87217d4826b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
         // Default Store State
         const defaultSettings = {
             whatsapp: "573000000000",
@@ -424,57 +447,65 @@
 
         const defaultProducts = [
             {
-                id: 1,
+                id: "1",
                 name: "Cadena Tejido Cubano 18K",
                 category: "Cadenas",
                 price: 165000,
                 desc: "60 cm de largo • 5 mm • Broche de seguridad",
-                img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80"
+                img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+                order: 1
             },
             {
-                id: 2,
+                id: "2",
                 name: "Pulsera Eslabón Cartier",
                 category: "Pulseras",
                 price: 125000,
                 desc: "21 cm • Acabado espejo oro 18K",
-                img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"
+                img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
+                order: 2
             },
             {
-                id: 3,
+                id: "3",
                 name: "Anillo Sello Imperial",
                 category: "Anillos",
                 price: 98000,
                 desc: "Tallas 7 a 10 • Piedra circonia suiza",
-                img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80"
+                img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80",
+                order: 3
             },
             {
-                id: 4,
+                id: "4",
                 name: "Topos Esfera Lisa 18K",
                 category: "Aretes",
                 price: 65000,
                 desc: "8 mm • Poste antialérgico certificado",
-                img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80"
+                img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
+                order: 4
             },
             {
-                id: 5,
+                id: "5",
                 name: "Dije Cruz Biselada + Cadena",
                 category: "Dijes",
                 price: 155000,
                 desc: "Incluye cadena singapur 50 cm",
-                img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80"
+                img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80",
+                order: 5
             },
             {
-                id: 6,
+                id: "6",
                 name: "Cadena Tejido Chino 18K",
                 category: "Cadenas",
                 price: 145000,
                 desc: "55 cm • Clásico elegante 30 micras",
-                img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80"
+                img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",
+                order: 6
             }
         ];
 
-        let settings = JSON.parse(localStorage.getItem('wreals_settings')) || defaultSettings;
-        let products = JSON.parse(localStorage.getItem('wreals_products')) || defaultProducts;
+        let settings = { ...defaultSettings };
+        let products = [...defaultProducts];
+        let hasCloudProducts = false;
+        let currentUser = null;
         let cart = JSON.parse(localStorage.getItem('wreals_cart')) || [];
         let selectedCategory = "Todos";
         let comboSelection = [];
@@ -510,11 +541,11 @@
             `).join('');
         }
 
-        function filterCategory(cat) {
+        window.filterCategory = function(cat) {
             selectedCategory = cat;
             renderCategories();
             renderProducts();
-        }
+        };
 
         function renderProducts() {
             const grid = document.getElementById('products-grid');
@@ -537,7 +568,7 @@
                         </div>
                         <div class="pt-2 border-t border-cream-100 flex items-center justify-between">
                             <span class="text-base font-bold text-gold-700">${formatCOP(prod.price)}</span>
-                            <button onclick="addToCart(${prod.id})" class="gold-btn text-white text-[11px] uppercase tracking-wider font-semibold px-4 py-2.5 rounded-full">
+                            <button onclick="addToCart('${prod.id}')" class="gold-btn text-white text-[11px] uppercase tracking-wider font-semibold px-4 py-2.5 rounded-full">
                                 + Agregar
                             </button>
                         </div>
@@ -552,7 +583,7 @@
             list.innerHTML = products.map(prod => {
                 const isSelected = comboSelection.includes(prod.id);
                 return `
-                    <div onclick="toggleComboItem(${prod.id})"
+                    <div onclick="toggleComboItem('${prod.id}')"
                         class="cursor-pointer bg-white p-3.5 rounded-xl border transition flex items-center gap-3.5 ${
                             isSelected ? 'border-gold-500 ring-2 ring-gold-400/30 bg-cream-50' : 'border-cream-200 hover:border-gold-400'
                         }">
@@ -572,14 +603,14 @@
             updateComboSummary();
         }
 
-        function toggleComboItem(id) {
+        window.toggleComboItem = function(id) {
             if (comboSelection.includes(id)) {
                 comboSelection = comboSelection.filter(item => item !== id);
             } else {
                 comboSelection.push(id);
             }
             renderComboBuilder();
-        }
+        };
 
         function updateComboSummary() {
             const container = document.getElementById('selected-combo-list');
@@ -609,7 +640,7 @@
             document.getElementById('combo-total').textContent = formatCOP(total);
         }
 
-        function addComboToCart() {
+        window.addComboToCart = function() {
             if (comboSelection.length < 2) {
                 alert("Selecciona al menos 2 joyas para armar tu combo con descuento.");
                 return;
@@ -620,7 +651,7 @@
             const names = selectedProds.map(p => p.name).join(" + ");
 
             cart.push({
-                id: Date.now(),
+                id: String(Date.now()),
                 name: `Combo Personalizado (${names})`,
                 price: total,
                 qty: 1,
@@ -630,13 +661,13 @@
             comboSelection = [];
             renderComboBuilder();
             toggleCart();
-        }
+        };
 
         // Cart Logic
-        function addToCart(id) {
-            const prod = products.find(p => p.id === id);
+        window.addToCart = function(id) {
+            const prod = products.find(p => String(p.id) === String(id));
             if (!prod) return;
-            const existing = cart.find(item => item.id === id);
+            const existing = cart.find(item => String(item.id) === String(id));
             if (existing) {
                 existing.qty += 1;
             } else {
@@ -644,17 +675,17 @@
             }
             saveCart();
             toggleCart();
-        }
+        };
 
-        function updateQty(id, delta) {
-            const item = cart.find(i => i.id === id);
+        window.updateQty = function(id, delta) {
+            const item = cart.find(i => String(i.id) === String(id));
             if (!item) return;
             item.qty += delta;
             if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== id);
+                cart = cart.filter(i => String(i.id) !== String(id));
             }
             saveCart();
-        }
+        };
 
         function saveCart() {
             localStorage.setItem('wreals_cart', JSON.stringify(cart));
@@ -687,9 +718,9 @@
                         <h4 class="font-semibold text-xs text-charcoal">${item.name}</h4>
                         <p class="text-xs font-bold text-gold-700 mt-1">${formatCOP(item.price)}</p>
                         <div class="flex items-center gap-2 mt-2">
-                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">-</button>
+                            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">-</button>
                             <span class="text-xs font-semibold">${item.qty}</span>
-                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">+</button>
+                            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">+</button>
                         </div>
                     </div>
                 </div>
@@ -699,11 +730,11 @@
             totalEl.textContent = formatCOP(total);
         }
 
-        function toggleCart() {
+        window.toggleCart = function() {
             document.getElementById('cart-drawer').classList.toggle('hidden');
-        }
+        };
 
-        function checkoutWhatsApp() {
+        window.checkoutWhatsApp = function() {
             if (cart.length === 0) {
                 alert("Agrega productos al carrito antes de finalizar el pedido.");
                 return;
@@ -726,50 +757,105 @@
 
             const phone = settings.whatsapp.replace(/\D/g, '');
             window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-        }
+        };
 
-        function contactWholesale() {
+        window.contactWholesale = function() {
             const phone = settings.whatsapp.replace(/\D/g, '');
             const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Estoy interesado(a) en recibir el catálogo y precios para compras al por mayor.");
             window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
-        }
+        };
 
-        function openDirectWhatsApp() {
+        window.openDirectWhatsApp = function() {
             const phone = settings.whatsapp.replace(/\D/g, '');
             const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K.");
             window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
-        }
+        };
 
-        // Admin Panel Functions
-        function openAdminModal() {
+        // Admin Panel Functions (Firebase Auth + Firestore)
+        window.openAdminModal = function() {
             document.getElementById('admin-modal').classList.remove('hidden');
-        }
+            updateAdminModalView();
+        };
 
-        function closeAdminModal() {
+        window.closeAdminModal = function() {
             document.getElementById('admin-modal').classList.add('hidden');
-        }
+        };
 
-        function verifyAdmin() {
-            const pass = document.getElementById('admin-pass-input').value;
-            if (pass === 'Sebastian1022929986.Giam') {
-                document.getElementById('admin-login-box').classList.add('hidden');
-                document.getElementById('admin-content-box').classList.remove('hidden');
+        function updateAdminModalView() {
+            const loginBox = document.getElementById('admin-login-box');
+            const contentBox = document.getElementById('admin-content-box');
+            if (currentUser) {
+                loginBox.classList.add('hidden');
+                contentBox.classList.remove('hidden');
+                document.getElementById('admin-active-email').textContent = currentUser.email;
                 renderAdminProducts();
             } else {
-                alert("Contraseña incorrecta.");
+                loginBox.classList.remove('hidden');
+                contentBox.classList.add('hidden');
             }
         }
 
-        function saveStoreSettings() {
-            settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim() || defaultSettings.whatsapp;
-            settings.location = document.getElementById('cfg-location').value.trim() || defaultSettings.location;
-            settings.banner = document.getElementById('cfg-banner').value.trim() || defaultSettings.banner;
-            localStorage.setItem('wreals_settings', JSON.stringify(settings));
-            applySettings();
-            alert("Configuración guardada correctamente.");
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            updateAdminModalView();
+        });
+
+        window.verifyAdmin = async function() {
+            const email = document.getElementById('admin-email-input').value.trim();
+            const pass = document.getElementById('admin-pass-input').value;
+            const btn = document.getElementById('admin-login-btn');
+
+            if (!email || !pass) {
+                alert("Ingresa tu correo y contraseña de Firebase.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Verificando...";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                document.getElementById('admin-pass-input').value = "";
+            } catch (err) {
+                alert("Correo o contraseña incorrectos.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Ingresar al Panel";
+            }
+        };
+
+        window.logoutAdmin = async function() {
+            await signOut(auth);
+        };
+
+        function requireAuth() {
+            if (!currentUser) {
+                alert("Debes iniciar sesión como administrador para guardar cambios.");
+                updateAdminModalView();
+                return false;
+            }
+            return true;
         }
 
-        function addProduct() {
+        window.saveStoreSettings = async function() {
+            if (!requireAuth()) return;
+            const updated = {
+                whatsapp: document.getElementById('cfg-whatsapp').value.trim() || defaultSettings.whatsapp,
+                location: document.getElementById('cfg-location').value.trim() || defaultSettings.location,
+                banner: document.getElementById('cfg-banner').value.trim() || defaultSettings.banner
+            };
+            try {
+                await setDoc(doc(db, 'settings', 'store'), updated);
+                settings = updated;
+                applySettings();
+                alert("Configuración guardada correctamente.");
+            } catch (err) {
+                alert("Error al guardar configuración: " + err.message);
+            }
+        };
+
+        window.addProduct = async function() {
+            if (!requireAuth()) return;
             const name = document.getElementById('new-prod-name').value.trim();
             const category = document.getElementById('new-prod-cat').value;
             const price = parseInt(document.getElementById('new-prod-price').value);
@@ -781,35 +867,36 @@
                 return;
             }
 
-            products.push({
-                id: Date.now(),
+            const newId = String(Date.now());
+            const newProd = {
+                id: newId,
                 name,
                 category,
                 price,
                 desc,
-                img
-            });
+                img,
+                order: Date.now()
+            };
 
-            localStorage.setItem('wreals_products', JSON.stringify(products));
-            renderCategories();
-            renderProducts();
-            renderComboBuilder();
-            renderAdminProducts();
+            try {
+                await setDoc(doc(db, 'products', newId), newProd);
+                document.getElementById('new-prod-name').value = "";
+                document.getElementById('new-prod-price').value = "";
+                document.getElementById('new-prod-img').value = "";
+                document.getElementById('new-prod-desc').value = "";
+            } catch (err) {
+                alert("Error al agregar producto: " + err.message);
+            }
+        };
 
-            document.getElementById('new-prod-name').value = "";
-            document.getElementById('new-prod-price').value = "";
-            document.getElementById('new-prod-img').value = "";
-            document.getElementById('new-prod-desc').value = "";
-        }
-
-        function deleteProduct(id) {
-            products = products.filter(p => p.id !== id);
-            localStorage.setItem('wreals_products', JSON.stringify(products));
-            renderCategories();
-            renderProducts();
-            renderComboBuilder();
-            renderAdminProducts();
-        }
+        window.deleteProduct = async function(id) {
+            if (!requireAuth()) return;
+            try {
+                await deleteDoc(doc(db, 'products', String(id)));
+            } catch (err) {
+                alert("Error al eliminar producto: " + err.message);
+            }
+        };
 
         function renderAdminProducts() {
             const list = document.getElementById('admin-products-list');
@@ -819,23 +906,57 @@
                         <span class="font-bold text-charcoal">${p.name}</span>
                         <span class="text-charcoal/60 ml-2">(${p.category} • ${formatCOP(p.price)})</span>
                     </div>
-                    <button onclick="deleteProduct(${p.id})" class="text-red-600 hover:text-red-800 font-semibold">
+                    <button onclick="deleteProduct('${p.id}')" class="text-red-600 hover:text-red-800 font-semibold">
                         Eliminar
                     </button>
                 </div>
             `).join('');
         }
 
-        function resetDemoData() {
+        window.resetDemoData = async function() {
+            if (!requireAuth()) return;
             if (confirm("¿Restaurar los productos originales de fábrica?")) {
-                products = [...defaultProducts];
-                localStorage.setItem('wreals_products', JSON.stringify(products));
-                renderCategories();
-                renderProducts();
-                renderComboBuilder();
-                renderAdminProducts();
+                try {
+                    const batch = writeBatch(db);
+                    products.forEach(p => {
+                        batch.delete(doc(db, 'products', String(p.id)));
+                    });
+                    defaultProducts.forEach(p => {
+                        batch.set(doc(db, 'products', String(p.id)), p);
+                    });
+                    await batch.commit();
+                } catch (err) {
+                    alert("Error al restaurar catálogo: " + err.message);
+                }
             }
-        }
+        };
+
+        // Realtime Firestore Listeners
+        onSnapshot(doc(db, 'settings', 'store'), (snap) => {
+            if (snap.exists()) {
+                settings = { ...defaultSettings, ...snap.data() };
+            } else {
+                settings = { ...defaultSettings };
+            }
+            applySettings();
+        });
+
+        onSnapshot(query(collection(db, 'products')), (snap) => {
+            if (!snap.empty) {
+                hasCloudProducts = true;
+                products = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (a.order ?? 999999) - (b.order ?? 999999));
+            } else if (!hasCloudProducts) {
+                products = [...defaultProducts];
+            } else {
+                products = [];
+            }
+            renderCategories();
+            renderProducts();
+            renderComboBuilder();
+            if (currentUser) renderAdminProducts();
+        });
 
         // Initialize
         applySettings();
