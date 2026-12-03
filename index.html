@@ -347,7 +347,7 @@
 
                 <!-- Admin Login -->
                 <div id="admin-login-box" class="p-8 space-y-4">
-                    <p class="text-sm text-charcoal/80">Ingresa la clave de administrador (por defecto: <code class="bg-cream-100 px-2 py-0.5 rounded font-bold">wreals2026</code>):</p>
+                    <p class="text-sm text-charcoal/80">Ingresa la clave de administrador </p>
                     <input type="password" id="admin-pass-input" placeholder="Contraseña" class="w-full px-4 py-2.5 border border-cream-300 rounded-lg text-sm">
                     <button onclick="verifyAdmin()" class="gold-btn text-white text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
                         Ingresar al Panel
@@ -751,7 +751,7 @@
 
         function verifyAdmin() {
             const pass = document.getElementById('admin-pass-input').value;
-            if (pass === 'wreals2026') {
+            if (pass === 'Sebastian1022929986.Giam') {
                 document.getElementById('admin-login-box').classList.add('hidden');
                 document.getElementById('admin-content-box').classList.remove('hidden');
                 renderAdminProducts();
