@@ -7,26 +7,30 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        ivory: {
+                        cream: {
                             50: '#FFFFFF',
-                            100: '#FAF8F5',
-                            200: '#F2EDE4',
-                            300: '#E5DDD0',
+                            100: '#FAF7F2',
+                            200: '#F2ECE1',
+                            300: '#E5DCCB',
                         },
                         gold: {
-                            400: '#C9A86A',
-                            500: '#B5924C',
-                            600: '#967638',
-                            700: '#755A27',
+                            400: '#D4AF37',
+                            500: '#C59B27',
+                            600: '#A67C1E',
+                            700: '#7D5B12',
                         },
-                        obsidian: '#141414',
+                        wine: {
+                            600: '#7E1D2C',
+                            700: '#5C121E',
+                        },
+                        charcoal: '#191817',
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -39,410 +43,588 @@
     <style>
         body {
             background-color: #FFFFFF;
-            color: #141414;
+            color: #191817;
             font-family: 'Montserrat', sans-serif;
-            letter-spacing: 0.01em;
+            overflow-x: hidden;
         }
         .font-editorial {
             font-family: 'Cormorant Garamond', Georgia, serif;
         }
-        .luxury-btn {
-            background-color: #141414;
+        .announcement-bar {
+            background: linear-gradient(90deg, #5C121E 0%, #8E5B1E 50%, #5C121E 100%);
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #C59B27 0%, #D4AF37 100%);
             color: #FFFFFF;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.25s ease;
         }
-        .luxury-btn:hover {
-            background-color: #967638;
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #A67C1E 0%, #C59B27 100%);
         }
-        .gold-accent-btn {
-            background: linear-gradient(135deg, #B5924C 0%, #C9A86A 100%);
+        .dark-btn {
+            background-color: #191817;
             color: #FFFFFF;
-            transition: all 0.35s ease;
+            transition: all 0.25s ease;
         }
-        .gold-accent-btn:hover {
-            background: linear-gradient(135deg, #967638 0%, #B5924C 100%);
+        .dark-btn:hover {
+            background-color: #7E1D2C;
         }
-        ::-webkit-scrollbar {
-            width: 6px;
+        .card-editorial {
+            box-shadow: 0 8px 24px -10px rgba(25, 24, 23, 0.08);
         }
-        ::-webkit-scrollbar-track {
-            background: #FAF8F5;
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #C9A86A;
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
 <body class="antialiased selection:bg-gold-500 selection:text-white">
 
-    <!-- Barra Superior Minimalista -->
-    <div id="top-banner" class="bg-obsidian text-white text-[11px] tracking-[0.22em] uppercase py-2.5 px-4 text-center font-normal">
-        Oro Laminado 18K • 30 Micras de Espesor • Garantía Certificada y Envíos a Toda Colombia
-    </div>
+    <!-- Encabezado Principal -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Botón menú móvil -->
+                <button onclick="toggleMobileMenu(true)" aria-label="Abrir menú" class="lg:hidden p-2 -ml-2 text-charcoal hover:text-wine-600 transition">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
 
-    <!-- Navegación Editorial -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-ivory-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Menú Izquierdo (Desktop) -->
-                <nav class="hidden lg:flex items-center space-x-8 text-[11px] uppercase tracking-[0.22em] font-medium text-obsidian/80">
-                    <a href="#colecciones" class="hover:text-gold-600 transition">Colecciones</a>
-                    <a href="#catalogo" class="hover:text-gold-600 transition">Catálogo</a>
-                    <a href="#combos" class="hover:text-gold-600 transition">Arma tu Combo</a>
-                </nav>
-
-                <!-- Logo Central -->
-                <a href="#" class="flex flex-col items-center text-center group">
-                    <span id="brand-name-nav" class="font-editorial text-2xl sm:text-3xl font-semibold tracking-[0.28em] text-obsidian uppercase leading-none">
-                        W REALS
-                    </span>
-                    <span class="text-[9px] tracking-[0.42em] text-gold-600 uppercase font-medium mt-1">
-                        Joyería 18K
-                    </span>
+                <!-- Marca -->
+                <a href="#" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500 bg-cream-100 flex items-center justify-center text-wine-700 font-editorial italic font-bold text-xl">
+                        W
+                    </div>
+                    <div class="leading-none">
+                        <span id="brand-name-nav" class="font-editorial italic text-xl sm:text-2xl font-semibold text-wine-700 block">W Reals</span>
+                        <span class="text-[9px] uppercase tracking-[0.28em] text-charcoal/65 font-semibold">Joyería 18K</span>
+                    </div>
                 </a>
 
-                <!-- Menú Derecho + Acciones -->
-                <div class="flex items-center space-x-5 sm:space-x-7">
-                    <nav class="hidden lg:flex items-center space-x-8 text-[11px] uppercase tracking-[0.22em] font-medium text-obsidian/80">
-                        <a href="#calidad" class="hover:text-gold-600 transition">Calidad 18K</a>
-                        <a href="#mayoristas" class="hover:text-gold-600 transition">Mayoristas</a>
-                    </nav>
+                <!-- Navegación Desktop -->
+                <nav class="hidden lg:flex items-center gap-8 text-[11px] uppercase tracking-[0.2em] font-medium text-charcoal/80">
+                    <a href="#vitrina" class="hover:text-wine-600 transition">Inicio</a>
+                    <a href="#categorias-circulares" class="hover:text-wine-600 transition">Colecciones</a>
+                    <a href="#vitrina" class="hover:text-wine-600 transition">Catálogo</a>
+                    <a href="#combos" class="hover:text-wine-600 transition">Combos</a>
+                    <a href="#calidad" class="hover:text-wine-600 transition">Calidad 18K</a>
+                    <a href="#mayoristas" class="hover:text-wine-600 transition">Mayoristas</a>
+                    <a href="#asesores-contacto" class="hover:text-wine-600 transition">Contacto</a>
+                </nav>
 
-                    <div class="flex items-center space-x-2 sm:space-x-3">
-                        <button onclick="openAdminModal()" title="Panel Administrador" class="p-2 text-obsidian/55 hover:text-gold-600 transition">
-                            <i class="fa-solid fa-gear text-base"></i>
-                        </button>
-                        <button onclick="toggleCart()" aria-label="Abrir bolsa" class="relative p-2 text-obsidian hover:text-gold-600 transition">
-                            <i class="fa-solid fa-bag-shopping text-lg"></i>
-                            <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-obsidian text-white text-[9px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-                        </button>
-                    </div>
+                <!-- Acciones Derecha -->
+                <div class="flex items-center gap-1.5 sm:gap-3">
+                    <button onclick="toggleSearchBar()" aria-label="Buscar joya" class="p-2 text-charcoal/75 hover:text-wine-600 transition">
+                        <i class="fa-solid fa-magnifying-glass text-sm sm:text-base"></i>
+                    </button>
+                    <button onclick="openAdminModal()" title="Panel Administrador" class="p-2 text-charcoal/60 hover:text-gold-700 transition">
+                        <i class="fa-solid fa-gear text-sm sm:text-base"></i>
+                    </button>
+                    <button onclick="toggleCart(true)" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-cream-300 bg-cream-100 hover:border-gold-500 text-charcoal text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition">
+                        <i class="fa-solid fa-bag-shopping text-wine-600"></i>
+                        <span class="hidden sm:inline">Carrito</span>
+                        <span id="cart-count" class="bg-wine-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
                 </div>
             </div>
+
+            <!-- Barra de Búsqueda Desplegable -->
+            <div id="search-bar-box" class="hidden pb-4 pt-1 border-t border-cream-200">
+                <div class="relative max-w-xl mx-auto">
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar cadena, pulsera, anillo, topo, dije..." class="w-full pl-4 pr-10 py-2.5 text-xs sm:text-sm bg-cream-100 border border-cream-300 rounded-full focus:outline-none focus:border-gold-500">
+                    <button onclick="clearSearch()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal/50 hover:text-charcoal text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cintillo Superior con Rotación -->
+        <div class="announcement-bar text-white text-[10px] sm:text-xs uppercase tracking-[0.2em] py-2 px-4 text-center font-medium">
+            <span id="top-banner">Envíos Nacionales e Internacionales • Oro Laminado 18K (30 Micras) • Garantía Certificada</span>
         </div>
     </header>
 
-    <!-- Portada Editorial (Hero) -->
-    <section class="relative bg-ivory-100 border-b border-ivory-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 md:py-20 lg:py-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div class="lg:col-span-5 space-y-6 text-center lg:text-left order-2 lg:order-1">
-                <p class="text-[11px] uppercase tracking-[0.3em] text-gold-600 font-medium">
-                    Alta Joyería en Oro Laminado
-                </p>
-                <h1 id="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-medium text-obsidian leading-[1.1]">
-                    El brillo eterno del <span class="italic text-gold-600">Oro 18K</span> en cada detalle.
-                </h1>
-                <p id="hero-subtitle" class="text-obsidian/70 text-xs sm:text-sm leading-relaxed font-light max-w-md mx-auto lg:mx-0">
-                    Piezas exclusivas fabricadas con núcleo hipoalergénico y recubrimiento de 30 micras en oro laminado de 18 quilates. Resistentes al agua, sudor y uso diario.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start pt-2">
-                    <a href="#catalogo" class="luxury-btn text-[11px] uppercase tracking-[0.22em] font-medium px-8 py-4 text-center">
-                        Ver Colección
-                    </a>
-                    <a href="#combos" class="border border-obsidian/30 text-obsidian hover:border-obsidian text-[11px] uppercase tracking-[0.22em] font-medium px-8 py-4 text-center transition">
-                        Armar Combo
-                    </a>
-                </div>
-            </div>
-
-            <div class="lg:col-span-7 order-1 lg:order-2">
-                <div class="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-ivory-200">
-                    <img id="hero-image" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1400&q=85" alt="W Reals Joyería Oro Laminado 18K" class="w-full h-full object-cover">
-                    <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-white/95 backdrop-blur-xs px-5 py-3.5 border border-ivory-200">
-                        <p class="text-[10px] uppercase tracking-[0.25em] text-gold-600 font-semibold">30 Micras • Oro 18K</p>
-                        <p class="font-editorial text-base text-obsidian mt-0.5">Garantía escrita de color y brillo</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Barra de Confianza -->
-    <section class="border-b border-ivory-200 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div class="space-y-1">
-                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-obsidian">Oro Laminado 18K</p>
-                <p class="text-[11px] text-obsidian/60 font-light">30 micras de recubrimiento real</p>
-            </div>
-            <div class="space-y-1">
-                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-obsidian">Garantía Escrita</p>
-                <p class="text-[11px] text-obsidian/60 font-light">Respaldo directo en cada pieza</p>
-            </div>
-            <div class="space-y-1">
-                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-obsidian">Resistente al Agua</p>
-                <p class="text-[11px] text-obsidian/60 font-light">Uso diario sin perder tono</p>
-            </div>
-            <div class="space-y-1">
-                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-obsidian">Envíos Nacionales</p>
-                <p class="text-[11px] text-obsidian/60 font-light">Despachos seguros a toda Colombia</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vitrinas por Categoría Visual (Estilo Editorial) -->
-    <section id="colecciones" class="max-w-7xl mx-auto px-4 sm:px-8 pt-20 pb-10">
-        <div class="text-center max-w-xl mx-auto mb-12">
-            <p class="text-[10px] uppercase tracking-[0.3em] text-gold-600 font-semibold">Curaduría W Reals</p>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-obsidian mt-2">Explora por Categoría</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <a href="#catalogo" onclick="filterCategory('Cadenas')" class="group relative aspect-[4/5] overflow-hidden bg-ivory-100 block">
-                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80" alt="Cadenas Oro Laminado 18K" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
-                <div class="absolute bottom-6 left-6 right-6 text-white">
-                    <p class="text-[10px] uppercase tracking-[0.28em] text-white/80">Tejidos Clásicos</p>
-                    <h3 class="font-editorial text-3xl font-medium mt-1">Cadenas & Dijes</h3>
-                    <span class="inline-block mt-3 text-[10px] uppercase tracking-[0.25em] border-b border-white pb-1">Descubrir</span>
-                </div>
-            </a>
-
-            <a href="#catalogo" onclick="filterCategory('Pulseras')" class="group relative aspect-[4/5] overflow-hidden bg-ivory-100 block">
-                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80" alt="Pulseras Oro Laminado 18K" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
-                <div class="absolute bottom-6 left-6 right-6 text-white">
-                    <p class="text-[10px] uppercase tracking-[0.28em] text-white/80">Acabado Espejo</p>
-                    <h3 class="font-editorial text-3xl font-medium mt-1">Pulseras & Esclavas</h3>
-                    <span class="inline-block mt-3 text-[10px] uppercase tracking-[0.25em] border-b border-white pb-1">Descubrir</span>
-                </div>
-            </a>
-
-            <a href="#catalogo" onclick="filterCategory('Anillos')" class="group relative aspect-[4/5] overflow-hidden bg-ivory-100 block">
-                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80" alt="Anillos y Aretes Oro Laminado 18K" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
-                <div class="absolute bottom-6 left-6 right-6 text-white">
-                    <p class="text-[10px] uppercase tracking-[0.28em] text-white/80">Detalles Únicos</p>
-                    <h3 class="font-editorial text-3xl font-medium mt-1">Anillos & Aretes</h3>
-                    <span class="inline-block mt-3 text-[10px] uppercase tracking-[0.25em] border-b border-white pb-1">Descubrir</span>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- Catálogo Completo -->
-    <section id="catalogo" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-ivory-200 pb-6 mb-12">
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden">
+        <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-black/50"></div>
+        <div class="relative w-72 max-w-[82vw] h-full bg-white p-6 flex flex-col justify-between shadow-2xl">
             <div>
-                <p class="text-[10px] uppercase tracking-[0.3em] text-gold-600 font-semibold">Colección Disponible</p>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-obsidian mt-1">Nuestras Joyas 18K</h2>
+                <div class="flex items-center justify-between pb-5 border-b border-cream-200">
+                    <span class="font-editorial italic text-2xl font-semibold text-wine-700">W Reals</span>
+                    <button onclick="toggleMobileMenu(false)" class="p-1 text-charcoal/60 text-xl">&times;</button>
+                </div>
+                <nav class="mt-6 flex flex-col space-y-4 text-xs uppercase tracking-[0.2em] font-medium text-charcoal">
+                    <a href="#vitrina" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Vitrina / Catálogo</a>
+                    <a href="#categorias-circulares" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Categorías</a>
+                    <a href="#combos" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Arma tu Combo</a>
+                    <a href="#calidad" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Por qué Oro Laminado 18K</a>
+                    <a href="#mayoristas" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Mayoristas</a>
+                    <a href="#asesores-contacto" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Asesores WhatsApp</a>
+                </nav>
             </div>
+            <button onclick="toggleMobileMenu(false); openAdminModal();" class="w-full py-3 rounded-full border border-cream-300 text-[11px] uppercase tracking-widest font-semibold text-charcoal/80">
+                <i class="fa-solid fa-gear mr-1.5 text-gold-700"></i> Panel Administrador
+            </button>
+        </div>
+    </div>
 
-            <!-- Filtros Minimalistas -->
-            <div id="category-filters" class="flex flex-wrap gap-2 sm:gap-5">
+    <!-- Portada Editorial Compacta -->
+    <section class="bg-cream-100 border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 grid md:grid-cols-12 gap-6 sm:gap-10 items-center">
+            <div class="md:col-span-6 space-y-4 text-center md:text-left">
+                <p class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-wine-700 font-semibold">
+                    Oro Laminado 18K • 30 Micras
+                </p>
+                <h1 id="hero-title" class="font-editorial text-3xl sm:text-5xl font-semibold text-charcoal leading-[1.12]">
+                    El brillo del <span class="italic text-gold-700">Oro 18K</span> con respaldo real en cada pieza
+                </h1>
+                <p id="hero-subtitle" class="text-xs sm:text-sm text-charcoal/75 leading-relaxed max-w-lg mx-auto md:mx-0">
+                    Joyas diseñadas para el uso diario, con envíos nacionales e internacionales, atención directa por WhatsApp y opciones al detal y al por mayor.
+                </p>
+                <div class="flex flex-wrap gap-3 justify-center md:justify-start pt-1">
+                    <a href="#vitrina" class="gold-btn text-[11px] uppercase tracking-[0.2em] font-semibold px-6 py-3 rounded-full">
+                        Ver Vitrina
+                    </a>
+                    <a href="#combos" class="px-6 py-3 rounded-full border border-charcoal/25 bg-white hover:border-wine-600 text-[11px] uppercase tracking-[0.2em] font-semibold text-charcoal transition">
+                        Arma tu Combo
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-6">
+                <div class="aspect-[16/10] rounded-2xl overflow-hidden border border-cream-300 bg-white card-editorial">
+                    <img id="hero-image" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85" alt="Colección W Reals Joyería Oro Laminado 18K" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías Circulares -->
+    <section id="categorias-circulares" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
+        <div class="relative flex items-center">
+            <button onclick="scrollCategories(-1)" aria-label="Categorías anteriores" class="hidden sm:flex w-9 h-9 rounded-full border border-cream-300 bg-white hover:border-gold-500 items-center justify-center text-charcoal/75 shrink-0 mr-3 transition">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+
+            <div id="circular-categories-row" class="flex-1 flex gap-5 sm:gap-7 overflow-x-auto no-scrollbar py-2 justify-start md:justify-center">
                 <!-- Rendered by JS -->
             </div>
+
+            <button onclick="scrollCategories(1)" aria-label="Siguientes categorías" class="hidden sm:flex w-9 h-9 rounded-full border border-cream-300 bg-white hover:border-gold-500 items-center justify-center text-charcoal/75 shrink-0 ml-3 transition">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Barra de Confianza (4 Columnas) -->
+    <section class="bg-cream-100/80 border-y border-cream-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div class="space-y-1 px-2">
+                <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">30 micras</p>
+                <p class="text-xs font-semibold text-charcoal">Oro Laminado 18K</p>
+                <p class="text-[11px] text-charcoal/65">Alta adherencia y brillo duradero.</p>
+            </div>
+            <div class="space-y-1 px-2">
+                <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">Garantía</p>
+                <p class="text-xs font-semibold text-charcoal">Respaldo escrito</p>
+                <p class="text-[11px] text-charcoal/65">Cubre tono y calidad de la pieza.</p>
+            </div>
+            <div class="space-y-1 px-2">
+                <p id="trust-location-title" class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">Punto Físico</p>
+                <p class="text-xs font-semibold text-charcoal">Atención personalizada</p>
+                <p class="text-[11px] text-charcoal/65">Asesoría directa en cada compra.</p>
+            </div>
+            <div class="space-y-1 px-2">
+                <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">Envíos</p>
+                <p class="text-xs font-semibold text-charcoal">Nacionales e internacionales</p>
+                <p class="text-[11px] text-charcoal/65">Despachos seguros con seguimiento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vitrina con Filtros Rápidos y Categorías -->
+    <section id="vitrina" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Vitrina</h2>
+
+            <!-- Filtros Rápidos Estilo Referencia -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="setQuickFilter('all')" data-qf="all" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-charcoal text-white transition">
+                    <i class="fa-regular fa-star mr-1"></i> Todo el catálogo
+                </button>
+                <button onclick="setQuickFilter('bestseller')" data-qf="bestseller" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
+                    <i class="fa-solid fa-fire mr-1 text-wine-600"></i> Lo que más se vende
+                </button>
+                <button onclick="setQuickFilter('discount')" data-qf="discount" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
+                    <i class="fa-solid fa-tag mr-1 text-gold-700"></i> Con descuento
+                </button>
+                <button onclick="setQuickFilter('new')" data-qf="new" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
+                    <i class="fa-regular fa-clock mr-1 text-wine-600"></i> Lo nuevo
+                </button>
+            </div>
         </div>
 
-        <!-- Grilla de Productos -->
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+        <!-- Filtros por Categoría de Joya -->
+        <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-8">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Grilla de Joyas -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             <!-- Rendered by JS -->
         </div>
     </section>
 
     <!-- Arma tu Combo -->
-    <section id="combos" class="py-20 bg-ivory-100 border-y border-ivory-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-gold-600 font-semibold">Personaliza tu Conjunto</p>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-obsidian mt-2">Arma tu Combo con 10% de Descuento</h2>
-                <p class="text-xs sm:text-sm text-obsidian/70 font-light mt-3">
-                    Selecciona 2 o más joyas para crear tu combinación ideal y obtén automáticamente un <strong class="font-semibold text-obsidian">10% de descuento</strong> en el valor total del combo.
-                </p>
+    <section id="combos" class="py-16 bg-cream-100 border-y border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+                <div>
+                    <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Arma tu combo</h2>
+                    <p class="text-xs sm:text-sm text-charcoal/70 mt-1">
+                        Elige 2 o más piezas del catálogo y recibe automáticamente un <strong class="text-wine-700">10% de descuento</strong> en tu combo.
+                    </p>
+                </div>
             </div>
 
-            <div class="grid lg:grid-cols-3 gap-10 items-start">
-                <div class="lg:col-span-2 grid sm:grid-cols-2 gap-4" id="combo-items-list">
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div id="combo-items-list" class="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
                     <!-- Rendered by JS -->
                 </div>
 
-                <div class="bg-white p-7 border border-ivory-200 sticky top-28">
-                    <h3 class="font-editorial text-2xl font-medium text-obsidian border-b border-ivory-200 pb-3.5">Tu Combo Personalizado</h3>
-                    <div id="selected-combo-list" class="py-5 space-y-3 min-h-[120px] text-xs">
-                        <p class="text-obsidian/45 text-center py-6 font-light">Aún no has seleccionado joyas para tu combo.</p>
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-cream-300 card-editorial lg:sticky lg:top-28">
+                    <h3 class="font-editorial text-2xl font-semibold text-charcoal border-b border-cream-200 pb-3">Resumen de tu Combo</h3>
+                    <div id="selected-combo-list" class="py-4 space-y-2.5 min-h-[100px] text-xs">
+                        <p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas a la izquierda para armar tu combo.</p>
                     </div>
-                    <div class="border-t border-ivory-200 pt-4 space-y-2.5 text-xs">
-                        <div class="flex justify-between text-obsidian/70">
+                    <div class="border-t border-cream-200 pt-4 space-y-2 text-xs sm:text-sm">
+                        <div class="flex justify-between text-charcoal/70">
                             <span>Subtotal:</span>
                             <span id="combo-subtotal">$0</span>
                         </div>
-                        <div class="flex justify-between text-gold-700 font-medium">
+                        <div class="flex justify-between text-wine-700 font-semibold">
                             <span>Descuento Combo (10%):</span>
                             <span id="combo-discount">-$0</span>
                         </div>
-                        <div class="flex justify-between text-sm font-semibold text-obsidian pt-3 border-t border-ivory-200">
+                        <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-cream-200">
                             <span>Total Combo:</span>
-                            <span id="combo-total" class="text-obsidian">$0</span>
+                            <span id="combo-total" class="text-gold-700">$0</span>
                         </div>
                     </div>
-                    <button onclick="addComboToCart()" class="w-full mt-6 luxury-btn text-[11px] uppercase tracking-[0.22em] font-medium py-4">
-                        Agregar Combo a la Bolsa
+                    <button onclick="addComboToCart()" class="w-full mt-5 gold-btn text-xs uppercase tracking-widest font-semibold py-3.5 rounded-xl">
+                        Agregar Combo al Carrito
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Calidad 18K + Tabla Comparativa -->
-    <section id="calidad" class="py-20 max-w-7xl mx-auto px-4 sm:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-            <p class="text-[10px] uppercase tracking-[0.3em] text-gold-600 font-semibold">Excelencia Certificada</p>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-obsidian mt-2">¿Por qué elegir nuestro Oro Laminado 18K?</h2>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-ivory-100 p-8 border border-ivory-200 text-center space-y-3.5">
-                <div class="w-12 h-12 border border-gold-500/40 text-gold-600 flex items-center justify-center mx-auto text-lg">
-                    <i class="fa-solid fa-gem"></i>
-                </div>
-                <h3 class="font-editorial text-2xl font-medium">30 Micras de Oro 18K</h3>
-                <p class="text-xs text-obsidian/70 leading-relaxed font-light">
-                    A diferencia del baño tradicional, nuestras joyas cuentan con múltiples láminas de oro de 18 quilates fundidas a alta presión sobre una base antialérgica.
+    <!-- Comparativa: Oro Laminado 18K vs Baño de Oro vs Oro Macizo 18K -->
+    <section id="calidad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Columna Izquierda Explicativa -->
+            <div class="lg:col-span-4 space-y-4">
+                <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+                    ¿Por qué oro laminado 18K?
+                </h2>
+                <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                    Así se compara nuestro <strong>Oro Laminado 18K (30 micras)</strong> frente al <strong>Baño de Oro</strong> tradicional y al <strong>Oro Macizo 18K</strong>.
                 </p>
-            </div>
-
-            <div class="bg-ivory-100 p-8 border border-ivory-200 text-center space-y-3.5">
-                <div class="w-12 h-12 border border-gold-500/40 text-gold-600 flex items-center justify-center mx-auto text-lg">
-                    <i class="fa-solid fa-droplet"></i>
-                </div>
-                <h3 class="font-editorial text-2xl font-medium">Resistente al Agua y Sudor</h3>
-                <p class="text-xs text-obsidian/70 leading-relaxed font-light">
-                    Úsalas todos los días sin preocupación. Soportan agua dulce, piscina, sudor y lociones manteniendo su tonalidad idéntica al oro macizo italiano.
+                <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                    Es hipoalergénico, libre de níquel y plomo, y ofrece el tono dorado y la presencia de joyería fina a un precio mucho más accesible.
                 </p>
+                <a href="#asesores-contacto" class="inline-block text-xs font-semibold text-wine-700 underline underline-offset-4 hover:text-gold-700">
+                    Consultar condiciones de garantía
+                </a>
             </div>
 
-            <div class="bg-ivory-100 p-8 border border-ivory-200 text-center space-y-3.5">
-                <div class="w-12 h-12 border border-gold-500/40 text-gold-600 flex items-center justify-center mx-auto text-lg">
-                    <i class="fa-solid fa-award"></i>
+            <!-- Columna Derecha: Tabla Comparativa Visual -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-cream-300 card-editorial overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[580px] text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-cream-200">
+                                <th class="p-4 align-bottom">
+                                    <p class="font-editorial italic text-lg text-charcoal/80 font-normal">Cómo va el oro en cada caso</p>
+                                </th>
+                                <th class="p-4 text-center w-40">
+                                    <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-gold-700">
+                                        <i class="fa-solid fa-coins text-lg"></i>
+                                    </div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Oro Macizo 18K</p>
+                                    <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Oro en toda la pieza</p>
+                                </th>
+                                <th class="p-4 text-center w-48 bg-cream-100/90 border-x border-gold-400/50 relative">
+                                    <span class="inline-block bg-gold-500 text-white text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1.5">
+                                        Recomendado
+                                    </span>
+                                    <div class="w-12 h-12 rounded-full mx-auto mb-2 bg-white border-2 border-gold-500 flex items-center justify-center text-wine-700 shadow-xs">
+                                        <i class="fa-solid fa-layer-group text-lg"></i>
+                                    </div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-wine-700">Oro Laminado 18K</p>
+                                    <p class="text-[10px] text-charcoal/75 font-medium mt-0.5">30 micras de oro 18K</p>
+                                </th>
+                                <th class="p-4 text-center w-40">
+                                    <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-charcoal/60">
+                                        <i class="fa-solid fa-droplet text-base"></i>
+                                    </div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Baño de Oro</p>
+                                    <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Capa delgada superficial</p>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-cream-200 text-xs">
+                            <tr>
+                                <td class="p-4 font-semibold text-charcoal">
+                                    <i class="fa-solid fa-shield-halved text-gold-700 mr-2"></i>Durabilidad
+                                </td>
+                                <td class="p-4 text-center text-emerald-700 font-medium">
+                                    <i class="fa-solid fa-check mr-1"></i>Máxima
+                                </td>
+                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
+                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
+                                        <i class="fa-solid fa-check mr-1"></i>Alta para uso diario
+                                    </span>
+                                </td>
+                                <td class="p-4 text-center text-wine-600">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Baja
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-charcoal">
+                                    <i class="fa-solid fa-ruler-combined text-gold-700 mr-2"></i>Espesor
+                                </td>
+                                <td class="p-4 text-center text-emerald-700 font-medium">
+                                    <i class="fa-solid fa-check mr-1"></i>Todo en oro 18K
+                                </td>
+                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
+                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
+                                        <i class="fa-solid fa-check mr-1"></i>30 micras laminadas
+                                    </span>
+                                </td>
+                                <td class="p-4 text-center text-wine-600">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Micro-capa delgada
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-charcoal">
+                                    <i class="fa-regular fa-gem text-gold-700 mr-2"></i>Resistencia al desgaste
+                                </td>
+                                <td class="p-4 text-center text-emerald-700 font-medium">
+                                    <i class="fa-solid fa-check mr-1"></i>Total
+                                </td>
+                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
+                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
+                                        <i class="fa-solid fa-check mr-1"></i>Excelente
+                                    </span>
+                                </td>
+                                <td class="p-4 text-center text-wine-600">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Baja
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-charcoal">
+                                    <i class="fa-regular fa-eye text-gold-700 mr-2"></i>Apariencia
+                                </td>
+                                <td class="p-4 text-center text-emerald-700 font-medium">
+                                    <i class="fa-solid fa-check mr-1"></i>Oro 18K
+                                </td>
+                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
+                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
+                                        <i class="fa-solid fa-check mr-1"></i>Tono oro 18K real
+                                    </span>
+                                </td>
+                                <td class="p-4 text-center text-wine-600">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Se desgasta pronto
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-charcoal">
+                                    <i class="fa-solid fa-tag text-gold-700 mr-2"></i>Precio
+                                </td>
+                                <td class="p-4 text-center text-wine-600">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Muy alto
+                                </td>
+                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
+                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
+                                        <i class="fa-solid fa-check mr-1"></i>Accesible
+                                    </span>
+                                </td>
+                                <td class="p-4 text-center text-emerald-700 font-medium">
+                                    <i class="fa-solid fa-check mr-1"></i>Económico
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <h3 class="font-editorial text-2xl font-medium">Garantía Escrita</h3>
-                <p class="text-xs text-obsidian/70 leading-relaxed font-light">
-                    Cada compra incluye certificado de garantía por cambio de color o defectos de fabricación, además de estuche de lujo para conservación.
-                </p>
-            </div>
-        </div>
-
-        <!-- Tabla Comparativa: Oro Laminado 18K vs Baño de Oro vs Oro Macizo 18K -->
-        <div class="mt-16 bg-white border border-ivory-200 overflow-hidden">
-            <div class="p-7 bg-ivory-100 border-b border-ivory-200 text-center">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-gold-600 font-semibold">Conoce la Diferencia</p>
-                <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-obsidian mt-1">Oro Laminado 18K vs. Baño de Oro vs. Oro Macizo 18K</h3>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                        <tr class="bg-white border-b border-ivory-200 text-obsidian uppercase tracking-[0.16em] text-[10px]">
-                            <th class="p-4 sm:p-5 font-semibold">Característica</th>
-                            <th class="p-4 sm:p-5 font-semibold text-gold-700 bg-ivory-100">Oro Laminado 18K (30 Micras)</th>
-                            <th class="p-4 sm:p-5 font-semibold">Baño de Oro / Chapa</th>
-                            <th class="p-4 sm:p-5 font-semibold">Oro Macizo 18K</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-ivory-200 text-obsidian/75 font-light">
-                        <tr>
-                            <td class="p-4 sm:p-5 font-medium text-obsidian">Proceso y Espesor</td>
-                            <td class="p-4 sm:p-5 font-medium text-gold-700 bg-ivory-100/70">Láminas reales de oro 18K fundidas (30 micras de espesor)</td>
-                            <td class="p-4 sm:p-5">Película superficial muy delgada (menos de 1 micra)</td>
-                            <td class="p-4 sm:p-5">100% aleación sólida de oro de 18 quilates</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-medium text-obsidian">Resistencia al agua y sudor</td>
-                            <td class="p-4 sm:p-5 bg-ivory-100/70">Alta resistencia al uso diario, agua y sudor sin pelarse</td>
-                            <td class="p-4 sm:p-5">Se desgasta, opaca o cambia de tono en poco tiempo</td>
-                            <td class="p-4 sm:p-5">Máxima resistencia y durabilidad de por vida</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-medium text-obsidian">Tonalidad y Brillo</td>
-                            <td class="p-4 sm:p-5 bg-ivory-100/70">Idéntico al oro italiano 18K (no se ve cobrizo ni amarillo falso)</td>
-                            <td class="p-4 sm:p-5">Brillo inicial que pierde intensidad al rozar la piel</td>
-                            <td class="p-4 sm:p-5">Tonalidad oro 18K original</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-medium text-obsidian">Material Base</td>
-                            <td class="p-4 sm:p-5 bg-ivory-100/70">Núcleo hipoalergénico libre de níquel</td>
-                            <td class="p-4 sm:p-5">Latón o cobre común (puede causar alergia al desgastarse)</td>
-                            <td class="p-4 sm:p-5">Oro sólido 18K</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-medium text-obsidian">Inversión / Precio</td>
-                            <td class="p-4 sm:p-5 font-medium text-gold-700 bg-ivory-100/70">Accesible con respaldo y garantía escrita</td>
-                            <td class="p-4 sm:p-5">Muy económico, pero desechable a corto plazo</td>
-                            <td class="p-4 sm:p-5">Muy costoso</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
         </div>
     </section>
 
     <!-- Mayoristas -->
-    <section id="mayoristas" class="py-20 bg-obsidian text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="space-y-3 max-w-2xl text-center md:text-left">
-                <p class="text-gold-400 text-[10px] uppercase tracking-[0.3em] font-semibold">Emprende con Nosotros</p>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-white">Ventas al Por Mayor</h2>
-                <p class="text-xs sm:text-sm text-white/75 font-light leading-relaxed">
-                    Inicia tu propio negocio de joyería en oro laminado 18K con márgenes de ganancia superiores al 100%. Catálogo actualizado y envíos seguros a todo el país.
+    <section id="mayoristas" class="bg-cream-100 border-y border-cream-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-left max-w-2xl">
+                <p class="text-[10px] uppercase tracking-[0.25em] text-wine-700 font-semibold">Ventas al Por Mayor</p>
+                <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Impulsa tu negocio con W Reals</h2>
+                <p class="text-xs sm:text-sm text-charcoal/75">
+                    Precios especiales para emprendedores y joyerías, con envíos nacionales e internacionales y atención directa por WhatsApp.
                 </p>
             </div>
-            <button onclick="contactWholesale()" class="gold-accent-btn text-[11px] uppercase tracking-[0.22em] font-medium px-8 py-4 whitespace-nowrap">
-                <i class="fa-brands fa-whatsapp mr-2 text-sm"></i> Solicitar Catálogo Mayorista
+            <button onclick="contactWholesale()" class="dark-btn text-xs uppercase tracking-widest font-semibold px-7 py-4 rounded-full whitespace-nowrap">
+                <i class="fa-brands fa-whatsapp mr-2 text-base text-[#25D366]"></i> Cotizar por Mayor
             </button>
         </div>
     </section>
 
-    <!-- Pie de Página (Triple toque también abre el panel administrador) -->
-    <footer class="bg-ivory-100 border-t border-ivory-200 py-14 select-none">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid sm:grid-cols-3 gap-10 text-xs">
-            <div>
-                <h4 id="brand-name-footer" class="font-editorial text-2xl font-semibold tracking-[0.2em] text-obsidian uppercase">W REALS JOYERÍA</h4>
-                <p class="text-obsidian/65 font-light mt-2 leading-relaxed">Elegancia, brillo y respaldo certificado en Oro Laminado 18K de 30 micras.</p>
+    <!-- Asesores por WhatsApp y Punto Físico -->
+    <section id="asesores-contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-cream-200 pb-4 mb-8">
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Escríbenos por WhatsApp</h2>
+            <p class="text-xs text-charcoal/65">Te ayudamos con tallas, combos, envíos y medios de pago.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Lista de Asesores (2 iniciales, editable desde el panel) -->
+            <div class="lg:col-span-7 space-y-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-charcoal/70">Escoge tu asesor</p>
+                <div id="advisors-list" class="space-y-3.5">
+                    <!-- Rendered by JS -->
+                </div>
             </div>
-            <div>
-                <h5 class="font-semibold uppercase tracking-[0.2em] text-[11px] text-obsidian mb-3">Ubicación y Atención</h5>
-                <p id="store-location-text" class="text-obsidian/70 font-light"><i class="fa-solid fa-location-dot text-gold-600 mr-2"></i>Bogotá, Colombia • Envíos Nacionales</p>
-                <p id="store-hours-text" class="text-obsidian/70 font-light mt-1.5"><i class="fa-regular fa-clock text-gold-600 mr-2"></i>Lunes a Sábado: 9:00 AM - 7:00 PM</p>
-            </div>
-            <div>
-                <h5 class="font-semibold uppercase tracking-[0.2em] text-[11px] text-obsidian mb-3">Atención Personalizada</h5>
-                <button onclick="openDirectWhatsApp()" class="inline-flex items-center text-obsidian hover:text-gold-700 font-medium border-b border-obsidian/30 pb-1 transition">
-                    <i class="fa-brands fa-whatsapp text-base mr-2 text-gold-600"></i> Escribir al WhatsApp Oficial
-                </button>
+
+            <!-- Punto Físico, Horario y Google Maps -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="bg-white p-6 rounded-2xl border border-cream-300 card-editorial space-y-5">
+                    <h3 class="font-editorial text-2xl font-semibold text-charcoal">Punto Físico y Horario</h3>
+
+                    <div class="flex items-start gap-3.5 text-xs sm:text-sm">
+                        <div class="w-9 h-9 rounded-full bg-cream-100 flex items-center justify-center text-wine-700 shrink-0 mt-0.5">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-charcoal/55 font-semibold">Dirección</p>
+                            <p id="store-address-text" class="font-semibold text-charcoal mt-0.5">Bogotá, Colombia • Envíos Nacionales e Internacionales</p>
+                            <a id="store-maps-link" href="https://maps.google.com/?q=Bogota+Colombia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-wine-700 hover:text-gold-700 mt-2 underline underline-offset-4">
+                                <i class="fa-solid fa-map-location-dot"></i> Ver ubicación en Google Maps
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5 text-xs sm:text-sm pt-3 border-t border-cream-200">
+                        <div class="w-9 h-9 rounded-full bg-cream-100 flex items-center justify-center text-gold-700 shrink-0 mt-0.5">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-charcoal/55 font-semibold">Horario de Atención</p>
+                            <p id="store-hours-text" class="font-semibold text-charcoal mt-0.5">Lunes a Sábado: 9:00 AM - 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="text-center text-[11px] text-obsidian/45 tracking-wider mt-12 pt-6 border-t border-ivory-200">
-            © 2026 W REALS JOYERÍA. Todos los derechos reservados.
+    </section>
+
+    <!-- Pie de Página Oscuro (Triple toque también abre el panel administrador) -->
+    <footer class="bg-charcoal text-cream-100 pt-14 pb-8 select-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-xs">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-gold-500 flex items-center justify-center text-charcoal font-editorial italic font-bold text-xl">
+                        W
+                    </div>
+                    <span class="font-editorial italic text-2xl font-semibold text-gold-400">W Reals Joyería</span>
+                </div>
+                <p class="text-cream-100/75 leading-relaxed">
+                    Joyería en oro laminado 18K (30 micras) al detal y al por mayor, con envíos nacionales e internacionales.
+                </p>
+                <div class="pt-1">
+                    <p class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Dirección</p>
+                    <p id="footer-address-text" class="text-cream-100/80 mt-1">Bogotá, Colombia</p>
+                    <a id="footer-maps-link" href="https://maps.google.com/?q=Bogota+Colombia" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-gold-400 hover:underline mt-1">
+                        Abrir en Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Navegación</h5>
+                <ul class="space-y-2 text-cream-100/80">
+                    <li><a href="#vitrina" class="hover:text-gold-400 transition">Vitrina</a></li>
+                    <li><a href="#categorias-circulares" class="hover:text-gold-400 transition">Categorías</a></li>
+                    <li><a href="#combos" class="hover:text-gold-400 transition">Arma tu Combo</a></li>
+                    <li><a href="#calidad" class="hover:text-gold-400 transition">Calidad 18K</a></li>
+                    <li><a href="#mayoristas" class="hover:text-gold-400 transition">Mayoristas</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2.5">
+                <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Contacto</h5>
+                <p id="footer-hours-text" class="text-cream-100/80">
+                    <i class="fa-regular fa-clock text-gold-400 mr-2"></i>Lunes a Sábado: 9:00 AM - 7:00 PM
+                </p>
+                <button onclick="openDirectWhatsApp()" class="inline-flex items-center text-gold-400 hover:underline font-medium pt-1">
+                    <i class="fa-brands fa-whatsapp text-base mr-2"></i> WhatsApp Principal
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Garantía y Pagos</h5>
+                <p class="text-cream-100/80">Oro Laminado 18K (30 micras) con garantía escrita.</p>
+                <p class="text-cream-100/80">Envíos nacionales e internacionales.</p>
+                <p class="text-[10px] uppercase tracking-widest text-cream-100/60 pt-1">Medios de pago</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-white text-charcoal font-bold text-[11px] px-3 py-1 rounded-md">bold.</span>
+                    <span class="bg-white text-charcoal font-bold text-[11px] px-3 py-1 rounded-md">Nequi</span>
+                    <span class="bg-white text-charcoal font-bold text-[11px] px-3 py-1 rounded-md">Bancolombia</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 text-center text-[11px] text-cream-100/55">
+            © 2026 W Reals Joyería. Todos los derechos reservados.
         </div>
     </footer>
 
+    <!-- Botones Flotantes (Subir y WhatsApp) -->
+    <div class="fixed bottom-4 right-4 z-30 flex flex-col items-center gap-2.5">
+        <a href="#" aria-label="Subir al inicio" class="w-10 h-10 rounded-full bg-white border border-gold-500 text-gold-700 shadow-md flex items-center justify-center hover:bg-cream-100 transition">
+            <i class="fa-solid fa-arrow-up text-xs"></i>
+        </a>
+        <button onclick="openDirectWhatsApp()" aria-label="Escribir por WhatsApp" class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg flex items-center justify-center text-2xl transition">
+            <i class="fa-brands fa-whatsapp"></i>
+        </button>
+    </div>
+
     <!-- Carrito Lateral -->
     <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-        <div class="absolute inset-0 bg-black/45 backdrop-blur-xs" onclick="toggleCart()"></div>
-        <div class="relative ml-auto h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
-            <div class="p-6 border-b border-ivory-200 flex justify-between items-center">
-                <h3 class="font-editorial text-2xl font-medium text-obsidian">Tu Bolsa de Compra</h3>
-                <button onclick="toggleCart()" class="text-obsidian/60 hover:text-obsidian p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="relative ml-auto h-full w-full max-w-md bg-cream-50 shadow-2xl flex flex-col">
+            <div class="p-5 sm:p-6 border-b border-cream-200 flex justify-between items-center bg-white">
+                <h3 class="font-editorial text-2xl font-semibold text-charcoal">Tu Carrito</h3>
+                <button onclick="toggleCart(false)" class="p-1.5 text-charcoal/60 hover:text-charcoal text-xl">&times;</button>
             </div>
 
-            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 bg-ivory-100/50">
+            <div id="cart-items" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-3.5">
                 <!-- Rendered by JS -->
             </div>
 
-            <div class="p-6 bg-white border-t border-ivory-200 space-y-4">
-                <div class="space-y-1.5">
-                    <label class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-obsidian/70">Tu Nombre (para el pedido)</label>
-                    <input type="text" id="customer-name" placeholder="Ej. Camila Rodríguez" class="w-full px-3.5 py-2.5 text-xs border border-ivory-300 focus:outline-none focus:border-obsidian">
+            <div class="p-5 sm:p-6 bg-white border-t border-cream-200 space-y-3.5">
+                <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Tu Nombre</label>
+                    <input type="text" id="customer-name" placeholder="Ej. Camila Rodríguez" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
                 </div>
-                <div class="space-y-1.5">
-                    <label class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-obsidian/70">Ciudad / Dirección de Entrega</label>
-                    <input type="text" id="customer-city" placeholder="Ej. Bogotá - Chapinero" class="w-full px-3.5 py-2.5 text-xs border border-ivory-300 focus:outline-none focus:border-obsidian">
+                <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Ciudad / País / Dirección de Entrega</label>
+                    <input type="text" id="customer-city" placeholder="Ej. Bogotá o envío internacional" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
                 </div>
-                <div class="flex justify-between items-center text-base font-semibold pt-2 border-t border-ivory-200">
+                <div class="flex justify-between items-center text-base sm:text-lg font-bold pt-2 border-t border-cream-200">
                     <span>Total a Pagar:</span>
-                    <span id="cart-total" class="text-obsidian">$0</span>
+                    <span id="cart-total" class="text-gold-700">$0</span>
                 </div>
-                <button onclick="checkoutWhatsApp()" class="w-full bg-[#1EBE5D] hover:bg-[#19a851] text-white font-medium text-[11px] uppercase tracking-[0.2em] py-4 transition flex items-center justify-center gap-2">
+                <button onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
                     <i class="fa-brands fa-whatsapp text-base"></i> Finalizar Pedido por WhatsApp
                 </button>
             </div>
@@ -451,91 +633,190 @@
 
     <!-- Modal Panel de Administración (Firebase Auth + Firestore) -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
-        <div class="fixed inset-0 bg-black/60" onclick="closeAdminModal()"></div>
-        <div class="relative min-h-screen flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-3xl shadow-2xl border border-ivory-200 overflow-hidden">
-                <div class="p-6 bg-obsidian text-white flex justify-between items-center">
+        <div onclick="closeAdminModal()" class="fixed inset-0 bg-black/60"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-5">
+            <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-cream-200 overflow-hidden">
+                <div class="p-5 sm:p-6 bg-charcoal text-white flex justify-between items-center">
                     <div>
-                        <h3 class="font-editorial text-2xl font-medium">Panel de Administración • W REALS</h3>
-                        <p class="text-[11px] text-white/70 tracking-wider mt-0.5">Gestiona tu WhatsApp, portada, textos y catálogo en la nube</p>
+                        <h3 class="font-editorial text-2xl font-semibold">Panel de Administración • W Reals</h3>
+                        <p class="text-[11px] text-cream-100/75 mt-0.5">Sube fotos, ajusta precios y descuentos, edita asesores y ubicación sin tocar código</p>
                     </div>
-                    <button onclick="closeAdminModal()" class="text-white/70 hover:text-white">
-                        <i class="fa-solid fa-xmark text-xl"></i>
-                    </button>
+                    <button onclick="closeAdminModal()" class="p-1.5 text-white/70 hover:text-white text-xl">&times;</button>
                 </div>
 
-                <!-- Admin Login -->
-                <div id="admin-login-box" class="p-8 space-y-4">
-                    <p class="text-xs text-obsidian/75">Ingresa con el correo y la contraseña de tu cuenta en Firebase:</p>
-                    <input type="email" id="admin-email-input" placeholder="Correo electrónico" class="w-full px-4 py-3 border border-ivory-300 text-xs focus:outline-none focus:border-obsidian">
-                    <input type="password" id="admin-pass-input" placeholder="Contraseña" class="w-full px-4 py-3 border border-ivory-300 text-xs focus:outline-none focus:border-obsidian">
-                    <button id="admin-login-btn" onclick="verifyAdmin()" class="luxury-btn text-[11px] uppercase tracking-[0.22em] font-medium px-7 py-3.5">
+                <!-- Login con Firebase Auth -->
+                <div id="admin-login-box" class="p-6 sm:p-8 space-y-4 max-w-md mx-auto">
+                    <p class="text-xs sm:text-sm text-charcoal/80">Ingresa con el correo y la contraseña de tu cuenta en Firebase Authentication.</p>
+                    <input type="email" id="admin-email-input" placeholder="Correo electrónico" class="w-full px-4 py-2.5 border border-cream-300 rounded-lg text-sm focus:outline-none focus:border-gold-500">
+                    <input type="password" id="admin-pass-input" placeholder="Contraseña" class="w-full px-4 py-2.5 border border-cream-300 rounded-lg text-sm focus:outline-none focus:border-gold-500">
+                    <button id="admin-login-btn" onclick="verifyAdmin()" class="w-full gold-btn text-xs uppercase tracking-widest font-semibold py-3.5 rounded-lg">
                         Ingresar al Panel
                     </button>
                 </div>
 
-                <!-- Admin Content -->
-                <div id="admin-content-box" class="hidden p-6 space-y-6 max-h-[80vh] overflow-y-auto">
-                    <div class="flex justify-between items-center bg-ivory-100 px-4 py-3 border border-ivory-200 text-xs">
-                        <span class="text-obsidian/75">Sesión activa: <strong id="admin-active-email"></strong></span>
-                        <button onclick="logoutAdmin()" class="text-red-700 hover:underline font-medium">Cerrar Sesión</button>
+                <!-- Panel Autenticado -->
+                <div id="admin-content-box" class="hidden p-4 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto bg-cream-50">
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-white px-4 py-3 rounded-xl border border-cream-200 text-xs">
+                        <span>Sesión activa: <strong id="admin-active-email"></strong></span>
+                        <button onclick="logoutAdmin()" class="text-wine-700 hover:underline font-semibold">Cerrar Sesión</button>
                     </div>
 
-                    <!-- Configuración General -->
-                    <div class="bg-ivory-100 p-5 border border-ivory-200 space-y-4">
-                        <h4 class="font-semibold text-[11px] uppercase tracking-[0.2em] text-gold-700">Configuración General de la Tienda</h4>
-                        <div class="grid sm:grid-cols-2 gap-4 text-xs">
-                            <div>
-                                <label class="block font-medium mb-1">Número de WhatsApp (con 57, ej. 573001234567)</label>
-                                <input type="text" id="cfg-whatsapp" class="w-full px-3 py-2.5 bg-white border border-ivory-300">
-                            </div>
-                            <div>
-                                <label class="block font-medium mb-1">Ubicación de la Tienda</label>
-                                <input type="text" id="cfg-location" class="w-full px-3 py-2.5 bg-white border border-ivory-300">
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block font-medium mb-1">Barra Superior de Anuncio</label>
-                                <input type="text" id="cfg-banner" class="w-full px-3 py-2.5 bg-white border border-ivory-300">
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block font-medium mb-1">URL Foto Principal de Portada (opcional)</label>
-                                <input type="text" id="cfg-hero-img" placeholder="https://..." class="w-full px-3 py-2.5 bg-white border border-ivory-300">
-                            </div>
-                        </div>
-                        <button onclick="saveStoreSettings()" class="luxury-btn text-[11px] uppercase tracking-[0.2em] font-medium px-6 py-3">
-                            Guardar Configuración
+                    <!-- Pestañas Internas del Panel -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchAdminTab('products')" data-atab="products" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-white">
+                            1. Joyas, Precios y Descuentos
+                        </button>
+                        <button onclick="switchAdminTab('advisors')" data-atab="advisors" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            2. Asesores WhatsApp
+                        </button>
+                        <button onclick="switchAdminTab('store')" data-atab="store" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            3. Ubicación, Maps y Portada
                         </button>
                     </div>
 
-                    <!-- Agregar Nueva Joya -->
-                    <div class="bg-ivory-100 p-5 border border-ivory-200 space-y-4">
-                        <h4 class="font-semibold text-[11px] uppercase tracking-[0.2em] text-gold-700">Agregar Nueva Joya</h4>
-                        <div class="grid sm:grid-cols-2 gap-3 text-xs">
-                            <input type="text" id="new-prod-name" placeholder="Nombre (ej. Cadena Cubana 18K)" class="px-3 py-2.5 bg-white border border-ivory-300">
-                            <select id="new-prod-cat" class="px-3 py-2.5 bg-white border border-ivory-300">
-                                <option value="Cadenas">Cadenas</option>
-                                <option value="Pulseras">Pulseras</option>
-                                <option value="Anillos">Anillos</option>
-                                <option value="Aretes">Aretes</option>
-                                <option value="Dijes">Dijes</option>
-                            </select>
-                            <input type="number" id="new-prod-price" placeholder="Precio en COP (ej. 145000)" class="px-3 py-2.5 bg-white border border-ivory-300">
-                            <input type="text" id="new-prod-img" placeholder="URL de Imagen (https://...)" class="px-3 py-2.5 bg-white border border-ivory-300">
-                            <input type="text" id="new-prod-desc" placeholder="Descripción breve (ej. 60cm • 30 micras)" class="sm:col-span-2 px-3 py-2.5 bg-white border border-ivory-300">
+                    <!-- TAB 1: JOYAS, PRECIOS Y DESCUENTOS -->
+                    <div id="admin-tab-products" class="space-y-6">
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 id="prod-form-title" class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Agregar Nueva Joya</h4>
+                                <button type="button" id="cancel-edit-prod-btn" onclick="cancelProductEdit()" class="hidden text-xs text-charcoal/60 hover:text-charcoal underline">
+                                    Cancelar edición
+                                </button>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Nombre de la joya</label>
+                                    <input type="text" id="prod-name" placeholder="Ej. Candonga Tejida 18K" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Categoría</label>
+                                    <select id="prod-cat" class="w-full px-3 py-2 border border-cream-300 rounded-lg bg-white">
+                                        <option value="Cadenas">Cadenas</option>
+                                        <option value="Pulseras">Pulseras</option>
+                                        <option value="Anillos">Anillos</option>
+                                        <option value="Aretes">Aretes</option>
+                                        <option value="Dijes">Dijes</option>
+                                        <option value="Dúos y Combos">Dúos y Combos</option>
+                                        <option value="Camándulas">Camándulas</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Precio actual en COP (sin puntos)</label>
+                                    <input type="number" id="prod-price" placeholder="Ej. 145000" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Precio anterior / sin descuento (opcional)</label>
+                                    <input type="number" id="prod-old-price" placeholder="Ej. 180000 (si está en descuento)" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+
+                                <div class="sm:col-span-2 bg-cream-100 p-3.5 rounded-xl border border-cream-200 space-y-2.5">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                                        Foto de la joya (elígela de tu galería o pega un enlace URL)
+                                    </label>
+                                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                        <input type="file" id="prod-file-input" accept="image/*" onchange="handleImageUpload(event, 'prod')" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600">
+                                        <img id="prod-img-preview" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Vista previa" class="w-16 h-16 rounded-lg object-cover border border-cream-300 bg-white shrink-0">
+                                    </div>
+                                    <input type="text" id="prod-img-url" oninput="syncUrlPreview('prod')" placeholder="O pega aquí una URL de imagen (https://...)" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg text-xs">
+                                </div>
+
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-semibold mb-1">Descripción corta</label>
+                                    <input type="text" id="prod-desc" placeholder="Ej. 50 cm • Oro Laminado 18K 30 micras • Garantía escrita" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                            </div>
+
+                            <!-- Etiquetas para Filtros Rápidos -->
+                            <div class="flex flex-wrap gap-4 pt-1 text-xs">
+                                <label class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="prod-bestseller" class="rounded text-wine-600">
+                                    <span>Lo que más se vende</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="prod-discount-badge" class="rounded text-wine-600">
+                                    <span>Con descuento</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="prod-new-badge" class="rounded text-wine-600">
+                                    <span>Lo nuevo</span>
+                                </label>
+                            </div>
+
+                            <button type="button" id="save-prod-btn" onclick="saveProductForm()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
+                                + Guardar Joya en Catálogo
+                            </button>
                         </div>
-                        <button onclick="addProduct()" class="gold-accent-btn text-[11px] uppercase tracking-[0.2em] font-medium px-6 py-3">
-                            + Publicar Producto
-                        </button>
+
+                        <!-- Lista de Productos Publicados -->
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-3">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-charcoal">Joyas Publicadas (<span id="admin-prod-count">0</span>)</h4>
+                                <button type="button" onclick="resetDemoData()" class="text-xs text-wine-700 hover:underline font-medium">Restaurar Catálogo Base</button>
+                            </div>
+                            <div id="admin-products-list" class="space-y-2.5">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Gestión de Productos -->
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <h4 class="font-semibold text-[11px] uppercase tracking-[0.2em] text-obsidian">Productos Publicados</h4>
-                            <button onclick="resetDemoData()" class="text-xs text-red-700 hover:underline">Restaurar Catálogo Inicial</button>
+                    <!-- TAB 2: ASESORES WHATSAPP -->
+                    <div id="admin-tab-advisors" class="hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
+                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Asesores de WhatsApp (2 iniciales, agrega o edita los que necesites)</h4>
+                            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+                                <input type="text" id="adv-name" placeholder="Nombre (Ej. Asesoría Valentina)" class="px-3 py-2 border border-cream-300 rounded-lg">
+                                <input type="text" id="adv-role" placeholder="Detalle (Ej. Detal y combos)" class="px-3 py-2 border border-cream-300 rounded-lg">
+                                <input type="text" id="adv-phone" placeholder="WhatsApp con 57 (Ej. 573001234567)" class="px-3 py-2 border border-cream-300 rounded-lg">
+                            </div>
+                            <button type="button" onclick="addAdvisor()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-5 py-2.5 rounded-lg">
+                                + Agregar Asesor
+                            </button>
+
+                            <div id="admin-advisors-list" class="space-y-2.5 pt-2">
+                                <!-- Rendered by JS -->
+                            </div>
                         </div>
-                        <div id="admin-products-list" class="space-y-2">
-                            <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- TAB 3: UBICACIÓN, GOOGLE MAPS Y PORTADA -->
+                    <div id="admin-tab-store" class="hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
+                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Configuración de Tienda, Dirección y Portada</h4>
+                            <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">WhatsApp Principal del Carrito y Mayoristas (con 57)</label>
+                                    <input type="text" id="cfg-whatsapp" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Horario de Atención</label>
+                                    <input type="text" id="cfg-hours" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Dirección Escrita del Punto Físico</label>
+                                    <input type="text" id="cfg-address" placeholder="Ej. Calle 10 # 15-20, Bogotá" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Enlace de Google Maps (URL)</label>
+                                    <input type="text" id="cfg-maps" placeholder="https://maps.google.com/?q=..." class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-semibold mb-1">Mensaje del Cintillo Superior</label>
+                                    <input type="text" id="cfg-banner" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div class="sm:col-span-2 bg-cream-100 p-3.5 rounded-xl border border-cream-200 space-y-2.5">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">Foto de Portada (subir archivo o pegar URL)</label>
+                                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                        <input type="file" id="hero-file-input" accept="image/*" onchange="handleImageUpload(event, 'hero')" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600">
+                                        <img id="hero-img-preview" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Vista portada" class="w-20 h-14 rounded-lg object-cover border border-cream-300 bg-white shrink-0">
+                                    </div>
+                                    <input type="text" id="cfg-hero-img" oninput="syncUrlPreview('hero')" placeholder="https://..." class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg text-xs">
+                                </div>
+                            </div>
+                            <button type="button" onclick="saveStoreSettings()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
+                                Guardar Cambios en la Nube
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -561,12 +842,29 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Estado por defecto
+        const defaultAdvisors = [
+            {
+                id: "adv-1",
+                name: "Asesoría Principal 1",
+                role: "Pedidos al detal, tallas y combos",
+                phone: "573000000000"
+            },
+            {
+                id: "adv-2",
+                name: "Asesoría Principal 2",
+                role: "Envíos nacionales, internacionales y mayoristas",
+                phone: "573000000000"
+            }
+        ];
+
         const defaultSettings = {
             whatsapp: "573000000000",
-            location: "Bogotá, Colombia • Envíos Nacionales",
-            banner: "Oro Laminado 18K • 30 Micras de Espesor • Garantía Certificada y Envíos a Toda Colombia",
-            heroImg: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1400&q=85"
+            address: "Bogotá, Colombia • Envíos Nacionales e Internacionales",
+            mapsUrl: "https://maps.google.com/?q=Bogota+Colombia",
+            hours: "Lunes a Sábado: 9:00 AM - 7:00 PM",
+            banner: "Envíos Nacionales e Internacionales • Oro Laminado 18K (30 Micras) • Garantía Certificada",
+            heroImg: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85",
+            advisors: defaultAdvisors
         };
 
         const defaultProducts = [
@@ -575,26 +873,38 @@
                 name: "Cadena Tejido Cubano 18K",
                 category: "Cadenas",
                 price: 165000,
-                desc: "60 cm de largo • 5 mm • Broche de seguridad",
+                oldPrice: 195000,
+                desc: "60 cm • Oro Laminado 18K 30 micras • Broche seguro",
                 img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+                bestseller: true,
+                discountBadge: true,
+                newBadge: false,
                 order: 1
             },
             {
                 id: "2",
-                name: "Pulsera Eslabón Cartier",
+                name: "Pulsera Eslabón Cartier 18K",
                 category: "Pulseras",
                 price: 125000,
-                desc: "21 cm • Acabado espejo oro 18K",
+                oldPrice: 0,
+                desc: "21 cm • Brillo espejo • Resistente al uso diario",
                 img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
+                bestseller: true,
+                discountBadge: false,
+                newBadge: true,
                 order: 2
             },
             {
                 id: "3",
-                name: "Anillo Sello Imperial",
+                name: "Anillo Sello Imperial 18K",
                 category: "Anillos",
                 price: 98000,
-                desc: "Tallas 7 a 10 • Piedra circonia suiza",
+                oldPrice: 118000,
+                desc: "Tallas 7 a 10 • Circonia fina • Hipoalergénico",
                 img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80",
+                bestseller: false,
+                discountBadge: true,
+                newBadge: false,
                 order: 3
             },
             {
@@ -602,8 +912,12 @@
                 name: "Topos Esfera Lisa 18K",
                 category: "Aretes",
                 price: 65000,
-                desc: "8 mm • Poste antialérgico certificado",
+                oldPrice: 0,
+                desc: "8 mm • Poste antialérgico • Garantía escrita",
                 img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
+                bestseller: true,
+                discountBadge: false,
+                newBadge: true,
                 order: 4
             },
             {
@@ -611,8 +925,12 @@
                 name: "Dije Cruz Biselada + Cadena",
                 category: "Dijes",
                 price: 155000,
-                desc: "Incluye cadena singapur 50 cm",
+                oldPrice: 0,
+                desc: "Incluye cadena 50 cm • Ideal para regalo",
                 img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80",
+                bestseller: false,
+                discountBadge: false,
+                newBadge: true,
                 order: 5
             },
             {
@@ -620,8 +938,12 @@
                 name: "Cadena Tejido Chino 18K",
                 category: "Cadenas",
                 price: 145000,
-                desc: "55 cm • Clásico elegante 30 micras",
+                oldPrice: 170000,
+                desc: "55 cm • Clásico elegante • 30 micras de oro 18K",
                 img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",
+                bestseller: false,
+                discountBadge: true,
+                newBadge: false,
                 order: 6
             }
         ];
@@ -630,8 +952,11 @@
         let products = [...defaultProducts];
         let hasCloudProducts = false;
         let currentUser = null;
+        let editingProductId = null;
         let cart = JSON.parse(localStorage.getItem('wreals_cart')) || [];
         let selectedCategory = "Todos";
+        let quickFilter = "all";
+        let searchQuery = "";
         let comboSelection = [];
 
         const formatCOP = (num) => {
@@ -639,30 +964,160 @@
                 style: 'currency',
                 currency: 'COP',
                 maximumFractionDigits: 0
-            }).format(num);
+            }).format(Number(num) || 0);
         };
 
-        function applySettings() {
-            document.getElementById('top-banner').textContent = settings.banner;
-            document.getElementById('store-location-text').innerHTML = `<i class="fa-solid fa-location-dot text-gold-600 mr-2"></i>${settings.location}`;
-            if (settings.heroImg) {
-                document.getElementById('hero-image').src = settings.heroImg;
-            }
-            document.getElementById('cfg-whatsapp').value = settings.whatsapp;
-            document.getElementById('cfg-location').value = settings.location;
-            document.getElementById('cfg-banner').value = settings.banner;
-            document.getElementById('cfg-hero-img').value = settings.heroImg || defaultSettings.heroImg;
+        // Compresión de imágenes en el navegador para guardar sin tocar código ni exceder 1 MB por documento
+        function compressImageFile(file, maxWidth = 950, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        // Intentar WebP liviano y caer a JPEG si el navegador no soporta WebP
+                        let dataUrl = canvas.toDataURL('image/webp', quality);
+                        if (!dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        }
+                        if (dataUrl.length > 850000) {
+                            dataUrl = canvas.toDataURL('image/jpeg', 0.68);
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
         }
 
-        function renderCategories() {
-            const categories = ["Todos", ...new Set(products.map(p => p.category))];
-            const container = document.getElementById('category-filters');
+        window.handleImageUpload = async function(event, target) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file);
+                if (target === 'prod') {
+                    document.getElementById('prod-img-url').value = compressed;
+                    document.getElementById('prod-img-preview').src = compressed;
+                } else if (target === 'hero') {
+                    document.getElementById('cfg-hero-img').value = compressed;
+                    document.getElementById('hero-img-preview').src = compressed;
+                }
+            } catch (err) {
+                alert("No se pudo procesar esa imagen. Intenta con otra foto.");
+            }
+        };
+
+        window.syncUrlPreview = function(target) {
+            if (target === 'prod') {
+                const val = document.getElementById('prod-img-url').value.trim();
+                if (val) document.getElementById('prod-img-preview').src = val;
+            } else if (target === 'hero') {
+                const val = document.getElementById('cfg-hero-img').value.trim();
+                if (val) document.getElementById('hero-img-preview').src = val;
+            }
+        };
+
+        function getAdvisorsList() {
+            return Array.isArray(settings.advisors) && settings.advisors.length > 0
+                ? settings.advisors
+                : defaultAdvisors;
+        }
+
+        function applySettings() {
+            document.getElementById('top-banner').textContent = settings.banner || defaultSettings.banner;
+            document.getElementById('store-address-text').textContent = settings.address || defaultSettings.address;
+            document.getElementById('footer-address-text').textContent = settings.address || defaultSettings.address;
+            document.getElementById('store-hours-text').textContent = settings.hours || defaultSettings.hours;
+            document.getElementById('footer-hours-text').innerHTML = `<i class="fa-regular fa-clock text-gold-400 mr-2"></i>${settings.hours || defaultSettings.hours}`;
+
+            const mapsHref = settings.mapsUrl || defaultSettings.mapsUrl;
+            document.getElementById('store-maps-link').href = mapsHref;
+            document.getElementById('footer-maps-link').href = mapsHref;
+
+            if (settings.heroImg) {
+                document.getElementById('hero-image').src = settings.heroImg;
+                document.getElementById('hero-img-preview').src = settings.heroImg;
+            }
+
+            document.getElementById('cfg-whatsapp').value = settings.whatsapp || defaultSettings.whatsapp;
+            document.getElementById('cfg-address').value = settings.address || defaultSettings.address;
+            document.getElementById('cfg-maps').value = mapsHref;
+            document.getElementById('cfg-hours').value = settings.hours || defaultSettings.hours;
+            document.getElementById('cfg-banner').value = settings.banner || defaultSettings.banner;
+            document.getElementById('cfg-hero-img').value = settings.heroImg || defaultSettings.heroImg;
+
+            renderAdvisors();
+            if (currentUser) renderAdminAdvisors();
+        }
+
+        function renderAdvisors() {
+            const list = document.getElementById('advisors-list');
+            const advisors = getAdvisorsList();
+            list.innerHTML = advisors.map((adv) => {
+                const cleanPhone = String(adv.phone || settings.whatsapp || "").replace(/\D/g, "");
+                const msg = encodeURIComponent(`Hola *${adv.name}* de *W REALS JOYERÍA* ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K.`);
+                return `
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-300 card-editorial flex items-center justify-between gap-4">
+                        <div class="min-w-0">
+                            <p class="font-editorial italic text-xl sm:text-2xl font-semibold text-charcoal truncate">${adv.name}</p>
+                            <p class="text-xs text-charcoal/65 truncate">${adv.role || "Asesoría personalizada W Reals"}</p>
+                            <p class="text-[11px] font-medium text-charcoal/75 mt-1">+${cleanPhone}</p>
+                        </div>
+                        <a href="https://wa.me/${cleanPhone}?text=${msg}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-wine-600 text-wine-700 hover:bg-wine-600 hover:text-white text-[11px] font-bold uppercase tracking-wider transition">
+                            <span>Escribir</span>
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCircularCategories() {
+            const row = document.getElementById('circular-categories-row');
+            const baseCats = [
+                { label: "Dúos y Combos", cat: "Todos", anchor: "#combos", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" },
+                { label: "Cadenas", cat: "Cadenas", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80" },
+                { label: "Pulseras", cat: "Pulseras", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=400&q=80" },
+                { label: "Anillos", cat: "Anillos", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80" },
+                { label: "Aretes", cat: "Aretes", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80" },
+                { label: "Dijes", cat: "Dijes", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=400&q=80" }
+            ];
+
+            row.innerHTML = baseCats.map(item => `
+                <a href="${item.anchor}" onclick="filterCategory('${item.cat}')" class="flex flex-col items-center text-center w-24 sm:w-28 shrink-0 group">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-cream-300 group-hover:border-gold-500 p-0.5 bg-white transition">
+                        <img src="${item.img}" alt="${item.label}" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition duration-300">
+                    </div>
+                    <span class="mt-2 text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-charcoal/85 group-hover:text-wine-700 leading-tight">
+                        ${item.label}
+                    </span>
+                </a>
+            `).join('');
+        }
+
+        window.scrollCategories = function(dir) {
+            const row = document.getElementById('circular-categories-row');
+            row.scrollBy({ left: dir * 240, behavior: 'smooth' });
+        };
+
+        function renderCategoryPills() {
+            const categories = ["Todos", ...new Set(products.map(p => p.category).filter(Boolean))];
+            const container = document.getElementById('category-pills');
             container.innerHTML = categories.map(cat => `
                 <button onclick="filterCategory('${cat}')"
-                    class="pb-1.5 text-[11px] uppercase tracking-[0.22em] font-medium transition border-b-2 ${
+                    class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
                         selectedCategory === cat
-                            ? 'border-obsidian text-obsidian'
-                            : 'border-transparent text-obsidian/50 hover:text-obsidian'
+                            ? 'bg-wine-600 text-white'
+                            : 'bg-cream-100 text-charcoal/80 hover:bg-cream-200 border border-cream-200'
                     }">
                     ${cat}
                 </button>
@@ -671,36 +1126,108 @@
 
         window.filterCategory = function(cat) {
             selectedCategory = cat;
-            renderCategories();
+            renderCategoryPills();
             renderProducts();
         };
 
+        window.setQuickFilter = function(qf) {
+            quickFilter = qf;
+            document.querySelectorAll('.qf-btn').forEach(btn => {
+                if (btn.dataset.qf === qf) {
+                    btn.className = 'qf-btn px-4 py-2 rounded-full text-xs font-medium bg-charcoal text-white transition';
+                } else {
+                    btn.className = 'qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition';
+                }
+            });
+            renderProducts();
+        };
+
+        window.toggleSearchBar = function() {
+            const box = document.getElementById('search-bar-box');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        };
+
+        window.handleSearch = function(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderProducts();
+        };
+
+        window.clearSearch = function() {
+            searchQuery = "";
+            document.getElementById('search-input').value = "";
+            renderProducts();
+        };
+
+        function getDiscountPercent(prod) {
+            const oldP = Number(prod.oldPrice || 0);
+            const curP = Number(prod.price || 0);
+            if (oldP > curP && curP > 0) {
+                return Math.round(((oldP - curP) / oldP) * 100);
+            }
+            return 0;
+        }
+
         function renderProducts() {
             const grid = document.getElementById('products-grid');
-            const filtered = selectedCategory === "Todos"
-                ? products
-                : products.filter(p => p.category === selectedCategory);
+            const filtered = products.filter(p => {
+                const matchCat = selectedCategory === "Todos" || p.category === selectedCategory;
+                const matchQuick =
+                    quickFilter === "all" ||
+                    (quickFilter === "bestseller" && p.bestseller) ||
+                    (quickFilter === "discount" && (p.discountBadge || getDiscountPercent(p) > 0)) ||
+                    (quickFilter === "new" && p.newBadge);
+                const matchSearch =
+                    !searchQuery ||
+                    String(p.name || "").toLowerCase().includes(searchQuery) ||
+                    String(p.category || "").toLowerCase().includes(searchQuery) ||
+                    String(p.desc || "").toLowerCase().includes(searchQuery);
+                return matchCat && matchQuick && matchSearch;
+            });
 
-            grid.innerHTML = filtered.map(prod => `
-                <article class="group flex flex-col">
-                    <div class="relative aspect-[4/5] overflow-hidden bg-ivory-100 mb-4">
-                        <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                        <span class="absolute top-3 left-3 bg-white/90 text-obsidian text-[9px] font-medium uppercase tracking-[0.2em] px-2.5 py-1">
-                            ${prod.category}
-                        </span>
-                        <button onclick="addToCart('${prod.id}')" class="absolute bottom-3 left-3 right-3 bg-white/95 hover:bg-obsidian hover:text-white text-obsidian text-[10px] uppercase tracking-[0.22em] font-medium py-3 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 shadow-xs">
-                            + Agregar a la Bolsa
-                        </button>
-                    </div>
-                    <div class="flex-1 flex flex-col justify-between text-center px-1">
-                        <div>
-                            <h3 class="font-editorial text-xl font-medium text-obsidian">${prod.name}</h3>
-                            <p class="text-[11px] text-obsidian/60 font-light mt-1">${prod.desc}</p>
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-sm text-charcoal/60 py-10">No encontramos joyas con ese filtro. Prueba con "Todo el catálogo".</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prod => {
+                const pct = getDiscountPercent(prod);
+                const badgeText = prod.bestseller
+                    ? "Más vendido"
+                    : (pct > 0 ? `-${pct}%` : (prod.discountBadge ? "Descuento" : (prod.newBadge ? "Nuevo" : "")));
+
+                return `
+                    <article class="bg-white rounded-2xl overflow-hidden border border-cream-200 card-editorial flex flex-col group">
+                        <div class="relative aspect-[4/5] bg-cream-100 overflow-hidden">
+                            <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            ${badgeText ? `
+                                <span class="absolute top-3 left-3 bg-gold-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-xs">
+                                    ${badgeText}
+                                </span>
+                            ` : ''}
                         </div>
-                        <p class="text-sm font-medium text-gold-700 mt-2.5">${formatCOP(prod.price)}</p>
-                    </div>
-                </article>
-            `).join('');
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h3 class="font-editorial text-xl font-semibold text-charcoal leading-snug">${prod.name}</h3>
+                                <p class="text-[11px] text-charcoal/60 mt-0.5">${prod.category} • ${prod.desc || "Oro Laminado 18K"}</p>
+                            </div>
+                            <div class="pt-2 border-t border-cream-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-sm sm:text-base font-bold text-charcoal block">${formatCOP(prod.price)}</span>
+                                    ${Number(prod.oldPrice) > Number(prod.price) ? `
+                                        <span class="text-[11px] text-charcoal/45 line-through">${formatCOP(prod.oldPrice)}</span>
+                                    ` : ''}
+                                </div>
+                                <button onclick="addToCart('${prod.id}')" class="gold-btn text-[10px] uppercase tracking-wider font-bold px-3.5 py-2.5 rounded-full shrink-0">
+                                    + Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
         }
 
         // Armador de Combos
@@ -710,16 +1237,16 @@
                 const isSelected = comboSelection.includes(prod.id);
                 return `
                     <div onclick="toggleComboItem('${prod.id}')"
-                        class="cursor-pointer bg-white p-3.5 border transition flex items-center gap-4 ${
-                            isSelected ? 'border-obsidian ring-1 ring-obsidian bg-ivory-50' : 'border-ivory-200 hover:border-gold-500'
+                        class="cursor-pointer bg-white p-3 rounded-xl border transition flex items-center gap-3 ${
+                            isSelected ? 'border-gold-500 ring-2 ring-gold-400/30 bg-cream-50' : 'border-cream-200 hover:border-gold-400'
                         }">
-                        <img src="${prod.img}" alt="${prod.name}" class="w-16 h-20 object-cover bg-ivory-100">
-                        <div class="flex-1">
-                            <h4 class="font-editorial text-lg font-medium text-obsidian leading-snug">${prod.name}</h4>
-                            <p class="text-xs text-gold-700 font-medium mt-1">${formatCOP(prod.price)}</p>
+                        <img src="${prod.img}" alt="${prod.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-semibold text-xs sm:text-sm text-charcoal truncate">${prod.name}</h4>
+                            <p class="text-xs text-gold-700 font-bold mt-0.5">${formatCOP(prod.price)}</p>
                         </div>
-                        <div class="w-6 h-6 border flex items-center justify-center ${
-                            isSelected ? 'bg-obsidian border-obsidian text-white' : 'border-ivory-300'
+                        <div class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${
+                            isSelected ? 'bg-wine-600 border-wine-600 text-white' : 'border-cream-300'
                         }">
                             ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
                         </div>
@@ -743,7 +1270,7 @@
             const selectedProds = products.filter(p => comboSelection.includes(p.id));
 
             if (selectedProds.length === 0) {
-                container.innerHTML = `<p class="text-obsidian/45 text-center py-6 font-light">Aún no has seleccionado joyas para tu combo.</p>`;
+                container.innerHTML = `<p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas a la izquierda para armar tu combo.</p>`;
                 document.getElementById('combo-subtotal').textContent = "$0";
                 document.getElementById('combo-discount').textContent = "-$0";
                 document.getElementById('combo-total').textContent = "$0";
@@ -751,13 +1278,13 @@
             }
 
             container.innerHTML = selectedProds.map(p => `
-                <div class="flex justify-between items-center text-xs bg-ivory-100 px-3 py-2">
-                    <span class="font-normal text-obsidian">${p.name}</span>
-                    <span class="font-medium text-obsidian">${formatCOP(p.price)}</span>
+                <div class="flex justify-between items-center text-xs bg-cream-100 px-3 py-2 rounded-lg">
+                    <span class="font-medium text-charcoal truncate pr-2">${p.name}</span>
+                    <span class="font-semibold text-charcoal/80 shrink-0">${formatCOP(p.price)}</span>
                 </div>
             `).join('');
 
-            const subtotal = selectedProds.reduce((sum, p) => sum + p.price, 0);
+            const subtotal = selectedProds.reduce((sum, p) => sum + Number(p.price || 0), 0);
             const discount = selectedProds.length >= 2 ? Math.round(subtotal * 0.10) : 0;
             const total = subtotal - discount;
 
@@ -768,17 +1295,17 @@
 
         window.addComboToCart = function() {
             if (comboSelection.length < 2) {
-                alert("Selecciona al menos 2 joyas para armar tu combo con descuento.");
+                alert("Selecciona al menos 2 joyas para armar tu combo con 10% de descuento.");
                 return;
             }
             const selectedProds = products.filter(p => comboSelection.includes(p.id));
-            const subtotal = selectedProds.reduce((sum, p) => sum + p.price, 0);
+            const subtotal = selectedProds.reduce((sum, p) => sum + Number(p.price || 0), 0);
             const total = Math.round(subtotal * 0.90);
             const names = selectedProds.map(p => p.name).join(" + ");
 
             cart.push({
                 id: String(Date.now()),
-                name: `Combo Personalizado (${names})`,
+                name: `Combo 10% OFF (${names})`,
                 price: total,
                 qty: 1,
                 img: selectedProds[0].img
@@ -786,7 +1313,7 @@
             saveCart();
             comboSelection = [];
             renderComboBuilder();
-            toggleCart();
+            toggleCart(true);
         };
 
         // Carrito
@@ -800,7 +1327,7 @@
                 cart.push({ ...prod, qty: 1 });
             }
             saveCart();
-            toggleCart();
+            toggleCart(true);
         };
 
         window.updateQty = function(id, delta) {
@@ -828,9 +1355,9 @@
 
             if (cart.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-20 text-obsidian/45 space-y-3">
-                        <i class="fa-solid fa-bag-shopping text-3xl text-ivory-300"></i>
-                        <p class="text-xs tracking-wider uppercase">Tu bolsa de compras está vacía</p>
+                    <div class="text-center py-16 text-charcoal/50 space-y-2">
+                        <i class="fa-solid fa-bag-shopping text-3xl text-cream-300"></i>
+                        <p class="text-xs sm:text-sm">Tu carrito está vacío.</p>
                     </div>
                 `;
                 totalEl.textContent = "$0";
@@ -838,26 +1365,35 @@
             }
 
             container.innerHTML = cart.map(item => `
-                <div class="flex gap-3.5 bg-white p-3.5 border border-ivory-200 items-center">
-                    <img src="${item.img}" alt="${item.name}" class="w-16 h-20 object-cover bg-ivory-100">
-                    <div class="flex-1">
-                        <h4 class="font-editorial text-base font-medium text-obsidian">${item.name}</h4>
-                        <p class="text-xs font-medium text-gold-700 mt-0.5">${formatCOP(item.price)}</p>
-                        <div class="flex items-center gap-3 mt-2.5">
-                            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 border border-ivory-300 text-xs">-</button>
-                            <span class="text-xs font-medium">${item.qty}</span>
-                            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 border border-ivory-300 text-xs">+</button>
+                <div class="flex gap-3 bg-white p-3 rounded-xl border border-cream-200 items-center">
+                    <img src="${item.img}" alt="${item.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-semibold text-xs text-charcoal truncate">${item.name}</h4>
+                        <p class="text-xs font-bold text-gold-700 mt-0.5">${formatCOP(item.price)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">-</button>
+                            <span class="text-xs font-semibold">${item.qty}</span>
+                            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">+</button>
                         </div>
                     </div>
                 </div>
             `).join('');
 
-            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const total = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
             totalEl.textContent = formatCOP(total);
         }
 
-        window.toggleCart = function() {
-            document.getElementById('cart-drawer').classList.toggle('hidden');
+        window.toggleCart = function(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (typeof open === 'boolean') {
+                drawer.classList.toggle('hidden', !open);
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        };
+
+        window.toggleMobileMenu = function(open) {
+            document.getElementById('mobile-menu').classList.toggle('hidden', !open);
         };
 
         window.checkoutWhatsApp = function() {
@@ -867,11 +1403,11 @@
             }
             const name = document.getElementById('customer-name').value.trim() || "Cliente";
             const city = document.getElementById('customer-city').value.trim() || "Por confirmar";
-            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const total = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
 
             let message = `✨ *NUEVO PEDIDO - W REALS JOYERÍA 18K* ✨%0A%0A`;
             message += `👤 *Cliente:* ${encodeURIComponent(name)}%0A`;
-            message += `📍 *Ciudad/Dirección:* ${encodeURIComponent(city)}%0A%0A`;
+            message += `📍 *Entrega:* ${encodeURIComponent(city)}%0A%0A`;
             message += `🛍️ *Detalle del Pedido:*%0A`;
 
             cart.forEach(item => {
@@ -881,18 +1417,18 @@
             message += `%0A💰 *TOTAL:* ${encodeURIComponent(formatCOP(total))}%0A%0A`;
             message += `Quedo atento(a) para confirmar disponibilidad y medio de pago. ¡Gracias!`;
 
-            const phone = settings.whatsapp.replace(/\D/g, '');
+            const phone = String(settings.whatsapp || defaultSettings.whatsapp).replace(/\D/g, '');
             window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
         };
 
         window.contactWholesale = function() {
-            const phone = settings.whatsapp.replace(/\D/g, '');
-            const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Estoy interesado(a) en recibir el catálogo y precios para compras al por mayor.");
+            const phone = String(settings.whatsapp || defaultSettings.whatsapp).replace(/\D/g, '');
+            const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Estoy interesado(a) en recibir información y catálogo para compras al por mayor.");
             window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
         };
 
         window.openDirectWhatsApp = function() {
-            const phone = settings.whatsapp.replace(/\D/g, '');
+            const phone = String(settings.whatsapp || defaultSettings.whatsapp).replace(/\D/g, '');
             const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K.");
             window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
         };
@@ -907,6 +1443,19 @@
             document.getElementById('admin-modal').classList.add('hidden');
         };
 
+        window.switchAdminTab = function(tabName) {
+            ['products', 'advisors', 'store'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
+            });
+            document.querySelectorAll('.atab-btn').forEach(btn => {
+                if (btn.dataset.atab === tabName) {
+                    btn.className = 'atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-white';
+                } else {
+                    btn.className = 'atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal';
+                }
+            });
+        };
+
         function updateAdminModalView() {
             const loginBox = document.getElementById('admin-login-box');
             const contentBox = document.getElementById('admin-content-box');
@@ -915,6 +1464,7 @@
                 contentBox.classList.remove('hidden');
                 document.getElementById('admin-active-email').textContent = currentUser.email;
                 renderAdminProducts();
+                renderAdminAdvisors();
             } else {
                 loginBox.classList.remove('hidden');
                 contentBox.classList.add('hidden');
@@ -966,99 +1516,217 @@
         window.saveStoreSettings = async function() {
             if (!requireAuth()) return;
             const updated = {
+                ...settings,
                 whatsapp: document.getElementById('cfg-whatsapp').value.trim() || defaultSettings.whatsapp,
-                location: document.getElementById('cfg-location').value.trim() || defaultSettings.location,
+                address: document.getElementById('cfg-address').value.trim() || defaultSettings.address,
+                mapsUrl: document.getElementById('cfg-maps').value.trim() || defaultSettings.mapsUrl,
+                hours: document.getElementById('cfg-hours').value.trim() || defaultSettings.hours,
                 banner: document.getElementById('cfg-banner').value.trim() || defaultSettings.banner,
-                heroImg: document.getElementById('cfg-hero-img').value.trim() || defaultSettings.heroImg
+                heroImg: document.getElementById('cfg-hero-img').value.trim() || defaultSettings.heroImg,
+                advisors: getAdvisorsList()
             };
             try {
                 await setDoc(doc(db, 'settings', 'store'), updated);
                 settings = updated;
                 applySettings();
-                alert("Configuración guardada correctamente.");
+                alert("Configuración guardada en la nube.");
             } catch (err) {
-                alert("Error al guardar configuración: " + err.message);
+                alert("Error al guardar: " + err.message);
             }
         };
 
-        window.addProduct = async function() {
+        window.addAdvisor = async function() {
             if (!requireAuth()) return;
-            const name = document.getElementById('new-prod-name').value.trim();
-            const category = document.getElementById('new-prod-cat').value;
-            const price = parseInt(document.getElementById('new-prod-price').value);
-            const img = document.getElementById('new-prod-img').value.trim() || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80";
-            const desc = document.getElementById('new-prod-desc').value.trim() || "Oro Laminado 18K • 30 micras";
+            const name = document.getElementById('adv-name').value.trim();
+            const role = document.getElementById('adv-role').value.trim() || "Asesoría personalizada W Reals";
+            const phone = document.getElementById('adv-phone').value.trim().replace(/\D/g, '');
 
-            if (!name || !price) {
-                alert("Por favor completa al menos el nombre y el precio.");
+            if (!name || !phone) {
+                alert("Escribe el nombre del asesor y su número de WhatsApp con código de país (ej. 573001234567).");
                 return;
             }
 
-            const newId = String(Date.now());
-            const newProd = {
-                id: newId,
+            const nextAdvisors = [...getAdvisorsList(), { id: "adv-" + Date.now(), name, role, phone }];
+            try {
+                await setDoc(doc(db, 'settings', 'store'), { ...settings, advisors: nextAdvisors });
+                document.getElementById('adv-name').value = "";
+                document.getElementById('adv-role').value = "";
+                document.getElementById('adv-phone').value = "";
+            } catch (err) {
+                alert("Error al agregar asesor: " + err.message);
+            }
+        };
+
+        window.editAdvisorPhone = async function(advId) {
+            if (!requireAuth()) return;
+            const currentList = getAdvisorsList();
+            const target = currentList.find(a => a.id === advId);
+            if (!target) return;
+            const newPhone = prompt(`Nuevo WhatsApp para ${target.name} (con 57):`, target.phone);
+            if (!newPhone) return;
+            const clean = newPhone.replace(/\D/g, '');
+            if (!clean) return;
+            const nextList = currentList.map(a => a.id === advId ? { ...a, phone: clean } : a);
+            await setDoc(doc(db, 'settings', 'store'), { ...settings, advisors: nextList });
+        };
+
+        window.deleteAdvisor = async function(advId) {
+            if (!requireAuth()) return;
+            const currentList = getAdvisorsList();
+            if (currentList.length <= 1) {
+                alert("Deja al menos 1 asesor activo.");
+                return;
+            }
+            const nextList = currentList.filter(a => a.id !== advId);
+            await setDoc(doc(db, 'settings', 'store'), { ...settings, advisors: nextList });
+        };
+
+        function renderAdminAdvisors() {
+            const list = document.getElementById('admin-advisors-list');
+            const advisors = getAdvisorsList();
+            list.innerHTML = advisors.map(a => `
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-cream-50 px-4 py-2.5 rounded-lg border border-cream-200 text-xs">
+                    <div>
+                        <span class="font-bold text-charcoal">${a.name}</span>
+                        <span class="text-charcoal/65 ml-2">• +${a.phone} (${a.role})</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="editAdvisorPhone('${a.id}')" class="text-gold-700 hover:underline font-semibold">Cambiar número</button>
+                        <button onclick="deleteAdvisor('${a.id}')" class="text-wine-700 hover:underline font-semibold">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.startEditProduct = function(id) {
+            const prod = products.find(p => String(p.id) === String(id));
+            if (!prod) return;
+            editingProductId = String(prod.id);
+            document.getElementById('prod-form-title').textContent = `Editando: ${prod.name}`;
+            document.getElementById('cancel-edit-prod-btn').classList.remove('hidden');
+            document.getElementById('save-prod-btn').textContent = "Guardar Cambios de la Joya";
+
+            document.getElementById('prod-name').value = prod.name || "";
+            document.getElementById('prod-cat').value = prod.category || "Cadenas";
+            document.getElementById('prod-price').value = prod.price || "";
+            document.getElementById('prod-old-price').value = prod.oldPrice || "";
+            document.getElementById('prod-img-url').value = prod.img || "";
+            document.getElementById('prod-img-preview').src = prod.img || "";
+            document.getElementById('prod-desc').value = prod.desc || "";
+            document.getElementById('prod-bestseller').checked = Boolean(prod.bestseller);
+            document.getElementById('prod-discount-badge').checked = Boolean(prod.discountBadge);
+            document.getElementById('prod-new-badge').checked = Boolean(prod.newBadge);
+
+            switchAdminTab('products');
+            document.getElementById('admin-content-box').scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.cancelProductEdit = function() {
+            editingProductId = null;
+            document.getElementById('prod-form-title').textContent = "Agregar Nueva Joya";
+            document.getElementById('cancel-edit-prod-btn').classList.add('hidden');
+            document.getElementById('save-prod-btn').textContent = "+ Guardar Joya en Catálogo";
+
+            document.getElementById('prod-name').value = "";
+            document.getElementById('prod-price').value = "";
+            document.getElementById('prod-old-price').value = "";
+            document.getElementById('prod-img-url').value = "";
+            document.getElementById('prod-file-input').value = "";
+            document.getElementById('prod-desc').value = "";
+            document.getElementById('prod-bestseller').checked = false;
+            document.getElementById('prod-discount-badge').checked = false;
+            document.getElementById('prod-new-badge').checked = false;
+        };
+
+        window.saveProductForm = async function() {
+            if (!requireAuth()) return;
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-cat').value;
+            const price = parseInt(document.getElementById('prod-price').value, 10);
+            const oldPrice = parseInt(document.getElementById('prod-old-price').value, 10) || 0;
+            const img = document.getElementById('prod-img-url').value.trim() || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80";
+            const desc = document.getElementById('prod-desc').value.trim() || "Oro Laminado 18K • 30 micras";
+            const bestseller = document.getElementById('prod-bestseller').checked;
+            const discountBadge = document.getElementById('prod-discount-badge').checked || (oldPrice > price && price > 0);
+            const newBadge = document.getElementById('prod-new-badge').checked;
+
+            if (!name || !price) {
+                alert("Completa al menos el nombre y el precio actual de la joya.");
+                return;
+            }
+
+            const existing = editingProductId ? products.find(p => String(p.id) === String(editingProductId)) : null;
+            const prodId = existing ? String(existing.id) : String(Date.now());
+            const prodOrder = existing && typeof existing.order === 'number' ? existing.order : Date.now();
+
+            const payload = {
+                id: prodId,
                 name,
                 category,
                 price,
+                oldPrice,
                 desc,
                 img,
-                order: Date.now()
+                bestseller,
+                discountBadge,
+                newBadge,
+                order: prodOrder
             };
 
             try {
-                await setDoc(doc(db, 'products', newId), newProd);
-                document.getElementById('new-prod-name').value = "";
-                document.getElementById('new-prod-price').value = "";
-                document.getElementById('new-prod-img').value = "";
-                document.getElementById('new-prod-desc').value = "";
+                await setDoc(doc(db, 'products', prodId), payload);
+                cancelProductEdit();
             } catch (err) {
-                alert("Error al agregar producto: " + err.message);
+                alert("No se pudo guardar la joya: " + err.message);
             }
         };
 
         window.deleteProduct = async function(id) {
             if (!requireAuth()) return;
+            if (!confirm("¿Eliminar esta joya del catálogo?")) return;
             try {
                 await deleteDoc(doc(db, 'products', String(id)));
             } catch (err) {
-                alert("Error al eliminar producto: " + err.message);
+                alert("Error al eliminar: " + err.message);
             }
         };
 
         function renderAdminProducts() {
+            document.getElementById('admin-prod-count').textContent = products.length;
             const list = document.getElementById('admin-products-list');
             list.innerHTML = products.map(p => `
-                <div class="flex justify-between items-center bg-ivory-100 px-4 py-2.5 border border-ivory-200 text-xs">
-                    <div>
-                        <span class="font-semibold text-obsidian">${p.name}</span>
-                        <span class="text-obsidian/60 ml-2">(${p.category} • ${formatCOP(p.price)})</span>
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-cream-50 px-3.5 py-2.5 rounded-lg border border-cream-200 text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${p.img}" alt="${p.name}" class="w-10 h-12 rounded object-cover bg-white shrink-0">
+                        <div class="truncate">
+                            <span class="font-bold text-charcoal">${p.name}</span>
+                            <span class="text-gold-700 font-semibold ml-1.5">${formatCOP(p.price)}</span>
+                            ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-charcoal/45 line-through ml-1">${formatCOP(p.oldPrice)}</span>` : ''}
+                        </div>
                     </div>
-                    <button onclick="deleteProduct('${p.id}')" class="text-red-700 hover:underline font-medium">
-                        Eliminar
-                    </button>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <button onclick="startEditProduct('${p.id}')" class="text-gold-700 hover:underline font-semibold">Editar</button>
+                        <button onclick="deleteProduct('${p.id}')" class="text-wine-700 hover:underline font-semibold">Eliminar</button>
+                    </div>
                 </div>
             `).join('');
         }
 
         window.resetDemoData = async function() {
             if (!requireAuth()) return;
-            if (confirm("¿Restaurar los productos originales de fábrica?")) {
+            if (confirm("¿Restaurar las joyas base iniciales en Firestore?")) {
                 try {
                     const batch = writeBatch(db);
-                    products.forEach(p => {
-                        batch.delete(doc(db, 'products', String(p.id)));
-                    });
-                    defaultProducts.forEach(p => {
-                        batch.set(doc(db, 'products', String(p.id)), p);
-                    });
+                    products.forEach(p => batch.delete(doc(db, 'products', String(p.id))));
+                    defaultProducts.forEach(p => batch.set(doc(db, 'products', String(p.id)), p));
                     await batch.commit();
                 } catch (err) {
-                    alert("Error al restaurar catálogo: " + err.message);
+                    alert("Error al restaurar: " + err.message);
                 }
             }
         };
 
-        // Listeners en tiempo real de Firestore
+        // Listeners en tiempo real desde Firestore
         onSnapshot(doc(db, 'settings', 'store'), (snap) => {
             if (snap.exists()) {
                 settings = { ...defaultSettings, ...snap.data() };
@@ -1079,13 +1747,13 @@
             } else {
                 products = [];
             }
-            renderCategories();
+            renderCategoryPills();
             renderProducts();
             renderComboBuilder();
             if (currentUser) renderAdminProducts();
         });
 
-        // Atajos adicionales de acceso al panel (Triple toque en footer o Ctrl + Alt + A)
+        // Atajos adicionales al panel: triple toque en footer o Ctrl + Alt + A
         let adminTaps = 0;
         let tapTimer;
         document.querySelector('footer').addEventListener('click', () => {
@@ -1105,9 +1773,10 @@
             }
         });
 
-        // Inicializar
+        // Inicialización inicial
+        renderCircularCategories();
         applySettings();
-        renderCategories();
+        renderCategoryPills();
         renderProducts();
         renderComboBuilder();
         renderCart();
