@@ -253,6 +253,58 @@
                 </p>
             </div>
         </div>
+
+        <!-- Tabla Comparativa: Oro Laminado 18K vs Baño de Oro vs Oro Macizo 18K -->
+        <div class="mt-14 bg-white rounded-2xl card-shadow border border-cream-200 overflow-hidden">
+            <div class="p-6 bg-cream-100 border-b border-cream-200 text-center">
+                <span class="text-gold-600 text-[11px] uppercase tracking-[0.25em] font-semibold">Conoce la Diferencia</span>
+                <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-charcoal mt-1">Oro Laminado 18K vs. Baño de Oro vs. Oro Macizo 18K</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-cream-50 border-b border-cream-200 text-charcoal uppercase tracking-wider text-[11px]">
+                            <th class="p-4 font-bold">Característica</th>
+                            <th class="p-4 font-bold text-gold-700 bg-gold-400/10">Oro Laminado 18K (30 Micras)</th>
+                            <th class="p-4 font-bold">Baño de Oro / Chapa</th>
+                            <th class="p-4 font-bold">Oro Macizo 18K</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-cream-200 text-charcoal/80">
+                        <tr>
+                            <td class="p-4 font-semibold text-charcoal">Proceso y Espesor</td>
+                            <td class="p-4 font-semibold text-gold-700 bg-gold-400/5">Láminas reales de oro 18K fundidas (30 micras de espesor)</td>
+                            <td class="p-4">Película superficial muy delgada (menos de 1 micra)</td>
+                            <td class="p-4">100% aleación sólida de oro de 18 quilates</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-charcoal">Resistencia al agua y sudor</td>
+                            <td class="p-4 bg-gold-400/5">Alta resistencia al uso diario, agua y sudor sin pelarse</td>
+                            <td class="p-4">Se desgasta, opaca o cambia de tono en poco tiempo</td>
+                            <td class="p-4">Máxima resistencia y durabilidad de por vida</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-charcoal">Tonalidad y Brillo</td>
+                            <td class="p-4 bg-gold-400/5">Idéntico al oro italiano 18K (no se ve cobrizo ni amarillo falso)</td>
+                            <td class="p-4">Brillo inicial que pierde intensidad al rozar la piel</td>
+                            <td class="p-4">Tonalidad oro 18K original</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-charcoal">Material Base</td>
+                            <td class="p-4 bg-gold-400/5">Núcleo hipoalergénico libre de níquel</td>
+                            <td class="p-4">Latón o cobre común (puede causar alergia al desgastarse)</td>
+                            <td class="p-4">Oro sólido 18K</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-charcoal">Inversión / Precio</td>
+                            <td class="p-4 font-semibold text-gold-700 bg-gold-400/5">Accesible con respaldo y garantía escrita</td>
+                            <td class="p-4">Muy económico, pero desechable a corto plazo</td>
+                            <td class="p-4">Muy costoso</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </section>
 
     <!-- Wholesale Section -->
@@ -423,7 +475,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBZyACcc9mTBD2hQJTvxHqr5A2gDVWQ8Nk",
