@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth overflow-x-clip">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,11 +41,12 @@
         }
     </script>
     <style>
-        body {
+        html, body {
             background-color: #FFFFFF;
             color: #191817;
             font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
+            max-width: 100%;
+            overflow-x: clip;
         }
         .font-editorial {
             font-family: 'Cormorant Garamond', Georgia, serif;
@@ -84,27 +85,27 @@
 <body class="antialiased selection:bg-gold-500 selection:text-white">
 
     <!-- Encabezado Principal -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-200">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-200 max-w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 sm:h-20">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
                 <!-- Botón menú móvil -->
-                <button onclick="toggleMobileMenu(true)" aria-label="Abrir menú" class="lg:hidden p-2 -ml-2 text-charcoal hover:text-wine-600 transition">
+                <button onclick="toggleMobileMenu(true)" aria-label="Abrir menú" class="lg:hidden p-2 -ml-2 text-charcoal hover:text-wine-600 transition shrink-0">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
 
                 <!-- Marca -->
-                <a href="#" class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500 bg-cream-100 flex items-center justify-center text-wine-700 font-editorial italic font-bold text-xl">
+                <a href="#" class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500 bg-cream-100 flex items-center justify-center text-wine-700 font-editorial italic font-bold text-xl shrink-0">
                         W
                     </div>
-                    <div class="leading-none">
-                        <span id="brand-name-nav" class="font-editorial italic text-xl sm:text-2xl font-semibold text-wine-700 block">W Reals</span>
-                        <span class="text-[9px] uppercase tracking-[0.28em] text-charcoal/65 font-semibold">Joyería 18K</span>
+                    <div class="leading-none truncate">
+                        <span id="brand-name-nav" class="font-editorial italic text-xl sm:text-2xl font-semibold text-wine-700 block truncate">W Reals</span>
+                        <span class="text-[9px] uppercase tracking-[0.25em] text-charcoal/65 font-semibold block">Joyería 18K</span>
                     </div>
                 </a>
 
                 <!-- Navegación Desktop -->
-                <nav class="hidden lg:flex items-center gap-8 text-[11px] uppercase tracking-[0.2em] font-medium text-charcoal/80">
+                <nav class="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em] font-medium text-charcoal/80">
                     <a href="#vitrina" class="hover:text-wine-600 transition">Inicio</a>
                     <a href="#categorias-circulares" class="hover:text-wine-600 transition">Colecciones</a>
                     <a href="#vitrina" class="hover:text-wine-600 transition">Catálogo</a>
@@ -115,14 +116,14 @@
                 </nav>
 
                 <!-- Acciones Derecha -->
-                <div class="flex items-center gap-1.5 sm:gap-3">
+                <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
                     <button onclick="toggleSearchBar()" aria-label="Buscar joya" class="p-2 text-charcoal/75 hover:text-wine-600 transition">
                         <i class="fa-solid fa-magnifying-glass text-sm sm:text-base"></i>
                     </button>
                     <button onclick="openAdminModal()" title="Panel Administrador" class="p-2 text-charcoal/60 hover:text-gold-700 transition">
                         <i class="fa-solid fa-gear text-sm sm:text-base"></i>
                     </button>
-                    <button onclick="toggleCart(true)" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-cream-300 bg-cream-100 hover:border-gold-500 text-charcoal text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition">
+                    <button onclick="toggleCart(true)" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border border-cream-300 bg-cream-100 hover:border-gold-500 text-charcoal text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition">
                         <i class="fa-solid fa-bag-shopping text-wine-600"></i>
                         <span class="hidden sm:inline">Carrito</span>
                         <span id="cart-count" class="bg-wine-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
@@ -131,18 +132,21 @@
             </div>
 
             <!-- Barra de Búsqueda Desplegable -->
-            <div id="search-bar-box" class="hidden pb-4 pt-1 border-t border-cream-200">
-                <div class="relative max-w-xl mx-auto">
-                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar cadena, pulsera, anillo, topo, dije..." class="w-full pl-4 pr-10 py-2.5 text-xs sm:text-sm bg-cream-100 border border-cream-300 rounded-full focus:outline-none focus:border-gold-500">
-                    <button onclick="clearSearch()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal/50 hover:text-charcoal text-xs">
+            <div id="search-bar-box" class="hidden pb-4 pt-2 border-t border-cream-200">
+                <div class="flex items-center gap-2 max-w-xl mx-auto">
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar cadena, pulsera, anillo, topo, dije..." class="flex-1 min-w-0 px-4 py-2.5 text-xs sm:text-sm bg-cream-100 border border-cream-300 rounded-full focus:outline-none focus:border-gold-500">
+                    <button onclick="handleSearch(document.getElementById('search-input').value)" class="px-4 py-2.5 rounded-full bg-charcoal text-white text-[11px] font-semibold uppercase tracking-wider shrink-0">
+                        Buscar
+                    </button>
+                    <button onclick="clearSearch()" aria-label="Limpiar búsqueda" class="p-2 text-charcoal/50 hover:text-charcoal text-xs shrink-0">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Cintillo Superior con Rotación -->
-        <div class="announcement-bar text-white text-[10px] sm:text-xs uppercase tracking-[0.2em] py-2 px-4 text-center font-medium">
+        <!-- Cintillo Superior -->
+        <div class="announcement-bar text-white text-[10px] sm:text-xs uppercase tracking-[0.18em] py-2 px-4 text-center font-medium truncate">
             <span id="top-banner">Envíos Nacionales e Internacionales • Oro Laminado 18K (30 Micras) • Garantía Certificada</span>
         </div>
     </header>
@@ -150,31 +154,31 @@
     <!-- Menú Móvil -->
     <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden">
         <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-black/50"></div>
-        <div class="relative w-72 max-w-[82vw] h-full bg-white p-6 flex flex-col justify-between shadow-2xl">
+        <div class="relative w-72 max-w-[85vw] h-full bg-white p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
             <div>
                 <div class="flex items-center justify-between pb-5 border-b border-cream-200">
                     <span class="font-editorial italic text-2xl font-semibold text-wine-700">W Reals</span>
                     <button onclick="toggleMobileMenu(false)" class="p-1 text-charcoal/60 text-xl">&times;</button>
                 </div>
                 <nav class="mt-6 flex flex-col space-y-4 text-xs uppercase tracking-[0.2em] font-medium text-charcoal">
-                    <a href="#vitrina" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Vitrina / Catálogo</a>
-                    <a href="#categorias-circulares" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Categorías</a>
+                    <a href="#vitrina" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Inicio / Vitrina</a>
+                    <a href="#categorias-circulares" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Colecciones</a>
                     <a href="#combos" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Arma tu Combo</a>
                     <a href="#calidad" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Por qué Oro Laminado 18K</a>
                     <a href="#mayoristas" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Mayoristas</a>
                     <a href="#asesores-contacto" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Asesores WhatsApp</a>
                 </nav>
             </div>
-            <button onclick="toggleMobileMenu(false); openAdminModal();" class="w-full py-3 rounded-full border border-cream-300 text-[11px] uppercase tracking-widest font-semibold text-charcoal/80">
+            <button onclick="toggleMobileMenu(false); openAdminModal();" class="mt-6 w-full py-3 rounded-full border border-cream-300 text-[11px] uppercase tracking-widest font-semibold text-charcoal/80">
                 <i class="fa-solid fa-gear mr-1.5 text-gold-700"></i> Panel Administrador
             </button>
         </div>
     </div>
 
     <!-- Portada Editorial Compacta -->
-    <section class="bg-cream-100 border-b border-cream-200">
+    <section class="bg-cream-100 border-b border-cream-200 max-w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 grid md:grid-cols-12 gap-6 sm:gap-10 items-center">
-            <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <div class="md:col-span-6 min-w-0 space-y-4 text-center md:text-left">
                 <p class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-wine-700 font-semibold">
                     Oro Laminado 18K • 30 Micras
                 </p>
@@ -193,7 +197,7 @@
                     </a>
                 </div>
             </div>
-            <div class="md:col-span-6">
+            <div class="md:col-span-6 min-w-0">
                 <div class="aspect-[16/10] rounded-2xl overflow-hidden border border-cream-300 bg-white card-editorial">
                     <img id="hero-image" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85" alt="Colección W Reals Joyería Oro Laminado 18K" class="w-full h-full object-cover">
                 </div>
@@ -202,13 +206,20 @@
     </section>
 
     <!-- Categorías Circulares -->
-    <section id="categorias-circulares" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
-        <div class="relative flex items-center">
+    <section id="categorias-circulares" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-7 min-w-0">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="font-editorial italic text-2xl sm:text-3xl font-semibold text-charcoal">Colecciones</h2>
+            <a href="#vitrina" onclick="filterCategory('Todos')" class="text-[11px] font-semibold text-wine-700 hover:underline">
+                Ver todo el catálogo →
+            </a>
+        </div>
+
+        <div class="relative flex items-center min-w-0">
             <button onclick="scrollCategories(-1)" aria-label="Categorías anteriores" class="hidden sm:flex w-9 h-9 rounded-full border border-cream-300 bg-white hover:border-gold-500 items-center justify-center text-charcoal/75 shrink-0 mr-3 transition">
                 <i class="fa-solid fa-chevron-left text-xs"></i>
             </button>
 
-            <div id="circular-categories-row" class="flex-1 flex gap-5 sm:gap-7 overflow-x-auto no-scrollbar py-2 justify-start md:justify-center">
+            <div id="circular-categories-row" class="flex-1 min-w-0 flex gap-4 sm:gap-7 overflow-x-auto no-scrollbar py-2 justify-start md:justify-center">
                 <!-- Rendered by JS -->
             </div>
 
@@ -219,24 +230,24 @@
     </section>
 
     <!-- Barra de Confianza (4 Columnas) -->
-    <section class="bg-cream-100/80 border-y border-cream-200 py-8">
+    <section class="bg-cream-100/80 border-y border-cream-200 py-8 max-w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            <div class="space-y-1 px-2">
+            <div class="min-w-0 space-y-1 px-1">
                 <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">30 micras</p>
                 <p class="text-xs font-semibold text-charcoal">Oro Laminado 18K</p>
                 <p class="text-[11px] text-charcoal/65">Alta adherencia y brillo duradero.</p>
             </div>
-            <div class="space-y-1 px-2">
+            <div class="min-w-0 space-y-1 px-1">
                 <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">Garantía</p>
                 <p class="text-xs font-semibold text-charcoal">Respaldo escrito</p>
                 <p class="text-[11px] text-charcoal/65">Cubre tono y calidad de la pieza.</p>
             </div>
-            <div class="space-y-1 px-2">
-                <p id="trust-location-title" class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">Punto Físico</p>
+            <div class="min-w-0 space-y-1 px-1">
+                <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">Punto Físico</p>
                 <p class="text-xs font-semibold text-charcoal">Atención personalizada</p>
                 <p class="text-[11px] text-charcoal/65">Asesoría directa en cada compra.</p>
             </div>
-            <div class="space-y-1 px-2">
+            <div class="min-w-0 space-y-1 px-1">
                 <p class="font-editorial italic text-2xl sm:text-3xl font-semibold text-wine-700">Envíos</p>
                 <p class="text-xs font-semibold text-charcoal">Nacionales e internacionales</p>
                 <p class="text-[11px] text-charcoal/65">Despachos seguros con seguimiento.</p>
@@ -245,11 +256,11 @@
     </section>
 
     <!-- Vitrina con Filtros Rápidos y Categorías -->
-    <section id="vitrina" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <section id="vitrina" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 min-w-0">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Vitrina</h2>
 
-            <!-- Filtros Rápidos Estilo Referencia -->
+            <!-- Filtros Rápidos -->
             <div class="flex flex-wrap gap-2">
                 <button onclick="setQuickFilter('all')" data-qf="all" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-charcoal text-white transition">
                     <i class="fa-regular fa-star mr-1"></i> Todo el catálogo
@@ -267,7 +278,7 @@
         </div>
 
         <!-- Filtros por Categoría de Joya -->
-        <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-8">
+        <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-8 min-w-0">
             <!-- Rendered by JS -->
         </div>
 
@@ -278,26 +289,24 @@
     </section>
 
     <!-- Arma tu Combo -->
-    <section id="combos" class="py-16 bg-cream-100 border-y border-cream-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
-                <div>
-                    <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Arma tu combo</h2>
-                    <p class="text-xs sm:text-sm text-charcoal/70 mt-1">
-                        Elige 2 o más piezas del catálogo y recibe automáticamente un <strong class="text-wine-700">10% de descuento</strong> en tu combo.
-                    </p>
-                </div>
+    <section id="combos" class="py-16 bg-cream-100 border-y border-cream-200 max-w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
+            <div class="mb-10">
+                <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Arma tu combo</h2>
+                <p class="text-xs sm:text-sm text-charcoal/70 mt-1">
+                    Elige 2 o más piezas del catálogo y recibe automáticamente un <strong class="text-wine-700">10% de descuento</strong> en tu combo.
+                </p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
-                <div id="combo-items-list" class="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
+                <div id="combo-items-list" class="lg:col-span-7 min-w-0 grid sm:grid-cols-2 gap-3.5">
                     <!-- Rendered by JS -->
                 </div>
 
-                <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-cream-300 card-editorial lg:sticky lg:top-28">
+                <div class="lg:col-span-5 min-w-0 bg-white p-6 rounded-2xl border border-cream-300 card-editorial lg:sticky lg:top-28">
                     <h3 class="font-editorial text-2xl font-semibold text-charcoal border-b border-cream-200 pb-3">Resumen de tu Combo</h3>
                     <div id="selected-combo-list" class="py-4 space-y-2.5 min-h-[100px] text-xs">
-                        <p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas a la izquierda para armar tu combo.</p>
+                        <p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas para armar tu combo.</p>
                     </div>
                     <div class="border-t border-cream-200 pt-4 space-y-2 text-xs sm:text-sm">
                         <div class="flex justify-between text-charcoal/70">
@@ -322,10 +331,10 @@
     </section>
 
     <!-- Comparativa: Oro Laminado 18K vs Baño de Oro vs Oro Macizo 18K -->
-    <section id="calidad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <section id="calidad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 min-w-0">
         <div class="grid lg:grid-cols-12 gap-8 items-start">
             <!-- Columna Izquierda Explicativa -->
-            <div class="lg:col-span-4 space-y-4">
+            <div class="lg:col-span-4 min-w-0 space-y-3.5">
                 <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
                     ¿Por qué oro laminado 18K?
                 </h2>
@@ -333,154 +342,110 @@
                     Así se compara nuestro <strong>Oro Laminado 18K (30 micras)</strong> frente al <strong>Baño de Oro</strong> tradicional y al <strong>Oro Macizo 18K</strong>.
                 </p>
                 <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
-                    Es hipoalergénico, libre de níquel y plomo, y ofrece el tono dorado y la presencia de joyería fina a un precio mucho más accesible.
+                    Es hipoalergénico, sin níquel ni plomo, y brinda tono y presencia de joyería 18K a un precio accesible.
                 </p>
                 <a href="#asesores-contacto" class="inline-block text-xs font-semibold text-wine-700 underline underline-offset-4 hover:text-gold-700">
-                    Consultar condiciones de garantía
+                    Ver condiciones de la garantía
                 </a>
             </div>
 
-            <!-- Columna Derecha: Tabla Comparativa Visual -->
-            <div class="lg:col-span-8 bg-white rounded-2xl border border-cream-300 card-editorial overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full min-w-[580px] text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-cream-200">
-                                <th class="p-4 align-bottom">
-                                    <p class="font-editorial italic text-lg text-charcoal/80 font-normal">Cómo va el oro en cada caso</p>
-                                </th>
-                                <th class="p-4 text-center w-40">
-                                    <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-gold-700">
-                                        <i class="fa-solid fa-coins text-lg"></i>
-                                    </div>
-                                    <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Oro Macizo 18K</p>
-                                    <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Oro en toda la pieza</p>
-                                </th>
-                                <th class="p-4 text-center w-48 bg-cream-100/90 border-x border-gold-400/50 relative">
-                                    <span class="inline-block bg-gold-500 text-white text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1.5">
-                                        Recomendado
-                                    </span>
-                                    <div class="w-12 h-12 rounded-full mx-auto mb-2 bg-white border-2 border-gold-500 flex items-center justify-center text-wine-700 shadow-xs">
-                                        <i class="fa-solid fa-layer-group text-lg"></i>
-                                    </div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-wine-700">Oro Laminado 18K</p>
-                                    <p class="text-[10px] text-charcoal/75 font-medium mt-0.5">30 micras de oro 18K</p>
-                                </th>
-                                <th class="p-4 text-center w-40">
-                                    <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-charcoal/60">
-                                        <i class="fa-solid fa-droplet text-base"></i>
-                                    </div>
-                                    <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Baño de Oro</p>
-                                    <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Capa delgada superficial</p>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-cream-200 text-xs">
-                            <tr>
-                                <td class="p-4 font-semibold text-charcoal">
-                                    <i class="fa-solid fa-shield-halved text-gold-700 mr-2"></i>Durabilidad
-                                </td>
-                                <td class="p-4 text-center text-emerald-700 font-medium">
-                                    <i class="fa-solid fa-check mr-1"></i>Máxima
-                                </td>
-                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
-                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
-                                        <i class="fa-solid fa-check mr-1"></i>Alta para uso diario
-                                    </span>
-                                </td>
-                                <td class="p-4 text-center text-wine-600">
-                                    <i class="fa-solid fa-xmark mr-1"></i>Baja
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-semibold text-charcoal">
-                                    <i class="fa-solid fa-ruler-combined text-gold-700 mr-2"></i>Espesor
-                                </td>
-                                <td class="p-4 text-center text-emerald-700 font-medium">
-                                    <i class="fa-solid fa-check mr-1"></i>Todo en oro 18K
-                                </td>
-                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
-                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
-                                        <i class="fa-solid fa-check mr-1"></i>30 micras laminadas
-                                    </span>
-                                </td>
-                                <td class="p-4 text-center text-wine-600">
-                                    <i class="fa-solid fa-xmark mr-1"></i>Micro-capa delgada
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-semibold text-charcoal">
-                                    <i class="fa-regular fa-gem text-gold-700 mr-2"></i>Resistencia al desgaste
-                                </td>
-                                <td class="p-4 text-center text-emerald-700 font-medium">
-                                    <i class="fa-solid fa-check mr-1"></i>Total
-                                </td>
-                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
-                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
-                                        <i class="fa-solid fa-check mr-1"></i>Excelente
-                                    </span>
-                                </td>
-                                <td class="p-4 text-center text-wine-600">
-                                    <i class="fa-solid fa-xmark mr-1"></i>Baja
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-semibold text-charcoal">
-                                    <i class="fa-regular fa-eye text-gold-700 mr-2"></i>Apariencia
-                                </td>
-                                <td class="p-4 text-center text-emerald-700 font-medium">
-                                    <i class="fa-solid fa-check mr-1"></i>Oro 18K
-                                </td>
-                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
-                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
-                                        <i class="fa-solid fa-check mr-1"></i>Tono oro 18K real
-                                    </span>
-                                </td>
-                                <td class="p-4 text-center text-wine-600">
-                                    <i class="fa-solid fa-xmark mr-1"></i>Se desgasta pronto
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-semibold text-charcoal">
-                                    <i class="fa-solid fa-tag text-gold-700 mr-2"></i>Precio
-                                </td>
-                                <td class="p-4 text-center text-wine-600">
-                                    <i class="fa-solid fa-xmark mr-1"></i>Muy alto
-                                </td>
-                                <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
-                                    <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
-                                        <i class="fa-solid fa-check mr-1"></i>Accesible
-                                    </span>
-                                </td>
-                                <td class="p-4 text-center text-emerald-700 font-medium">
-                                    <i class="fa-solid fa-check mr-1"></i>Económico
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <!-- Columna Derecha: Vista Móvil (Bloques por criterio, sin scroll lateral) -->
+            <div class="lg:hidden min-w-0 space-y-4">
+                <div class="bg-cream-100 border border-cream-300 rounded-2xl p-4">
+                    <p class="font-editorial italic text-lg font-semibold text-charcoal mb-3 text-center">Cómo va el oro en cada caso</p>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-white rounded-xl p-2.5 border border-cream-200">
+                            <div class="w-9 h-9 rounded-full mx-auto mb-1.5 bg-cream-100 border border-cream-300 flex items-center justify-center text-gold-700">
+                                <i class="fa-solid fa-coins text-sm"></i>
+                            </div>
+                            <p class="text-[10px] font-bold uppercase text-charcoal leading-tight">Oro Macizo</p>
+                            <p class="text-[9px] text-charcoal/60 mt-0.5 leading-tight">Toda la pieza</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-2.5 border-2 border-gold-500 shadow-xs">
+                            <span class="inline-block bg-gold-500 text-white text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">
+                                Recomendado
+                            </span>
+                            <div class="w-9 h-9 rounded-full mx-auto mb-1 bg-cream-100 border border-gold-500 flex items-center justify-center text-wine-700">
+                                <i class="fa-solid fa-layer-group text-sm"></i>
+                            </div>
+                            <p class="text-[10px] font-bold uppercase text-wine-700 leading-tight">Laminado 18K</p>
+                            <p class="text-[9px] text-charcoal/75 font-medium mt-0.5 leading-tight">30 micras 18K</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-2.5 border border-cream-200">
+                            <div class="w-9 h-9 rounded-full mx-auto mb-1.5 bg-cream-100 border border-cream-300 flex items-center justify-center text-charcoal/60">
+                                <i class="fa-solid fa-droplet text-sm"></i>
+                            </div>
+                            <p class="text-[10px] font-bold uppercase text-charcoal leading-tight">Baño de Oro</p>
+                            <p class="text-[9px] text-charcoal/60 mt-0.5 leading-tight">1 capa delgada</p>
+                        </div>
+                    </div>
                 </div>
+
+                <div id="mobile-comparison-cards" class="space-y-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Vista Computador (Tabla Comparativa Completa) -->
+            <div class="hidden lg:block lg:col-span-8 min-w-0 bg-white rounded-2xl border border-cream-300 card-editorial overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-cream-200">
+                            <th class="p-4 align-bottom">
+                                <p class="font-editorial italic text-lg text-charcoal/85 font-normal">Cómo va el oro en cada caso</p>
+                            </th>
+                            <th class="p-4 text-center w-40">
+                                <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-gold-700">
+                                    <i class="fa-solid fa-coins text-lg"></i>
+                                </div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Oro Macizo</p>
+                                <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Oro en toda la pieza</p>
+                            </th>
+                            <th class="p-4 text-center w-52 bg-cream-100/90 border-x border-gold-400/50">
+                                <span class="inline-block bg-gold-500 text-white text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1.5">
+                                    Recomendado
+                                </span>
+                                <div class="w-12 h-12 rounded-full mx-auto mb-2 bg-white border-2 border-gold-500 flex items-center justify-center text-wine-700 shadow-xs">
+                                    <i class="fa-solid fa-layer-group text-lg"></i>
+                                </div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-wine-700">Oro Laminado 18K</p>
+                                <p class="text-[10px] text-charcoal/75 font-medium mt-0.5">30 micras de oro 18K</p>
+                            </th>
+                            <th class="p-4 text-center w-40">
+                                <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-charcoal/60">
+                                    <i class="fa-solid fa-droplet text-base"></i>
+                                </div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Baño de Oro</p>
+                                <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Capa delgada superficial</p>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="desktop-comparison-body" class="divide-y divide-cream-200 text-xs">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
 
     <!-- Mayoristas -->
-    <section id="mayoristas" class="bg-cream-100 border-y border-cream-200 py-14">
+    <section id="mayoristas" class="bg-cream-100 border-y border-cream-200 py-14 max-w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="space-y-2 text-center md:text-left max-w-2xl">
+            <div class="min-w-0 space-y-2 text-center md:text-left max-w-2xl">
                 <p class="text-[10px] uppercase tracking-[0.25em] text-wine-700 font-semibold">Ventas al Por Mayor</p>
                 <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Impulsa tu negocio con W Reals</h2>
                 <p class="text-xs sm:text-sm text-charcoal/75">
                     Precios especiales para emprendedores y joyerías, con envíos nacionales e internacionales y atención directa por WhatsApp.
                 </p>
             </div>
-            <button onclick="contactWholesale()" class="dark-btn text-xs uppercase tracking-widest font-semibold px-7 py-4 rounded-full whitespace-nowrap">
+            <button onclick="contactWholesale()" class="dark-btn text-xs uppercase tracking-widest font-semibold px-7 py-4 rounded-full whitespace-nowrap shrink-0">
                 <i class="fa-brands fa-whatsapp mr-2 text-base text-[#25D366]"></i> Cotizar por Mayor
             </button>
         </div>
     </section>
 
     <!-- Asesores por WhatsApp y Punto Físico -->
-    <section id="asesores-contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <section id="asesores-contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-w-0">
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-cream-200 pb-4 mb-8">
             <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Escríbenos por WhatsApp</h2>
             <p class="text-xs text-charcoal/65">Te ayudamos con tallas, combos, envíos y medios de pago.</p>
@@ -488,7 +453,7 @@
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
             <!-- Lista de Asesores (2 iniciales, editable desde el panel) -->
-            <div class="lg:col-span-7 space-y-4">
+            <div class="lg:col-span-7 min-w-0 space-y-4">
                 <p class="text-xs font-semibold uppercase tracking-wider text-charcoal/70">Escoge tu asesor</p>
                 <div id="advisors-list" class="space-y-3.5">
                     <!-- Rendered by JS -->
@@ -496,7 +461,7 @@
             </div>
 
             <!-- Punto Físico, Horario y Google Maps -->
-            <div class="lg:col-span-5 space-y-4">
+            <div class="lg:col-span-5 min-w-0 space-y-4">
                 <div class="bg-white p-6 rounded-2xl border border-cream-300 card-editorial space-y-5">
                     <h3 class="font-editorial text-2xl font-semibold text-charcoal">Punto Físico y Horario</h3>
 
@@ -504,9 +469,9 @@
                         <div class="w-9 h-9 rounded-full bg-cream-100 flex items-center justify-center text-wine-700 shrink-0 mt-0.5">
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <p class="text-[11px] uppercase tracking-wider text-charcoal/55 font-semibold">Dirección</p>
-                            <p id="store-address-text" class="font-semibold text-charcoal mt-0.5">Bogotá, Colombia • Envíos Nacionales e Internacionales</p>
+                            <p id="store-address-text" class="font-semibold text-charcoal mt-0.5 break-words">Bogotá, Colombia • Envíos Nacionales e Internacionales</p>
                             <a id="store-maps-link" href="https://maps.google.com/?q=Bogota+Colombia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-wine-700 hover:text-gold-700 mt-2 underline underline-offset-4">
                                 <i class="fa-solid fa-map-location-dot"></i> Ver ubicación en Google Maps
                             </a>
@@ -517,7 +482,7 @@
                         <div class="w-9 h-9 rounded-full bg-cream-100 flex items-center justify-center text-gold-700 shrink-0 mt-0.5">
                             <i class="fa-regular fa-clock"></i>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <p class="text-[11px] uppercase tracking-wider text-charcoal/55 font-semibold">Horario de Atención</p>
                             <p id="store-hours-text" class="font-semibold text-charcoal mt-0.5">Lunes a Sábado: 9:00 AM - 7:00 PM</p>
                         </div>
@@ -528,11 +493,11 @@
     </section>
 
     <!-- Pie de Página Oscuro (Triple toque también abre el panel administrador) -->
-    <footer class="bg-charcoal text-cream-100 pt-14 pb-8 select-none">
+    <footer class="bg-charcoal text-cream-100 pt-14 pb-8 select-none max-w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-xs">
-            <div class="space-y-3">
+            <div class="min-w-0 space-y-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-full bg-gold-500 flex items-center justify-center text-charcoal font-editorial italic font-bold text-xl">
+                    <div class="w-9 h-9 rounded-full bg-gold-500 flex items-center justify-center text-charcoal font-editorial italic font-bold text-xl shrink-0">
                         W
                     </div>
                     <span class="font-editorial italic text-2xl font-semibold text-gold-400">W Reals Joyería</span>
@@ -542,25 +507,25 @@
                 </p>
                 <div class="pt-1">
                     <p class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Dirección</p>
-                    <p id="footer-address-text" class="text-cream-100/80 mt-1">Bogotá, Colombia</p>
+                    <p id="footer-address-text" class="text-cream-100/80 mt-1 break-words">Bogotá, Colombia</p>
                     <a id="footer-maps-link" href="https://maps.google.com/?q=Bogota+Colombia" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-gold-400 hover:underline mt-1">
                         Abrir en Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
                     </a>
                 </div>
             </div>
 
-            <div class="space-y-2.5">
+            <div class="min-w-0 space-y-2.5">
                 <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Navegación</h5>
                 <ul class="space-y-2 text-cream-100/80">
                     <li><a href="#vitrina" class="hover:text-gold-400 transition">Vitrina</a></li>
-                    <li><a href="#categorias-circulares" class="hover:text-gold-400 transition">Categorías</a></li>
+                    <li><a href="#categorias-circulares" class="hover:text-gold-400 transition">Colecciones</a></li>
                     <li><a href="#combos" class="hover:text-gold-400 transition">Arma tu Combo</a></li>
                     <li><a href="#calidad" class="hover:text-gold-400 transition">Calidad 18K</a></li>
                     <li><a href="#mayoristas" class="hover:text-gold-400 transition">Mayoristas</a></li>
                 </ul>
             </div>
 
-            <div class="space-y-2.5">
+            <div class="min-w-0 space-y-2.5">
                 <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Contacto</h5>
                 <p id="footer-hours-text" class="text-cream-100/80">
                     <i class="fa-regular fa-clock text-gold-400 mr-2"></i>Lunes a Sábado: 9:00 AM - 7:00 PM
@@ -570,7 +535,7 @@
                 </button>
             </div>
 
-            <div class="space-y-3">
+            <div class="min-w-0 space-y-3">
                 <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Garantía y Pagos</h5>
                 <p class="text-cream-100/80">Oro Laminado 18K (30 micras) con garantía escrita.</p>
                 <p class="text-cream-100/80">Envíos nacionales e internacionales.</p>
@@ -842,6 +807,58 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        const comparisonRows = [
+            {
+                icon: "fa-shield-halved",
+                label: "Durabilidad",
+                solid: { text: "Máxima", ok: true },
+                laminate: { text: "Alta para uso diario", ok: true },
+                plated: { text: "Baja", ok: false }
+            },
+            {
+                icon: "fa-layer-group",
+                label: "Espesor",
+                solid: { text: "Todo en oro 18K", ok: true },
+                laminate: { text: "30 micras en oro 18K", ok: true },
+                plated: { text: "1 capa muy delgada", ok: false }
+            },
+            {
+                icon: "fa-gem",
+                label: "Resistencia al desgaste",
+                solid: { text: "Total", ok: true },
+                laminate: { text: "Excelente", ok: true },
+                plated: { text: "Baja", ok: false }
+            },
+            {
+                icon: "fa-eye",
+                label: "Apariencia",
+                solid: { text: "Oro 18K", ok: true },
+                laminate: { text: "Color de oro 18K", ok: true },
+                plated: { text: "Se desvanece pronto", ok: false }
+            },
+            {
+                icon: "fa-tag",
+                label: "Precio",
+                solid: { text: "Muy alto", ok: false },
+                laminate: { text: "Accesible", ok: true },
+                plated: { text: "Muy bajo", ok: true }
+            },
+            {
+                icon: "fa-water",
+                label: "Agua",
+                solid: { text: "Ideal", ok: true },
+                laminate: { text: "Uso diario; evitar mar", ok: true },
+                plated: { text: "No recomendado", ok: false }
+            },
+            {
+                icon: "fa-triangle-exclamation",
+                label: "Riesgo de despintarse",
+                solid: { text: "Nulo", ok: true },
+                laminate: { text: "Bajo, cubierto garantía", ok: true },
+                plated: { text: "Muy alto", ok: false }
+            }
+        ];
+
         const defaultAdvisors = [
             {
                 id: "adv-1",
@@ -967,6 +984,59 @@
             }).format(Number(num) || 0);
         };
 
+        function renderComparisonSection() {
+            const desktopBody = document.getElementById('desktop-comparison-body');
+            const mobileCards = document.getElementById('mobile-comparison-cards');
+
+            desktopBody.innerHTML = comparisonRows.map(row => `
+                <tr>
+                    <td class="p-4 font-semibold text-charcoal">
+                        <i class="fa-solid ${row.icon} text-gold-700 mr-2"></i>${row.label}
+                    </td>
+                    <td class="p-4 text-center ${row.solid.ok ? 'text-emerald-700 font-medium' : 'text-wine-600'}">
+                        <i class="fa-solid ${row.solid.ok ? 'fa-check' : 'fa-xmark'} mr-1"></i>${row.solid.text}
+                    </td>
+                    <td class="p-4 text-center bg-cream-100/70 border-x border-gold-400/30">
+                        <span class="inline-block bg-cream-200 text-wine-700 font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-check mr-1"></i>${row.laminate.text}
+                        </span>
+                    </td>
+                    <td class="p-4 text-center ${row.plated.ok ? 'text-emerald-700 font-medium' : 'text-wine-600'}">
+                        <i class="fa-solid ${row.plated.ok ? 'fa-check' : 'fa-xmark'} mr-1"></i>${row.plated.text}
+                    </td>
+                </tr>
+            `).join('');
+
+            mobileCards.innerHTML = comparisonRows.map(row => `
+                <div class="bg-white rounded-xl border border-cream-300 p-3.5 card-editorial space-y-2.5">
+                    <div class="flex items-center gap-2 border-b border-cream-200 pb-2">
+                        <i class="fa-solid ${row.icon} text-gold-700 text-xs"></i>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal">${row.label}</h4>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center items-center text-[11px]">
+                        <div class="bg-cream-50 rounded-lg p-2 border border-cream-200 min-w-0">
+                            <p class="text-[9px] uppercase text-charcoal/55 font-semibold mb-0.5">Oro Macizo</p>
+                            <p class="font-medium leading-tight ${row.solid.ok ? 'text-emerald-700' : 'text-wine-600'}">
+                                <i class="fa-solid ${row.solid.ok ? 'fa-check' : 'fa-xmark'} mr-0.5"></i>${row.solid.text}
+                            </p>
+                        </div>
+                        <div class="bg-cream-100 rounded-lg p-2 border border-gold-500 min-w-0">
+                            <p class="text-[9px] uppercase text-wine-700 font-bold mb-0.5">Laminado 18K</p>
+                            <p class="font-bold text-wine-700 leading-tight">
+                                <i class="fa-solid fa-check mr-0.5"></i>${row.laminate.text}
+                            </p>
+                        </div>
+                        <div class="bg-cream-50 rounded-lg p-2 border border-cream-200 min-w-0">
+                            <p class="text-[9px] uppercase text-charcoal/55 font-semibold mb-0.5">Baño de Oro</p>
+                            <p class="font-medium leading-tight ${row.plated.ok ? 'text-emerald-700' : 'text-wine-600'}">
+                                <i class="fa-solid ${row.plated.ok ? 'fa-check' : 'fa-xmark'} mr-0.5"></i>${row.plated.text}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
         // Compresión de imágenes en el navegador para guardar sin tocar código ni exceder 1 MB por documento
         function compressImageFile(file, maxWidth = 950, quality = 0.82) {
             return new Promise((resolve, reject) => {
@@ -981,7 +1051,6 @@
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-                        // Intentar WebP liviano y caer a JPEG si el navegador no soporta WebP
                         let dataUrl = canvas.toDataURL('image/webp', quality);
                         if (!dataUrl.startsWith('data:image/webp')) {
                             dataUrl = canvas.toDataURL('image/jpeg', quality);
@@ -1066,13 +1135,13 @@
                 const cleanPhone = String(adv.phone || settings.whatsapp || "").replace(/\D/g, "");
                 const msg = encodeURIComponent(`Hola *${adv.name}* de *W REALS JOYERÍA* ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K.`);
                 return `
-                    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-300 card-editorial flex items-center justify-between gap-4">
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-300 card-editorial flex items-center justify-between gap-3 min-w-0">
                         <div class="min-w-0">
                             <p class="font-editorial italic text-xl sm:text-2xl font-semibold text-charcoal truncate">${adv.name}</p>
                             <p class="text-xs text-charcoal/65 truncate">${adv.role || "Asesoría personalizada W Reals"}</p>
                             <p class="text-[11px] font-medium text-charcoal/75 mt-1">+${cleanPhone}</p>
                         </div>
-                        <a href="https://wa.me/${cleanPhone}?text=${msg}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-wine-600 text-wine-700 hover:bg-wine-600 hover:text-white text-[11px] font-bold uppercase tracking-wider transition">
+                        <a href="https://wa.me/${cleanPhone}?text=${msg}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full border border-wine-600 text-wine-700 hover:bg-wine-600 hover:text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition">
                             <span>Escribir</span>
                             <i class="fa-brands fa-whatsapp text-sm"></i>
                         </a>
@@ -1114,7 +1183,7 @@
             const container = document.getElementById('category-pills');
             container.innerHTML = categories.map(cat => `
                 <button onclick="filterCategory('${cat}')"
-                    class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                    class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition ${
                         selectedCategory === cat
                             ? 'bg-wine-600 text-white'
                             : 'bg-cream-100 text-charcoal/80 hover:bg-cream-200 border border-cream-200'
@@ -1199,7 +1268,7 @@
                     : (pct > 0 ? `-${pct}%` : (prod.discountBadge ? "Descuento" : (prod.newBadge ? "Nuevo" : "")));
 
                 return `
-                    <article class="bg-white rounded-2xl overflow-hidden border border-cream-200 card-editorial flex flex-col group">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-cream-200 card-editorial flex flex-col min-w-0 group">
                         <div class="relative aspect-[4/5] bg-cream-100 overflow-hidden">
                             <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             ${badgeText ? `
@@ -1208,7 +1277,7 @@
                                 </span>
                             ` : ''}
                         </div>
-                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3 min-w-0">
                             <div>
                                 <h3 class="font-editorial text-xl font-semibold text-charcoal leading-snug">${prod.name}</h3>
                                 <p class="text-[11px] text-charcoal/60 mt-0.5">${prod.category} • ${prod.desc || "Oro Laminado 18K"}</p>
@@ -1237,7 +1306,7 @@
                 const isSelected = comboSelection.includes(prod.id);
                 return `
                     <div onclick="toggleComboItem('${prod.id}')"
-                        class="cursor-pointer bg-white p-3 rounded-xl border transition flex items-center gap-3 ${
+                        class="cursor-pointer bg-white p-3 rounded-xl border transition flex items-center gap-3 min-w-0 ${
                             isSelected ? 'border-gold-500 ring-2 ring-gold-400/30 bg-cream-50' : 'border-cream-200 hover:border-gold-400'
                         }">
                         <img src="${prod.img}" alt="${prod.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
@@ -1270,7 +1339,7 @@
             const selectedProds = products.filter(p => comboSelection.includes(p.id));
 
             if (selectedProds.length === 0) {
-                container.innerHTML = `<p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas a la izquierda para armar tu combo.</p>`;
+                container.innerHTML = `<p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas para armar tu combo.</p>`;
                 document.getElementById('combo-subtotal').textContent = "$0";
                 document.getElementById('combo-discount').textContent = "-$0";
                 document.getElementById('combo-total').textContent = "$0";
@@ -1278,8 +1347,8 @@
             }
 
             container.innerHTML = selectedProds.map(p => `
-                <div class="flex justify-between items-center text-xs bg-cream-100 px-3 py-2 rounded-lg">
-                    <span class="font-medium text-charcoal truncate pr-2">${p.name}</span>
+                <div class="flex justify-between items-center text-xs bg-cream-100 px-3 py-2 rounded-lg gap-2">
+                    <span class="font-medium text-charcoal truncate">${p.name}</span>
                     <span class="font-semibold text-charcoal/80 shrink-0">${formatCOP(p.price)}</span>
                 </div>
             `).join('');
@@ -1365,7 +1434,7 @@
             }
 
             container.innerHTML = cart.map(item => `
-                <div class="flex gap-3 bg-white p-3 rounded-xl border border-cream-200 items-center">
+                <div class="flex gap-3 bg-white p-3 rounded-xl border border-cream-200 items-center min-w-0">
                     <img src="${item.img}" alt="${item.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
                     <div class="flex-1 min-w-0">
                         <h4 class="font-semibold text-xs text-charcoal truncate">${item.name}</h4>
@@ -1773,7 +1842,8 @@
             }
         });
 
-        // Inicialización inicial
+        // Inicialización
+        renderComparisonSection();
         renderCircularCategories();
         applySettings();
         renderCategoryPills();
