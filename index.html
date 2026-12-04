@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>W REALS JOYERÍA | Oro Laminado 18K Garantizado</title>
+    <title>W REALS JOYERÍA | Catálogo Oro Laminado 18K</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +80,19 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        /* Ilustraciones SVG estilo referencia comparativa */
+        .gold-orb-solid {
+            background: radial-gradient(circle at 32% 28%, #F6E28A 0%, #D4AF37 48%, #8F6514 100%);
+            box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.45), 0 6px 14px rgba(125,91,18,0.22);
+        }
+        .gold-orb-laminate {
+            background: radial-gradient(circle, #8A4A36 0%, #6D3726 30%, #E7C455 32%, #C59B27 72%, #8A6213 100%);
+            box-shadow: 0 6px 16px rgba(197,155,39,0.32);
+        }
+        .gold-orb-plated {
+            background: radial-gradient(circle, #8A4A36 0%, #6E3929 36%, #DFC05B 38%, #C9A63B 68%, #9C7A22 100%);
+            box-shadow: 0 5px 12px rgba(25,24,23,0.14);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-gold-500 selection:text-white">
@@ -117,7 +130,7 @@
 
                 <!-- Acciones Derecha -->
                 <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
-                    <button onclick="toggleSearchBar()" aria-label="Buscar joya" class="p-2 text-charcoal/75 hover:text-wine-600 transition">
+                    <button onclick="toggleSearchBar()" aria-label="Buscar en el catálogo" class="p-2 text-charcoal/75 hover:text-wine-600 transition">
                         <i class="fa-solid fa-magnifying-glass text-sm sm:text-base"></i>
                     </button>
                     <button onclick="openAdminModal()" title="Panel Administrador" class="p-2 text-charcoal/60 hover:text-gold-700 transition">
@@ -134,7 +147,7 @@
             <!-- Barra de Búsqueda Desplegable -->
             <div id="search-bar-box" class="hidden pb-4 pt-2 border-t border-cream-200">
                 <div class="flex items-center gap-2 max-w-xl mx-auto">
-                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar cadena, pulsera, anillo, topo, dije..." class="flex-1 min-w-0 px-4 py-2.5 text-xs sm:text-sm bg-cream-100 border border-cream-300 rounded-full focus:outline-none focus:border-gold-500">
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar en el catálogo: cadena, pulsera, anillo..." class="flex-1 min-w-0 px-4 py-2.5 text-xs sm:text-sm bg-cream-100 border border-cream-300 rounded-full focus:outline-none focus:border-gold-500">
                     <button onclick="handleSearch(document.getElementById('search-input').value)" class="px-4 py-2.5 rounded-full bg-charcoal text-white text-[11px] font-semibold uppercase tracking-wider shrink-0">
                         Buscar
                     </button>
@@ -161,7 +174,7 @@
                     <button onclick="toggleMobileMenu(false)" class="p-1 text-charcoal/60 text-xl">&times;</button>
                 </div>
                 <nav class="mt-6 flex flex-col space-y-4 text-xs uppercase tracking-[0.2em] font-medium text-charcoal">
-                    <a href="#vitrina" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Inicio / Vitrina</a>
+                    <a href="#vitrina" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Catálogo</a>
                     <a href="#categorias-circulares" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Colecciones</a>
                     <a href="#combos" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Arma tu Combo</a>
                     <a href="#calidad" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Por qué Oro Laminado 18K</a>
@@ -190,7 +203,7 @@
                 </p>
                 <div class="flex flex-wrap gap-3 justify-center md:justify-start pt-1">
                     <a href="#vitrina" class="gold-btn text-[11px] uppercase tracking-[0.2em] font-semibold px-6 py-3 rounded-full">
-                        Ver Vitrina
+                        Ver Catálogo
                     </a>
                     <a href="#combos" class="px-6 py-3 rounded-full border border-charcoal/25 bg-white hover:border-wine-600 text-[11px] uppercase tracking-[0.2em] font-semibold text-charcoal transition">
                         Arma tu Combo
@@ -199,7 +212,7 @@
             </div>
             <div class="md:col-span-6 min-w-0">
                 <div class="aspect-[16/10] rounded-2xl overflow-hidden border border-cream-300 bg-white card-editorial">
-                    <img id="hero-image" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85" alt="Colección W Reals Joyería Oro Laminado 18K" class="w-full h-full object-cover">
+                    <img id="hero-image" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85" alt="Catálogo W Reals Joyería Oro Laminado 18K" class="w-full h-full object-cover">
                 </div>
             </div>
         </div>
@@ -207,10 +220,10 @@
 
     <!-- Categorías Circulares -->
     <section id="categorias-circulares" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-7 min-w-0">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center justify-between mb-4 gap-2">
             <h2 class="font-editorial italic text-2xl sm:text-3xl font-semibold text-charcoal">Colecciones</h2>
-            <a href="#vitrina" onclick="filterCategory('Todos')" class="text-[11px] font-semibold text-wine-700 hover:underline">
-                Ver todo el catálogo →
+            <a href="#vitrina" onclick="filterCategory('Todos')" class="text-xs font-semibold text-wine-700 hover:underline py-1 px-2 shrink-0">
+                Ver Catálogo →
             </a>
         </div>
 
@@ -255,31 +268,37 @@
         </div>
     </section>
 
-    <!-- Vitrina con Filtros Rápidos y Categorías -->
+    <!-- Vitrina y Catálogo con Selección Táctil Fácil -->
     <section id="vitrina" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 min-w-0">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Vitrina</h2>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+            <div>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-wine-700 font-semibold">Catálogo</p>
+                <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Vitrina • Catálogo</h2>
+            </div>
 
             <!-- Filtros Rápidos -->
             <div class="flex flex-wrap gap-2">
-                <button onclick="setQuickFilter('all')" data-qf="all" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-charcoal text-white transition">
-                    <i class="fa-regular fa-star mr-1"></i> Todo el catálogo
+                <button onclick="setQuickFilter('all')" data-qf="all" class="qf-btn min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-white transition">
+                    <i class="fa-regular fa-star mr-1"></i> Catálogo completo
                 </button>
-                <button onclick="setQuickFilter('bestseller')" data-qf="bestseller" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
+                <button onclick="setQuickFilter('bestseller')" data-qf="bestseller" class="qf-btn min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
                     <i class="fa-solid fa-fire mr-1 text-wine-600"></i> Lo que más se vende
                 </button>
-                <button onclick="setQuickFilter('discount')" data-qf="discount" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
+                <button onclick="setQuickFilter('discount')" data-qf="discount" class="qf-btn min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
                     <i class="fa-solid fa-tag mr-1 text-gold-700"></i> Con descuento
                 </button>
-                <button onclick="setQuickFilter('new')" data-qf="new" class="qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
+                <button onclick="setQuickFilter('new')" data-qf="new" class="qf-btn min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition">
                     <i class="fa-regular fa-clock mr-1 text-wine-600"></i> Lo nuevo
                 </button>
             </div>
         </div>
 
-        <!-- Filtros por Categoría de Joya -->
-        <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-8 min-w-0">
-            <!-- Rendered by JS -->
+        <!-- Selector de Categoría del Catálogo (Fácil de tocar en celular) -->
+        <div class="mb-8">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-charcoal/60 mb-2.5">Selecciona una categoría del catálogo:</p>
+            <div id="category-pills" class="flex flex-wrap gap-2">
+                <!-- Rendered by JS -->
+            </div>
         </div>
 
         <!-- Grilla de Joyas -->
@@ -349,38 +368,50 @@
                 </a>
             </div>
 
-            <!-- Columna Derecha: Vista Móvil (Bloques por criterio, sin scroll lateral) -->
+            <!-- Columna Derecha: Vista Móvil (Estilo Referencia image_807aa8.png + Selección Táctil) -->
             <div class="lg:hidden min-w-0 space-y-4">
-                <div class="bg-cream-100 border border-cream-300 rounded-2xl p-4">
-                    <p class="font-editorial italic text-lg font-semibold text-charcoal mb-3 text-center">Cómo va el oro en cada caso</p>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-white rounded-xl p-2.5 border border-cream-200">
-                            <div class="w-9 h-9 rounded-full mx-auto mb-1.5 bg-cream-100 border border-cream-300 flex items-center justify-center text-gold-700">
-                                <i class="fa-solid fa-coins text-sm"></i>
+                <div class="bg-cream-50 border border-cream-300 rounded-2xl p-3.5 sm:p-4 card-editorial">
+                    <p class="font-editorial italic text-lg font-semibold text-charcoal pb-2.5 mb-3 text-center border-b border-cream-200">
+                        Cómo va el oro en cada caso
+                    </p>
+                    <p class="text-[10px] text-center text-charcoal/60 mb-3">Toca una opción para resaltarla:</p>
+
+                    <div id="mobile-tier-selector" class="grid grid-cols-3 gap-2 text-center items-stretch">
+                        <!-- Oro Macizo -->
+                        <button type="button" onclick="selectTierFocus('solid')" data-tier="solid"
+                            class="tier-card rounded-2xl p-2.5 border border-cream-300 bg-cream-50/70 flex flex-col items-center justify-between transition text-center">
+                            <span class="h-4 mb-1"></span>
+                            <p class="text-[10px] font-bold uppercase tracking-tight text-charcoal leading-tight">Oro Macizo</p>
+                            <div class="w-11 h-11 rounded-full gold-orb-solid my-2.5 relative flex items-center justify-center">
+                                <span class="w-full h-[1px] bg-charcoal/20 absolute"></span>
+                                <span class="h-full w-[1px] bg-charcoal/20 absolute"></span>
                             </div>
-                            <p class="text-[10px] font-bold uppercase text-charcoal leading-tight">Oro Macizo</p>
-                            <p class="text-[9px] text-charcoal/60 mt-0.5 leading-tight">Toda la pieza</p>
-                        </div>
-                        <div class="bg-white rounded-xl p-2.5 border-2 border-gold-500 shadow-xs">
+                            <p class="text-[10px] text-charcoal/75 leading-tight">Oro en toda la pieza</p>
+                        </button>
+
+                        <!-- Oro Laminado 18K (Recomendado) -->
+                        <button type="button" onclick="selectTierFocus('laminate')" data-tier="laminate"
+                            class="tier-card rounded-2xl p-2.5 border-2 border-gold-500 bg-cream-100 flex flex-col items-center justify-between transition text-center shadow-xs">
                             <span class="inline-block bg-gold-500 text-white text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">
                                 Recomendado
                             </span>
-                            <div class="w-9 h-9 rounded-full mx-auto mb-1 bg-cream-100 border border-gold-500 flex items-center justify-center text-wine-700">
-                                <i class="fa-solid fa-layer-group text-sm"></i>
-                            </div>
-                            <p class="text-[10px] font-bold uppercase text-wine-700 leading-tight">Laminado 18K</p>
-                            <p class="text-[9px] text-charcoal/75 font-medium mt-0.5 leading-tight">30 micras 18K</p>
-                        </div>
-                        <div class="bg-white rounded-xl p-2.5 border border-cream-200">
-                            <div class="w-9 h-9 rounded-full mx-auto mb-1.5 bg-cream-100 border border-cream-300 flex items-center justify-center text-charcoal/60">
-                                <i class="fa-solid fa-droplet text-sm"></i>
-                            </div>
-                            <p class="text-[10px] font-bold uppercase text-charcoal leading-tight">Baño de Oro</p>
-                            <p class="text-[9px] text-charcoal/60 mt-0.5 leading-tight">1 capa delgada</p>
-                        </div>
+                            <p class="text-[10px] font-bold uppercase tracking-tight text-wine-700 leading-tight">Oro Laminado 18K</p>
+                            <div class="w-12 h-12 rounded-full gold-orb-laminate my-2 flex items-center justify-center"></div>
+                            <p class="text-[10px] font-semibold text-charcoal leading-tight">30 micras en oro 18K</p>
+                        </button>
+
+                        <!-- Baño de Oro -->
+                        <button type="button" onclick="selectTierFocus('plated')" data-tier="plated"
+                            class="tier-card rounded-2xl p-2.5 border border-cream-300 bg-cream-50/70 flex flex-col items-center justify-between transition text-center">
+                            <span class="h-4 mb-1"></span>
+                            <p class="text-[10px] font-bold uppercase tracking-tight text-charcoal leading-tight">Baño de Oro</p>
+                            <div class="w-11 h-11 rounded-full gold-orb-plated my-2.5 flex items-center justify-center"></div>
+                            <p class="text-[10px] text-charcoal/75 leading-tight">1 capa delgada</p>
+                        </button>
                     </div>
                 </div>
 
+                <!-- Detalle de los 7 criterios en móvil -->
                 <div id="mobile-comparison-cards" class="space-y-3">
                     <!-- Rendered by JS -->
                 </div>
@@ -395,9 +426,7 @@
                                 <p class="font-editorial italic text-lg text-charcoal/85 font-normal">Cómo va el oro en cada caso</p>
                             </th>
                             <th class="p-4 text-center w-40">
-                                <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-gold-700">
-                                    <i class="fa-solid fa-coins text-lg"></i>
-                                </div>
+                                <div class="w-11 h-11 rounded-full gold-orb-solid mx-auto mb-2"></div>
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Oro Macizo</p>
                                 <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Oro en toda la pieza</p>
                             </th>
@@ -405,18 +434,14 @@
                                 <span class="inline-block bg-gold-500 text-white text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1.5">
                                     Recomendado
                                 </span>
-                                <div class="w-12 h-12 rounded-full mx-auto mb-2 bg-white border-2 border-gold-500 flex items-center justify-center text-wine-700 shadow-xs">
-                                    <i class="fa-solid fa-layer-group text-lg"></i>
-                                </div>
+                                <div class="w-12 h-12 rounded-full gold-orb-laminate mx-auto mb-2"></div>
                                 <p class="text-xs font-bold uppercase tracking-wider text-wine-700">Oro Laminado 18K</p>
-                                <p class="text-[10px] text-charcoal/75 font-medium mt-0.5">30 micras de oro 18K</p>
+                                <p class="text-[10px] text-charcoal/75 font-medium mt-0.5">30 micras en oro 18K</p>
                             </th>
                             <th class="p-4 text-center w-40">
-                                <div class="w-11 h-11 rounded-full mx-auto mb-2 bg-cream-100 border border-cream-300 flex items-center justify-center text-charcoal/60">
-                                    <i class="fa-solid fa-droplet text-base"></i>
-                                </div>
+                                <div class="w-11 h-11 rounded-full gold-orb-plated mx-auto mb-2"></div>
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal">Baño de Oro</p>
-                                <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">Capa delgada superficial</p>
+                                <p class="text-[10px] text-charcoal/60 font-normal mt-0.5">1 capa delgada</p>
                             </th>
                         </tr>
                     </thead>
@@ -517,7 +542,7 @@
             <div class="min-w-0 space-y-2.5">
                 <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Navegación</h5>
                 <ul class="space-y-2 text-cream-100/80">
-                    <li><a href="#vitrina" class="hover:text-gold-400 transition">Vitrina</a></li>
+                    <li><a href="#vitrina" class="hover:text-gold-400 transition">Catálogo</a></li>
                     <li><a href="#categorias-circulares" class="hover:text-gold-400 transition">Colecciones</a></li>
                     <li><a href="#combos" class="hover:text-gold-400 transition">Arma tu Combo</a></li>
                     <li><a href="#calidad" class="hover:text-gold-400 transition">Calidad 18K</a></li>
@@ -975,6 +1000,7 @@
         let quickFilter = "all";
         let searchQuery = "";
         let comboSelection = [];
+        let tierFocus = "laminate";
 
         const formatCOP = (num) => {
             return new Intl.NumberFormat('es-CO', {
@@ -982,6 +1008,16 @@
                 currency: 'COP',
                 maximumFractionDigits: 0
             }).format(Number(num) || 0);
+        };
+
+        window.selectTierFocus = function(tier) {
+            tierFocus = tier;
+            document.querySelectorAll('.tier-card').forEach(card => {
+                const isSelected = card.dataset.tier === tier;
+                card.classList.toggle('ring-2', isSelected);
+                card.classList.toggle('ring-wine-600/40', isSelected);
+            });
+            renderComparisonSection();
         };
 
         function renderComparisonSection() {
@@ -1007,6 +1043,13 @@
                 </tr>
             `).join('');
 
+            const boxClass = (key) => {
+                if (tierFocus === key) {
+                    return 'bg-cream-100 border-2 border-gold-500 shadow-xs';
+                }
+                return 'bg-cream-50 border border-cream-200';
+            };
+
             mobileCards.innerHTML = comparisonRows.map(row => `
                 <div class="bg-white rounded-xl border border-cream-300 p-3.5 card-editorial space-y-2.5">
                     <div class="flex items-center gap-2 border-b border-cream-200 pb-2">
@@ -1014,19 +1057,19 @@
                         <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal">${row.label}</h4>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center items-center text-[11px]">
-                        <div class="bg-cream-50 rounded-lg p-2 border border-cream-200 min-w-0">
+                        <div class="rounded-lg p-2 min-w-0 transition ${boxClass('solid')}">
                             <p class="text-[9px] uppercase text-charcoal/55 font-semibold mb-0.5">Oro Macizo</p>
                             <p class="font-medium leading-tight ${row.solid.ok ? 'text-emerald-700' : 'text-wine-600'}">
                                 <i class="fa-solid ${row.solid.ok ? 'fa-check' : 'fa-xmark'} mr-0.5"></i>${row.solid.text}
                             </p>
                         </div>
-                        <div class="bg-cream-100 rounded-lg p-2 border border-gold-500 min-w-0">
+                        <div class="rounded-lg p-2 min-w-0 transition ${boxClass('laminate')}">
                             <p class="text-[9px] uppercase text-wine-700 font-bold mb-0.5">Laminado 18K</p>
                             <p class="font-bold text-wine-700 leading-tight">
                                 <i class="fa-solid fa-check mr-0.5"></i>${row.laminate.text}
                             </p>
                         </div>
-                        <div class="bg-cream-50 rounded-lg p-2 border border-cream-200 min-w-0">
+                        <div class="rounded-lg p-2 min-w-0 transition ${boxClass('plated')}">
                             <p class="text-[9px] uppercase text-charcoal/55 font-semibold mb-0.5">Baño de Oro</p>
                             <p class="font-medium leading-tight ${row.plated.ok ? 'text-emerald-700' : 'text-wine-600'}">
                                 <i class="fa-solid ${row.plated.ok ? 'fa-check' : 'fa-xmark'} mr-0.5"></i>${row.plated.text}
@@ -1037,7 +1080,6 @@
             `).join('');
         }
 
-        // Compresión de imágenes en el navegador para guardar sin tocar código ni exceder 1 MB por documento
         function compressImageFile(file, maxWidth = 950, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1181,16 +1223,19 @@
         function renderCategoryPills() {
             const categories = ["Todos", ...new Set(products.map(p => p.category).filter(Boolean))];
             const container = document.getElementById('category-pills');
-            container.innerHTML = categories.map(cat => `
-                <button onclick="filterCategory('${cat}')"
-                    class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition ${
-                        selectedCategory === cat
-                            ? 'bg-wine-600 text-white'
-                            : 'bg-cream-100 text-charcoal/80 hover:bg-cream-200 border border-cream-200'
-                    }">
-                    ${cat}
-                </button>
-            `).join('');
+            container.innerHTML = categories.map(cat => {
+                const label = cat === "Todos" ? "Todo el Catálogo" : cat;
+                return `
+                    <button type="button" onclick="filterCategory('${cat}')"
+                        class="min-h-[38px] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+                            selectedCategory === cat
+                                ? 'bg-wine-600 text-white shadow-xs'
+                                : 'bg-cream-100 text-charcoal/85 hover:bg-cream-200 border border-cream-300'
+                        }">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
         }
 
         window.filterCategory = function(cat) {
@@ -1203,9 +1248,9 @@
             quickFilter = qf;
             document.querySelectorAll('.qf-btn').forEach(btn => {
                 if (btn.dataset.qf === qf) {
-                    btn.className = 'qf-btn px-4 py-2 rounded-full text-xs font-medium bg-charcoal text-white transition';
+                    btn.className = 'qf-btn min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-white transition';
                 } else {
-                    btn.className = 'qf-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition';
+                    btn.className = 'qf-btn min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal hover:border-gold-500 transition';
                 }
             });
             renderProducts();
@@ -1257,7 +1302,7 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<p class="col-span-full text-center text-sm text-charcoal/60 py-10">No encontramos joyas con ese filtro. Prueba con "Todo el catálogo".</p>`;
+                grid.innerHTML = `<p class="col-span-full text-center text-sm text-charcoal/60 py-10">No encontramos joyas con ese filtro. Prueba con "Todo el Catálogo".</p>`;
                 return;
             }
 
@@ -1299,7 +1344,6 @@
             }).join('');
         }
 
-        // Armador de Combos
         function renderComboBuilder() {
             const list = document.getElementById('combo-items-list');
             list.innerHTML = products.map(prod => {
@@ -1385,7 +1429,6 @@
             toggleCart(true);
         };
 
-        // Carrito
         window.addToCart = function(id) {
             const prod = products.find(p => String(p.id) === String(id));
             if (!prod) return;
@@ -1795,7 +1838,6 @@
             }
         };
 
-        // Listeners en tiempo real desde Firestore
         onSnapshot(doc(db, 'settings', 'store'), (snap) => {
             if (snap.exists()) {
                 settings = { ...defaultSettings, ...snap.data() };
@@ -1822,7 +1864,6 @@
             if (currentUser) renderAdminProducts();
         });
 
-        // Atajos adicionales al panel: triple toque en footer o Ctrl + Alt + A
         let adminTaps = 0;
         let tapTimer;
         document.querySelector('footer').addEventListener('click', () => {
@@ -1842,8 +1883,7 @@
             }
         });
 
-        // Inicialización
-        renderComparisonSection();
+        selectTierFocus("laminate");
         renderCircularCategories();
         applySettings();
         renderCategoryPills();
