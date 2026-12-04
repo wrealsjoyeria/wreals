@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>W REALS JOYERÍA | Catálogo Oro Laminado 18K</title>
+    <title>W REALS JOYERÍA | Catálogo Oro Laminado 18K y Tenis Multimarca</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,33 @@
             background: radial-gradient(circle, #8A4A36 0%, #6E3929 36%, #DFC05B 38%, #C9A63B 68%, #9C7A22 100%);
             box-shadow: 0 5px 12px rgba(25,24,23,0.14);
         }
+        /* Animación suave del tenis sin marca para el anuncio */
+        @keyframes sneakerFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(-2deg);
+            }
+            50% {
+                transform: translateY(-7px) rotate(1.5deg);
+            }
+        }
+        @keyframes sneakerShadow {
+            0%, 100% {
+                transform: scaleX(1);
+                opacity: 0.24;
+            }
+            50% {
+                transform: scaleX(0.86);
+                opacity: 0.14;
+            }
+        }
+        .sneaker-float-anim {
+            animation: sneakerFloat 4s ease-in-out infinite;
+            transform-origin: center center;
+        }
+        .sneaker-shadow-anim {
+            animation: sneakerShadow 4s ease-in-out infinite;
+            transform-origin: center center;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-gold-500 selection:text-white">
@@ -122,6 +149,7 @@
                     <a href="#vitrina" class="hover:text-wine-600 transition">Inicio</a>
                     <a href="#categorias-circulares" class="hover:text-wine-600 transition">Colecciones</a>
                     <a href="#vitrina" class="hover:text-wine-600 transition">Catálogo</a>
+                    <a href="#anuncio-tenis" class="hover:text-wine-600 transition">Tenis</a>
                     <a href="#combos" class="hover:text-wine-600 transition">Combos</a>
                     <a href="#calidad" class="hover:text-wine-600 transition">Calidad 18K</a>
                     <a href="#mayoristas" class="hover:text-wine-600 transition">Mayoristas</a>
@@ -147,7 +175,7 @@
             <!-- Barra de Búsqueda Desplegable -->
             <div id="search-bar-box" class="hidden pb-4 pt-2 border-t border-cream-200">
                 <div class="flex items-center gap-2 max-w-xl mx-auto">
-                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar en el catálogo: cadena, pulsera, anillo..." class="flex-1 min-w-0 px-4 py-2.5 text-xs sm:text-sm bg-cream-100 border border-cream-300 rounded-full focus:outline-none focus:border-gold-500">
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar en el catálogo: cadena, pulsera, anillo, tenis..." class="flex-1 min-w-0 px-4 py-2.5 text-xs sm:text-sm bg-cream-100 border border-cream-300 rounded-full focus:outline-none focus:border-gold-500">
                     <button onclick="handleSearch(document.getElementById('search-input').value)" class="px-4 py-2.5 rounded-full bg-charcoal text-white text-[11px] font-semibold uppercase tracking-wider shrink-0">
                         Buscar
                     </button>
@@ -176,6 +204,7 @@
                 <nav class="mt-6 flex flex-col space-y-4 text-xs uppercase tracking-[0.2em] font-medium text-charcoal">
                     <a href="#vitrina" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Catálogo</a>
                     <a href="#categorias-circulares" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Colecciones</a>
+                    <a href="#anuncio-tenis" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Tenis Multimarca</a>
                     <a href="#combos" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Arma tu Combo</a>
                     <a href="#calidad" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Por qué Oro Laminado 18K</a>
                     <a href="#mayoristas" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Mayoristas</a>
@@ -192,7 +221,7 @@
     <section class="bg-cream-100 border-b border-cream-200 max-w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 grid md:grid-cols-12 gap-6 sm:gap-10 items-center">
             <div class="md:col-span-6 min-w-0 space-y-4 text-center md:text-left">
-                <p class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-wine-700 font-semibold">
+                <p id="hero-kicker" class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-wine-700 font-semibold">
                     Oro Laminado 18K • 30 Micras
                 </p>
                 <h1 id="hero-title" class="font-editorial text-3xl sm:text-5xl font-semibold text-charcoal leading-[1.12]">
@@ -268,6 +297,111 @@
         </div>
     </section>
 
+    <!-- Anuncio Principal de Tenis Multimarca (Estética Boutique Crema / Blanco / Dorado / Vino) -->
+    <section id="anuncio-tenis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2 min-w-0">
+        <div class="bg-cream-100 rounded-2xl border border-cream-300 card-editorial p-6 sm:p-10 grid md:grid-cols-12 gap-6 sm:gap-8 items-center overflow-hidden">
+            <div class="md:col-span-7 min-w-0 space-y-3.5 text-center md:text-left">
+                <span id="sneaker-banner-badge" class="inline-block px-3 py-1 rounded-full bg-white border border-gold-400/60 text-[10px] uppercase tracking-[0.22em] text-wine-700 font-semibold">
+                    Nueva Línea Multimarca • W Reals
+                </span>
+                <h2 id="sneaker-banner-title" class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+                    Tenis seleccionados con el mismo sello de distinción
+                </h2>
+                <p id="sneaker-banner-subtitle" class="text-xs sm:text-sm text-charcoal/75 leading-relaxed max-w-xl mx-auto md:mx-0">
+                    Elige tu talla ideal en referencias multimarca cuidadosamente curadas y combínalas con tus piezas favoritas de Oro Laminado 18K.
+                </p>
+                <div class="flex flex-wrap gap-3 justify-center md:justify-start pt-1">
+                    <a href="#vitrina" onclick="filterCategory('Tenis')" class="gold-btn text-[11px] uppercase tracking-[0.2em] font-semibold px-6 py-3 rounded-full">
+                        Ver Tenis y Tallas
+                    </a>
+                    <a href="#combos" class="px-5 py-3 rounded-full border border-charcoal/25 bg-white hover:border-wine-600 text-[11px] uppercase tracking-[0.2em] font-semibold text-charcoal transition">
+                        Combinar con Joyas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ilustración Animada Tierna y Elegante sin Marca (Blanco/Crema + Toques en Salida de Cordones) -->
+            <div class="md:col-span-5 min-w-0 flex flex-col items-center justify-center">
+                <div id="sneaker-banner-visual" class="w-full max-w-[300px] bg-white rounded-2xl border border-cream-200 p-5 flex flex-col items-center justify-center relative">
+                    <svg viewBox="0 0 320 190" class="w-full h-auto sneaker-float-anim" role="img" aria-label="Tenis estilo boutique blanco y crema con detalles dorados">
+                        <defs>
+                            <linearGradient id="sneakerBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="65%" stop-color="#FAF7F2"/>
+                                <stop offset="100%" stop-color="#F2ECE1"/>
+                            </linearGradient>
+                            <linearGradient id="sneakerSoleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FAF7F2"/>
+                                <stop offset="100%" stop-color="#E5DCCB"/>
+                            </linearGradient>
+                            <linearGradient id="goldTrimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#A67C1E"/>
+                                <stop offset="50%" stop-color="#D4AF37"/>
+                                <stop offset="100%" stop-color="#C59B27"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Destellos sutiles dorados -->
+                        <path d="M52 44 L54 50 L60 52 L54 54 L52 60 L50 54 L44 52 L50 50 Z" fill="#D4AF37" opacity="0.65"/>
+                        <circle cx="268" cy="48" r="2.8" fill="#C59B27" opacity="0.55"/>
+                        <circle cx="256" cy="36" r="1.8" fill="#7E1D2C" opacity="0.45"/>
+
+                        <!-- Lengüeta tierna y redondeada -->
+                        <path d="M132 54 C134 38, 152 34, 162 46 L174 68 L136 74 Z" fill="#F2ECE1" stroke="#D8CEBC" stroke-width="1.5"/>
+                        <!-- Ribete dorado en la lengüeta -->
+                        <path d="M137 47 C144 40, 154 41, 160 48" fill="none" stroke="url(#goldTrimGrad)" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- Cuerpo principal del tenis (silueta amable, limpia y sin marcas) -->
+                        <path d="M44 128 C40 112, 48 92, 66 84 C84 76, 102 74, 122 66 L154 56 C168 68, 188 84, 218 92 C248 100, 274 106, 280 122 C282 128, 278 134, 270 135 L50 135 C45 135, 44 131, 44 128 Z"
+                              fill="url(#sneakerBodyGrad)" stroke="#D8CEBC" stroke-width="1.8" stroke-linejoin="round"/>
+
+                        <!-- Detalle en el talón (vino suave y filo dorado) -->
+                        <path d="M46 112 C48 98, 56 88, 69 83 L76 116 L46 118 Z" fill="#7E1D2C" opacity="0.9"/>
+                        <path d="M69 83 L76 116" stroke="url(#goldTrimGrad)" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Panel lateral suave en crema (sin logos) -->
+                        <path d="M88 122 C115 114, 155 112, 198 116 C220 118, 240 122, 256 126" fill="none" stroke="#E5DCCB" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Puntera redondeada estilo tierno -->
+                        <path d="M234 97 C256 102, 275 109, 279 124 L242 127 C238 115, 236 105, 234 97 Z" fill="#FAF7F2" stroke="#E5DCCB" stroke-width="1.4"/>
+
+                        <!-- Refuerzo elegante en la salida de los cordones (ojetera crema con filo dorado y vino) -->
+                        <path d="M138 62 L198 92 L189 102 L129 72 Z" fill="#FFFFFF" stroke="url(#goldTrimGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M134 69 L192 98" stroke="#7E1D2C" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+
+                        <!-- Ojales dorados y cordones cruzados con lazo delicado -->
+                        <circle cx="143" cy="69" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
+                        <circle cx="157" cy="76" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
+                        <circle cx="171" cy="83" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
+                        <circle cx="185" cy="90" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
+
+                        <!-- Cordones en blanco marfil con puntas doradas -->
+                        <path d="M143 69 C149 62, 156 64, 157 76" fill="none" stroke="#191817" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M143 69 C149 62, 156 64, 157 76" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <path d="M157 76 C163 69, 170 71, 171 83" fill="none" stroke="#191817" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M157 76 C163 69, 170 71, 171 83" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <path d="M171 83 C177 76, 184 78, 185 90" fill="none" stroke="#191817" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M171 83 C177 76, 184 78, 185 90" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- Lazos superiores en salida de cordones con herrete dorado -->
+                        <path d="M142 68 C126 56, 118 66, 134 74" fill="none" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M142 68 C134 52, 146 48, 148 64" fill="none" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="131" y1="73" x2="127" y2="75" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round"/>
+                        <line x1="148" y1="64" x2="149" y2="68" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round"/>
+
+                        <!-- Suela boutique con línea dorada fina -->
+                        <path d="M44 134 L276 134 C281 134, 283 140, 281 146 C279 151, 273 153, 265 153 L53 153 C46 153, 42 149, 42 143 C42 138, 42 134, 44 134 Z"
+                              fill="url(#sneakerSoleGrad)" stroke="#D8CEBC" stroke-width="1.6"/>
+                        <line x1="48" y1="141" x2="274" y2="141" stroke="url(#goldTrimGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="w-44 h-2.5 rounded-full bg-charcoal/20 blur-[2px] sneaker-shadow-anim -mt-1"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Vitrina y Catálogo con Selección Táctil Fácil -->
     <section id="vitrina" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 min-w-0">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
@@ -301,7 +435,7 @@
             </div>
         </div>
 
-        <!-- Grilla de Joyas -->
+        <!-- Grilla de Joyas y Tenis -->
         <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             <!-- Rendered by JS -->
         </div>
@@ -310,11 +444,16 @@
     <!-- Arma tu Combo -->
     <section id="combos" class="py-16 bg-cream-100 border-y border-cream-200 max-w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
-            <div class="mb-10">
+            <div class="mb-6">
                 <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Arma tu combo</h2>
-                <p class="text-xs sm:text-sm text-charcoal/70 mt-1">
+                <p id="combo-subtitle-text" class="text-xs sm:text-sm text-charcoal/70 mt-1">
                     Elige 2 o más piezas del catálogo y recibe automáticamente un <strong class="text-wine-700">10% de descuento</strong> en tu combo.
                 </p>
+            </div>
+
+            <!-- Filtro rápido en Arma tu Combo -->
+            <div id="combo-filter-pills" class="flex flex-wrap gap-2 mb-6">
+                <!-- Rendered by JS -->
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
@@ -325,7 +464,7 @@
                 <div class="lg:col-span-5 min-w-0 bg-white p-6 rounded-2xl border border-cream-300 card-editorial lg:sticky lg:top-28">
                     <h3 class="font-editorial text-2xl font-semibold text-charcoal border-b border-cream-200 pb-3">Resumen de tu Combo</h3>
                     <div id="selected-combo-list" class="py-4 space-y-2.5 min-h-[100px] text-xs">
-                        <p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas para armar tu combo.</p>
+                        <p class="text-charcoal/50 text-center py-6">Toca 2 o más piezas para armar tu combo.</p>
                     </div>
                     <div class="border-t border-cream-200 pt-4 space-y-2 text-xs sm:text-sm">
                         <div class="flex justify-between text-charcoal/70">
@@ -333,7 +472,7 @@
                             <span id="combo-subtotal">$0</span>
                         </div>
                         <div class="flex justify-between text-wine-700 font-semibold">
-                            <span>Descuento Combo (10%):</span>
+                            <span id="combo-discount-label">Descuento Combo (10%):</span>
                             <span id="combo-discount">-$0</span>
                         </div>
                         <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-cream-200">
@@ -368,7 +507,7 @@
                 </a>
             </div>
 
-            <!-- Columna Derecha: Vista Móvil (Estilo Referencia image_807aa8.png + Selección Táctil) -->
+            <!-- Columna Derecha: Vista Móvil -->
             <div class="lg:hidden min-w-0 space-y-4">
                 <div class="bg-cream-50 border border-cream-300 rounded-2xl p-3.5 sm:p-4 card-editorial">
                     <p class="font-editorial italic text-lg font-semibold text-charcoal pb-2.5 mb-3 text-center border-b border-cream-200">
@@ -477,7 +616,7 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-            <!-- Lista de Asesores (2 iniciales, editable desde el panel) -->
+            <!-- Lista de Asesores -->
             <div class="lg:col-span-7 min-w-0 space-y-4">
                 <p class="text-xs font-semibold uppercase tracking-wider text-charcoal/70">Escoge tu asesor</p>
                 <div id="advisors-list" class="space-y-3.5">
@@ -528,7 +667,7 @@
                     <span class="font-editorial italic text-2xl font-semibold text-gold-400">W Reals Joyería</span>
                 </div>
                 <p class="text-cream-100/75 leading-relaxed">
-                    Joyería en oro laminado 18K (30 micras) al detal y al por mayor, con envíos nacionales e internacionales.
+                    Joyería en oro laminado 18K (30 micras) y tenis multimarca seleccionados, con envíos nacionales e internacionales.
                 </p>
                 <div class="pt-1">
                     <p class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Dirección</p>
@@ -544,6 +683,7 @@
                 <ul class="space-y-2 text-cream-100/80">
                     <li><a href="#vitrina" class="hover:text-gold-400 transition">Catálogo</a></li>
                     <li><a href="#categorias-circulares" class="hover:text-gold-400 transition">Colecciones</a></li>
+                    <li><a href="#anuncio-tenis" class="hover:text-gold-400 transition">Tenis Multimarca</a></li>
                     <li><a href="#combos" class="hover:text-gold-400 transition">Arma tu Combo</a></li>
                     <li><a href="#calidad" class="hover:text-gold-400 transition">Calidad 18K</a></li>
                     <li><a href="#mayoristas" class="hover:text-gold-400 transition">Mayoristas</a></li>
@@ -597,11 +737,16 @@
                 <button onclick="toggleCart(false)" class="p-1.5 text-charcoal/60 hover:text-charcoal text-xl">&times;</button>
             </div>
 
+            <!-- Barra informativa de descuento por monto -->
+            <div id="cart-promo-hint" class="px-5 py-2.5 bg-cream-100 border-b border-cream-200 text-[11px] text-charcoal/80">
+                <!-- Rendered by JS -->
+            </div>
+
             <div id="cart-items" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-3.5">
                 <!-- Rendered by JS -->
             </div>
 
-            <div class="p-5 sm:p-6 bg-white border-t border-cream-200 space-y-3.5">
+            <div class="p-5 sm:p-6 bg-white border-t border-cream-200 space-y-3">
                 <div>
                     <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Tu Nombre</label>
                     <input type="text" id="customer-name" placeholder="Ej. Camila Rodríguez" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
@@ -610,9 +755,19 @@
                     <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Ciudad / País / Dirección de Entrega</label>
                     <input type="text" id="customer-city" placeholder="Ej. Bogotá o envío internacional" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
                 </div>
-                <div class="flex justify-between items-center text-base sm:text-lg font-bold pt-2 border-t border-cream-200">
-                    <span>Total a Pagar:</span>
-                    <span id="cart-total" class="text-gold-700">$0</span>
+                <div class="pt-2 border-t border-cream-200 space-y-1.5 text-xs sm:text-sm">
+                    <div class="flex justify-between text-charcoal/70">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal">$0</span>
+                    </div>
+                    <div id="cart-discount-row" class="hidden flex justify-between text-wine-700 font-semibold">
+                        <span id="cart-discount-label">Descuento:</span>
+                        <span id="cart-discount">-$0</span>
+                    </div>
+                    <div class="flex justify-between items-center text-base sm:text-lg font-bold pt-1">
+                        <span>Total a Pagar:</span>
+                        <span id="cart-total" class="text-gold-700">$0</span>
+                    </div>
                 </div>
                 <button onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
                     <i class="fa-brands fa-whatsapp text-base"></i> Finalizar Pedido por WhatsApp
@@ -629,7 +784,7 @@
                 <div class="p-5 sm:p-6 bg-charcoal text-white flex justify-between items-center">
                     <div>
                         <h3 class="font-editorial text-2xl font-semibold">Panel de Administración • W Reals</h3>
-                        <p class="text-[11px] text-cream-100/75 mt-0.5">Sube fotos, ajusta precios y descuentos, edita asesores y ubicación sin tocar código</p>
+                        <p class="text-[11px] text-cream-100/75 mt-0.5">Gestiona joyas, tenis, tallas, categorías, descuentos, textos y respaldo en archivo plano</p>
                     </div>
                     <button onclick="closeAdminModal()" class="p-1.5 text-white/70 hover:text-white text-xl">&times;</button>
                 </div>
@@ -645,7 +800,7 @@
                 </div>
 
                 <!-- Panel Autenticado -->
-                <div id="admin-content-box" class="hidden p-4 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto bg-cream-50">
+                <div id="admin-content-box" class="hidden p-4 sm:p-6 space-y-6 max-h-[84vh] overflow-y-auto bg-cream-50">
                     <div class="flex flex-wrap justify-between items-center gap-2 bg-white px-4 py-3 rounded-xl border border-cream-200 text-xs">
                         <span>Sesión activa: <strong id="admin-active-email"></strong></span>
                         <button onclick="logoutAdmin()" class="text-wine-700 hover:underline font-semibold">Cerrar Sesión</button>
@@ -654,95 +809,173 @@
                     <!-- Pestañas Internas del Panel -->
                     <div class="flex flex-wrap gap-2">
                         <button onclick="switchAdminTab('products')" data-atab="products" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-white">
-                            1. Joyas, Precios y Descuentos
+                            1. Joyas y Tenis (Paso a Paso)
+                        </button>
+                        <button onclick="switchAdminTab('categories')" data-atab="categories" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            2. Categorías Editables
+                        </button>
+                        <button onclick="switchAdminTab('promos')" data-atab="promos" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            3. Combos, Descuentos y Anuncio Tenis
                         </button>
                         <button onclick="switchAdminTab('advisors')" data-atab="advisors" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
-                            2. Asesores WhatsApp
+                            4. Asesores WhatsApp
                         </button>
                         <button onclick="switchAdminTab('store')" data-atab="store" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
-                            3. Ubicación, Maps y Portada
+                            5. Textos, Maps y Archivo Plano
                         </button>
                     </div>
 
-                    <!-- TAB 1: JOYAS, PRECIOS Y DESCUENTOS -->
+                    <!-- TAB 1: JOYAS Y TENIS (FLUJO PASO A PASO) -->
                     <div id="admin-tab-products" class="space-y-6">
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
-                            <div class="flex items-center justify-between">
-                                <h4 id="prod-form-title" class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Agregar Nueva Joya</h4>
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 pb-3">
+                                <h4 id="prod-form-title" class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Agregar Producto (Joya o Tenis)</h4>
                                 <button type="button" id="cancel-edit-prod-btn" onclick="cancelProductEdit()" class="hidden text-xs text-charcoal/60 hover:text-charcoal underline">
                                     Cancelar edición
                                 </button>
                             </div>
 
-                            <div class="grid sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
-                                <div>
-                                    <label class="block text-[11px] font-semibold mb-1">Nombre de la joya</label>
-                                    <input type="text" id="prod-name" placeholder="Ej. Candonga Tejida 18K" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold mb-1">Categoría</label>
-                                    <select id="prod-cat" class="w-full px-3 py-2 border border-cream-300 rounded-lg bg-white">
-                                        <option value="Cadenas">Cadenas</option>
-                                        <option value="Pulseras">Pulseras</option>
-                                        <option value="Anillos">Anillos</option>
-                                        <option value="Aretes">Aretes</option>
-                                        <option value="Dijes">Dijes</option>
-                                        <option value="Dúos y Combos">Dúos y Combos</option>
-                                        <option value="Camándulas">Camándulas</option>
-                                    </select>
-                                </div>
+                            <!-- Indicador visual de 3 pasos -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setProductStep(1)" data-pstep-btn="1" class="pstep-btn py-2 px-2.5 rounded-lg text-[11px] font-bold bg-wine-600 text-white text-center">
+                                    Paso 1: Categoría y Estado
+                                </button>
+                                <button type="button" onclick="setProductStep(2)" data-pstep-btn="2" class="pstep-btn py-2 px-2.5 rounded-lg text-[11px] font-bold bg-cream-100 text-charcoal border border-cream-300 text-center">
+                                    Paso 2: Foto y Precios
+                                </button>
+                                <button type="button" onclick="setProductStep(3)" data-pstep-btn="3" class="pstep-btn py-2 px-2.5 rounded-lg text-[11px] font-bold bg-cream-100 text-charcoal border border-cream-300 text-center">
+                                    Paso 3: Tallas y Etiquetas
+                                </button>
+                            </div>
 
-                                <div>
-                                    <label class="block text-[11px] font-semibold mb-1">Precio actual en COP (sin puntos)</label>
-                                    <input type="number" id="prod-price" placeholder="Ej. 145000" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold mb-1">Precio anterior / sin descuento (opcional)</label>
-                                    <input type="number" id="prod-old-price" placeholder="Ej. 180000 (si está en descuento)" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
-                                </div>
-
-                                <div class="sm:col-span-2 bg-cream-100 p-3.5 rounded-xl border border-cream-200 space-y-2.5">
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">
-                                        Foto de la joya (elígela de tu galería o pega un enlace URL)
-                                    </label>
-                                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                                        <input type="file" id="prod-file-input" accept="image/*" onchange="handleImageUpload(event, 'prod')" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600">
-                                        <img id="prod-img-preview" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Vista previa" class="w-16 h-16 rounded-lg object-cover border border-cream-300 bg-white shrink-0">
+                            <!-- PASO 1 -->
+                            <div id="prod-step-1" class="space-y-4 text-xs sm:text-sm">
+                                <div class="grid sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Categoría</label>
+                                        <select id="prod-cat" onchange="onProductCategoryChange()" class="w-full px-3 py-2 border border-cream-300 rounded-lg bg-white">
+                                            <!-- Rendered by JS -->
+                                        </select>
                                     </div>
-                                    <input type="text" id="prod-img-url" oninput="syncUrlPreview('prod')" placeholder="O pega aquí una URL de imagen (https://...)" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg text-xs">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Estado en catálogo</label>
+                                        <select id="prod-status" class="w-full px-3 py-2 border border-cream-300 rounded-lg bg-white">
+                                            <option value="available">Disponible</option>
+                                            <option value="soldout">Agotado (visible sin botón de compra)</option>
+                                            <option value="paused">Pausado (oculto temporalmente)</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold mb-1">Nombre del producto</label>
+                                        <input type="text" id="prod-name" placeholder="Ej. Cadena Tejido Cubano 18K o Tenis Court Crema" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                    </div>
                                 </div>
-
-                                <div class="sm:col-span-2">
-                                    <label class="block text-[11px] font-semibold mb-1">Descripción corta</label>
-                                    <input type="text" id="prod-desc" placeholder="Ej. 50 cm • Oro Laminado 18K 30 micras • Garantía escrita" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                <div class="flex justify-end">
+                                    <button type="button" onclick="setProductStep(2)" class="dark-btn text-xs uppercase tracking-wider font-semibold px-5 py-2.5 rounded-lg">
+                                        Siguiente: Foto y Precios →
+                                    </button>
                                 </div>
                             </div>
 
-                            <!-- Etiquetas para Filtros Rápidos -->
-                            <div class="flex flex-wrap gap-4 pt-1 text-xs">
-                                <label class="inline-flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" id="prod-bestseller" class="rounded text-wine-600">
-                                    <span>Lo que más se vende</span>
-                                </label>
-                                <label class="inline-flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" id="prod-discount-badge" class="rounded text-wine-600">
-                                    <span>Con descuento</span>
-                                </label>
-                                <label class="inline-flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" id="prod-new-badge" class="rounded text-wine-600">
-                                    <span>Lo nuevo</span>
-                                </label>
+                            <!-- PASO 2 -->
+                            <div id="prod-step-2" class="hidden space-y-4 text-xs sm:text-sm">
+                                <div class="grid sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Precio actual en COP (sin puntos)</label>
+                                        <input type="number" id="prod-price" placeholder="Ej. 145000" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Precio anterior / sin descuento (opcional)</label>
+                                        <input type="number" id="prod-old-price" placeholder="Ej. 180000" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                    </div>
+
+                                    <div class="sm:col-span-2 bg-cream-100 p-3.5 rounded-xl border border-cream-200 space-y-2.5">
+                                        <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                                            Foto del producto (elígela de tu galería o pega un enlace URL)
+                                        </label>
+                                        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                            <input type="file" id="prod-file-input" accept="image/*" onchange="handleImageUpload(event, 'prod')" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600">
+                                            <img id="prod-img-preview" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Vista previa" class="w-16 h-16 rounded-lg object-cover border border-cream-300 bg-white shrink-0">
+                                        </div>
+                                        <input type="text" id="prod-img-url" oninput="syncUrlPreview('prod')" placeholder="O pega aquí una URL de imagen (https://...)" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg text-xs">
+                                    </div>
+
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold mb-1">Descripción corta</label>
+                                        <input type="text" id="prod-desc" placeholder="Ej. 50 cm • Oro Laminado 18K 30 micras • Garantía escrita" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                    </div>
+
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold mb-1">Nota corta opcional (cuidado o entrega rápida)</label>
+                                        <input type="text" id="prod-note" placeholder="Ej. Entrega inmediata en Bogotá / Horma normal" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between">
+                                    <button type="button" onclick="setProductStep(1)" class="px-4 py-2.5 rounded-lg border border-cream-300 text-xs font-semibold">
+                                        ← Anterior
+                                    </button>
+                                    <button type="button" onclick="setProductStep(3)" class="dark-btn text-xs uppercase tracking-wider font-semibold px-5 py-2.5 rounded-lg">
+                                        Siguiente: Tallas y Etiquetas →
+                                    </button>
+                                </div>
                             </div>
 
-                            <button type="button" id="save-prod-btn" onclick="saveProductForm()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
-                                + Guardar Joya en Catálogo
-                            </button>
+                            <!-- PASO 3 -->
+                            <div id="prod-step-3" class="hidden space-y-4 text-xs sm:text-sm">
+                                <!-- Selector de tallas (se activa automáticamente para Tenis o categorías con tallas) -->
+                                <div id="prod-sizes-box" class="bg-cream-100 p-4 rounded-xl border border-cream-200 space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <label class="text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                                            Tallas disponibles (toca para activar o desactivar)
+                                        </label>
+                                        <button type="button" onclick="toggleAllSizes()" class="text-[11px] font-semibold text-wine-700 hover:underline">
+                                            Marcar / Desmarcar todas
+                                        </button>
+                                    </div>
+                                    <div id="prod-sizes-grid" class="flex flex-wrap gap-2">
+                                        <!-- Rendered by JS -->
+                                    </div>
+                                    <div class="pt-1">
+                                        <label class="block text-[11px] text-charcoal/70 mb-1">O escribe tallas personalizadas separadas por coma:</label>
+                                        <input type="text" id="prod-custom-sizes" placeholder="Ej. 35, 36, 37, 38, 39, 40" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg text-xs">
+                                    </div>
+                                </div>
+
+                                <!-- Etiquetas para Filtros Rápidos -->
+                                <div class="space-y-2">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal/75">Etiquetas en vitrina:</p>
+                                    <div class="flex flex-wrap gap-4 text-xs">
+                                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                                            <input type="checkbox" id="prod-bestseller" class="rounded text-wine-600">
+                                            <span>Lo que más se vende</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                                            <input type="checkbox" id="prod-discount-badge" class="rounded text-wine-600">
+                                            <span>Con descuento</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                                            <input type="checkbox" id="prod-new-badge" class="rounded text-wine-600">
+                                            <span>Lo nuevo</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+                                    <button type="button" onclick="setProductStep(2)" class="px-4 py-2.5 rounded-lg border border-cream-300 text-xs font-semibold">
+                                        ← Anterior
+                                    </button>
+                                    <button type="button" id="save-prod-btn" onclick="saveProductForm()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
+                                        + Guardar Producto en Catálogo
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Lista de Productos Publicados -->
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-3">
                             <div class="flex flex-wrap justify-between items-center gap-2">
-                                <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-charcoal">Joyas Publicadas (<span id="admin-prod-count">0</span>)</h4>
+                                <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-charcoal">Productos Publicados (<span id="admin-prod-count">0</span>)</h4>
                                 <button type="button" onclick="resetDemoData()" class="text-xs text-wine-700 hover:underline font-medium">Restaurar Catálogo Base</button>
                             </div>
                             <div id="admin-products-list" class="space-y-2.5">
@@ -751,13 +984,125 @@
                         </div>
                     </div>
 
-                    <!-- TAB 2: ASESORES WHATSAPP -->
+                    <!-- TAB 2: CATEGORÍAS EDITABLES -->
+                    <div id="admin-tab-categories" class="hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
+                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Categorías del Catálogo y Colecciones Circulares</h4>
+                            <p class="text-xs text-charcoal/70">Crea nuevas categorías, renombra las existentes o activa el selector de tallas para categorías de calzado.</p>
+
+                            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm bg-cream-100 p-3.5 rounded-xl border border-cream-200">
+                                <input type="text" id="new-cat-name" placeholder="Nombre (Ej. Tenis o Tobilleras)" class="px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                <input type="text" id="new-cat-img" placeholder="URL imagen circular (opcional)" class="px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+                                        <input type="checkbox" id="new-cat-sizes">
+                                        <span>Usa tallas</span>
+                                    </label>
+                                    <button type="button" onclick="addCategoryItem()" class="gold-btn text-xs font-semibold px-4 py-2 rounded-lg shrink-0">
+                                        + Agregar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="admin-categories-list" class="space-y-2.5">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: COMBOS, DESCUENTOS Y ANUNCIO TENIS -->
+                    <div id="admin-tab-promos" class="hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-5">
+                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Reglas de Descuento por Monto y Combos</h4>
+
+                            <!-- Regla de descuento por monto (ej. 7% por compras > $300.000) -->
+                            <div class="bg-cream-100 p-4 rounded-xl border border-cream-200 space-y-3 text-xs sm:text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-charcoal">Descuento automático por monto mínimo de compra</span>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-wine-700">
+                                        <input type="checkbox" id="cfg-amount-disc-enabled" class="rounded">
+                                        <span>Activo</span>
+                                    </label>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Monto mínimo en COP (ej. 300000)</label>
+                                        <input type="number" id="cfg-amount-disc-min" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Porcentaje de descuento (ej. 7)</label>
+                                        <input type="number" id="cfg-amount-disc-pct" min="1" max="90" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Configuración de Arma tu Combo -->
+                            <div class="bg-cream-100 p-4 rounded-xl border border-cream-200 space-y-3 text-xs sm:text-sm">
+                                <p class="font-bold text-charcoal">Configuración de "Arma tu Combo"</p>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Porcentaje de descuento en Combo (ej. 10)</label>
+                                        <input type="number" id="cfg-combo-pct" min="0" max="90" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Piezas mínimas para activar Combo (ej. 2)</label>
+                                        <input type="number" id="cfg-combo-min-items" min="2" max="10" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-1 text-xs">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="cfg-combo-allow-mix" class="rounded">
+                                        <span>Permitir combinar Tenis + Joyas en el mismo combo</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="cfg-stack-discounts" class="rounded">
+                                        <span>Acumular descuento de Combo + descuento por monto</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Anuncio principal de Tenis -->
+                            <div class="bg-cream-100 p-4 rounded-xl border border-cream-200 space-y-3 text-xs sm:text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-charcoal">Anuncio Principal de Tenis Multimarca</span>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-wine-700">
+                                        <input type="checkbox" id="cfg-sneaker-banner-enabled" class="rounded">
+                                        <span>Mostrar anuncio</span>
+                                    </label>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Etiqueta superior</label>
+                                        <input type="text" id="cfg-sneaker-badge" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Título del anuncio de Tenis</label>
+                                        <input type="text" id="cfg-sneaker-title" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold mb-1">Subtítulo del anuncio de Tenis</label>
+                                        <input type="text" id="cfg-sneaker-subtitle" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-semibold mb-1">Imagen personalizada opcional (deja vacío para usar el tenis animado blanco/crema)</label>
+                                        <input type="text" id="cfg-sneaker-custom-img" placeholder="Opcional: https://..." class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="saveStoreSettings()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
+                                Guardar Reglas y Anuncio en la Nube
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: ASESORES WHATSAPP -->
                     <div id="admin-tab-advisors" class="hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
-                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Asesores de WhatsApp (2 iniciales, agrega o edita los que necesites)</h4>
+                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Asesores de WhatsApp</h4>
                             <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
                                 <input type="text" id="adv-name" placeholder="Nombre (Ej. Asesoría Valentina)" class="px-3 py-2 border border-cream-300 rounded-lg">
-                                <input type="text" id="adv-role" placeholder="Detalle (Ej. Detal y combos)" class="px-3 py-2 border border-cream-300 rounded-lg">
+                                <input type="text" id="adv-role" placeholder="Detalle (Ej. Detal, tenis y combos)" class="px-3 py-2 border border-cream-300 rounded-lg">
                                 <input type="text" id="adv-phone" placeholder="WhatsApp con 57 (Ej. 573001234567)" class="px-3 py-2 border border-cream-300 rounded-lg">
                             </div>
                             <button type="button" onclick="addAdvisor()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-5 py-2.5 rounded-lg">
@@ -770,10 +1115,10 @@
                         </div>
                     </div>
 
-                    <!-- TAB 3: UBICACIÓN, GOOGLE MAPS Y PORTADA -->
+                    <!-- TAB 5: TEXTOS, UBICACIÓN, GOOGLE MAPS Y ARCHIVO PLANO -->
                     <div id="admin-tab-store" class="hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
-                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Configuración de Tienda, Dirección y Portada</h4>
+                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Configuración de Tienda, Textos, Dirección y Portada</h4>
                             <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                                 <div>
                                     <label class="block text-[11px] font-semibold mb-1">WhatsApp Principal del Carrito y Mayoristas (con 57)</label>
@@ -795,6 +1140,14 @@
                                     <label class="block text-[11px] font-semibold mb-1">Mensaje del Cintillo Superior</label>
                                     <input type="text" id="cfg-banner" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
                                 </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Etiqueta Superior de Portada</label>
+                                    <input type="text" id="cfg-hero-kicker" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Subtítulo de Portada</label>
+                                    <input type="text" id="cfg-hero-subtitle" class="w-full px-3 py-2 border border-cream-300 rounded-lg">
+                                </div>
                                 <div class="sm:col-span-2 bg-cream-100 p-3.5 rounded-xl border border-cream-200 space-y-2.5">
                                     <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">Foto de Portada (subir archivo o pegar URL)</label>
                                     <div class="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -807,6 +1160,30 @@
                             <button type="button" onclick="saveStoreSettings()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
                                 Guardar Cambios en la Nube
                             </button>
+                        </div>
+
+                        <!-- Respaldo y Carga Masiva en Archivo Plano (JSON y CSV) -->
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
+                            <div>
+                                <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Archivo Plano de Respaldo y Carga Rápida (JSON / CSV)</h4>
+                                <p class="text-xs text-charcoal/70 mt-1">Exporta tu catálogo completo (productos, tallas, categorías y reglas) en archivo plano o importa un archivo para actualizar Firebase al instante.</p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" onclick="exportFlatFileJSON()" class="dark-btn text-xs uppercase tracking-wider font-semibold px-4 py-2.5 rounded-lg">
+                                    <i class="fa-solid fa-download mr-1.5 text-gold-400"></i> Descargar Respaldo (.JSON)
+                                </button>
+                                <button type="button" onclick="exportFlatFileCSV()" class="px-4 py-2.5 rounded-lg border border-charcoal text-xs uppercase tracking-wider font-semibold text-charcoal hover:bg-cream-100">
+                                    <i class="fa-solid fa-file-csv mr-1.5 text-wine-700"></i> Descargar Catálogo (.CSV)
+                                </button>
+                            </div>
+
+                            <div class="bg-cream-100 p-3.5 rounded-xl border border-cream-200 space-y-2">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                                    Cargar archivo plano (.json o .csv) y sincronizar con la tienda:
+                                </label>
+                                <input type="file" id="flat-file-import" accept=".json,.csv,text/plain" onchange="importFlatFile(event)" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-wine-600 file:text-white hover:file:bg-wine-700">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -831,6 +1208,8 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        const standardShoeSizes = ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44"];
 
         const comparisonRows = [
             {
@@ -884,6 +1263,16 @@
             }
         ];
 
+        const defaultCategories = [
+            { id: "cat-combos", name: "Dúos y Combos", hasSizes: false, anchor: "#combos", filterTarget: "Todos", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" },
+            { id: "cat-cadenas", name: "Cadenas", hasSizes: false, anchor: "#vitrina", filterTarget: "Cadenas", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80" },
+            { id: "cat-pulseras", name: "Pulseras", hasSizes: false, anchor: "#vitrina", filterTarget: "Pulseras", img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=400&q=80" },
+            { id: "cat-anillos", name: "Anillos", hasSizes: false, anchor: "#vitrina", filterTarget: "Anillos", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80" },
+            { id: "cat-aretes", name: "Aretes", hasSizes: false, anchor: "#vitrina", filterTarget: "Aretes", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80" },
+            { id: "cat-dijes", name: "Dijes", hasSizes: false, anchor: "#vitrina", filterTarget: "Dijes", img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=400&q=80" },
+            { id: "cat-tenis", name: "Tenis", hasSizes: true, anchor: "#vitrina", filterTarget: "Tenis", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80" }
+        ];
+
         const defaultAdvisors = [
             {
                 id: "adv-1",
@@ -905,7 +1294,22 @@
             mapsUrl: "https://maps.google.com/?q=Bogota+Colombia",
             hours: "Lunes a Sábado: 9:00 AM - 7:00 PM",
             banner: "Envíos Nacionales e Internacionales • Oro Laminado 18K (30 Micras) • Garantía Certificada",
+            heroKicker: "Oro Laminado 18K • 30 Micras",
+            heroSubtitle: "Joyas diseñadas para el uso diario, con envíos nacionales e internacionales, atención directa por WhatsApp y opciones al detal y al por mayor.",
             heroImg: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85",
+            amountDiscountEnabled: true,
+            amountDiscountMin: 300000,
+            amountDiscountPct: 7,
+            comboDiscountPct: 10,
+            comboMinItems: 2,
+            comboAllowMix: true,
+            stackDiscounts: false,
+            sneakerBannerEnabled: true,
+            sneakerBadge: "Nueva Línea Multimarca • W Reals",
+            sneakerTitle: "Tenis seleccionados con el mismo sello de distinción",
+            sneakerSubtitle: "Elige tu talla ideal en referencias multimarca cuidadosamente curadas y combínalas con tus piezas favoritas de Oro Laminado 18K.",
+            sneakerCustomImg: "",
+            categories: defaultCategories,
             advisors: defaultAdvisors
         };
 
@@ -917,6 +1321,9 @@
                 price: 165000,
                 oldPrice: 195000,
                 desc: "60 cm • Oro Laminado 18K 30 micras • Broche seguro",
+                note: "",
+                status: "available",
+                sizes: [],
                 img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
                 bestseller: true,
                 discountBadge: true,
@@ -930,6 +1337,9 @@
                 price: 125000,
                 oldPrice: 0,
                 desc: "21 cm • Brillo espejo • Resistente al uso diario",
+                note: "",
+                status: "available",
+                sizes: [],
                 img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
                 bestseller: true,
                 discountBadge: false,
@@ -943,6 +1353,9 @@
                 price: 98000,
                 oldPrice: 118000,
                 desc: "Tallas 7 a 10 • Circonia fina • Hipoalergénico",
+                note: "",
+                status: "available",
+                sizes: [],
                 img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80",
                 bestseller: false,
                 discountBadge: true,
@@ -956,6 +1369,9 @@
                 price: 65000,
                 oldPrice: 0,
                 desc: "8 mm • Poste antialérgico • Garantía escrita",
+                note: "",
+                status: "available",
+                sizes: [],
                 img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
                 bestseller: true,
                 discountBadge: false,
@@ -969,6 +1385,9 @@
                 price: 155000,
                 oldPrice: 0,
                 desc: "Incluye cadena 50 cm • Ideal para regalo",
+                note: "",
+                status: "available",
+                sizes: [],
                 img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80",
                 bestseller: false,
                 discountBadge: false,
@@ -982,11 +1401,30 @@
                 price: 145000,
                 oldPrice: 170000,
                 desc: "55 cm • Clásico elegante • 30 micras de oro 18K",
+                note: "",
+                status: "available",
+                sizes: [],
                 img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",
                 bestseller: false,
                 discountBadge: true,
                 newBadge: false,
                 order: 6
+            },
+            {
+                id: "7",
+                name: "Tenis Court Marfil & Dorado",
+                category: "Tenis",
+                price: 210000,
+                oldPrice: 245000,
+                desc: "Multimarca • Acabado suave tono crema • Suela cómoda",
+                note: "Horma normal • Disponible en tallas seleccionadas",
+                status: "available",
+                sizes: ["36", "37", "38", "39", "40", "41"],
+                img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+                bestseller: true,
+                discountBadge: true,
+                newBadge: true,
+                order: 7
             }
         ];
 
@@ -999,8 +1437,13 @@
         let selectedCategory = "Todos";
         let quickFilter = "all";
         let searchQuery = "";
-        let comboSelection = [];
+        let comboSelection = []; // [{ prodId, size }]
+        let comboFilterCat = "Todos";
+        let selectedCardSizes = {}; // { prodId: size }
+        let selectedComboCardSizes = {}; // { prodId: size }
+        let selectedAdminSizes = ["36", "37", "38", "39", "40"];
         let tierFocus = "laminate";
+        const defaultSneakerSvgHtml = document.getElementById('sneaker-banner-visual').innerHTML;
 
         const formatCOP = (num) => {
             return new Intl.NumberFormat('es-CO', {
@@ -1009,6 +1452,23 @@
                 maximumFractionDigits: 0
             }).format(Number(num) || 0);
         };
+
+        function getCategoriesList() {
+            return Array.isArray(settings.categories) && settings.categories.length > 0
+                ? settings.categories
+                : defaultCategories;
+        }
+
+        function categoryUsesSizes(categoryName) {
+            const cat = getCategoriesList().find(c => c.name.toLowerCase() === String(categoryName || "").toLowerCase());
+            if (cat) return Boolean(cat.hasSizes);
+            return String(categoryName || "").toLowerCase().includes("teni");
+        }
+
+        function productHasSizes(prod) {
+            if (Array.isArray(prod.sizes) && prod.sizes.length > 0) return true;
+            return categoryUsesSizes(prod.category);
+        }
 
         window.selectTierFocus = function(tier) {
             tierFocus = tier;
@@ -1145,6 +1605,8 @@
 
         function applySettings() {
             document.getElementById('top-banner').textContent = settings.banner || defaultSettings.banner;
+            document.getElementById('hero-kicker').textContent = settings.heroKicker || defaultSettings.heroKicker;
+            document.getElementById('hero-subtitle').textContent = settings.heroSubtitle || defaultSettings.heroSubtitle;
             document.getElementById('store-address-text').textContent = settings.address || defaultSettings.address;
             document.getElementById('footer-address-text').textContent = settings.address || defaultSettings.address;
             document.getElementById('store-hours-text').textContent = settings.hours || defaultSettings.hours;
@@ -1159,15 +1621,65 @@
                 document.getElementById('hero-img-preview').src = settings.heroImg;
             }
 
+            // Anuncio de Tenis
+            const sneakerSection = document.getElementById('anuncio-tenis');
+            const sneakerEnabled = settings.sneakerBannerEnabled !== false;
+            sneakerSection.classList.toggle('hidden', !sneakerEnabled);
+            document.getElementById('sneaker-banner-badge').textContent = settings.sneakerBadge || defaultSettings.sneakerBadge;
+            document.getElementById('sneaker-banner-title').textContent = settings.sneakerTitle || defaultSettings.sneakerTitle;
+            document.getElementById('sneaker-banner-subtitle').textContent = settings.sneakerSubtitle || defaultSettings.sneakerSubtitle;
+
+            const sneakerVisual = document.getElementById('sneaker-banner-visual');
+            if (settings.sneakerCustomImg && settings.sneakerCustomImg.trim()) {
+                sneakerVisual.innerHTML = `<img src="${settings.sneakerCustomImg.trim()}" alt="Tenis Multimarca W Reals" class="w-full h-44 object-cover rounded-xl">`;
+            } else {
+                sneakerVisual.innerHTML = defaultSneakerSvgHtml;
+            }
+
+            // Subtítulo dinámico de combos
+            const comboPct = Number(settings.comboDiscountPct ?? 10);
+            const comboMin = Number(settings.comboMinItems ?? 2);
+            const mixNote = settings.comboAllowMix === false
+                ? " (aplica para piezas de joyería)."
+                : " (puedes combinar joyas y tenis).";
+            document.getElementById('combo-subtitle-text').innerHTML =
+                `Elige ${comboMin} o más piezas del catálogo y recibe automáticamente un <strong class="text-wine-700">${comboPct}% de descuento</strong> en tu combo${mixNote}`;
+            document.getElementById('combo-discount-label').textContent = `Descuento Combo (${comboPct}%):`;
+
+            // Llenar inputs de Admin
             document.getElementById('cfg-whatsapp').value = settings.whatsapp || defaultSettings.whatsapp;
             document.getElementById('cfg-address').value = settings.address || defaultSettings.address;
             document.getElementById('cfg-maps').value = mapsHref;
             document.getElementById('cfg-hours').value = settings.hours || defaultSettings.hours;
             document.getElementById('cfg-banner').value = settings.banner || defaultSettings.banner;
+            document.getElementById('cfg-hero-kicker').value = settings.heroKicker || defaultSettings.heroKicker;
+            document.getElementById('cfg-hero-subtitle').value = settings.heroSubtitle || defaultSettings.heroSubtitle;
             document.getElementById('cfg-hero-img').value = settings.heroImg || defaultSettings.heroImg;
 
+            document.getElementById('cfg-amount-disc-enabled').checked = settings.amountDiscountEnabled !== false;
+            document.getElementById('cfg-amount-disc-min').value = Number(settings.amountDiscountMin ?? 300000);
+            document.getElementById('cfg-amount-disc-pct').value = Number(settings.amountDiscountPct ?? 7);
+            document.getElementById('cfg-combo-pct').value = comboPct;
+            document.getElementById('cfg-combo-min-items').value = comboMin;
+            document.getElementById('cfg-combo-allow-mix').checked = settings.comboAllowMix !== false;
+            document.getElementById('cfg-stack-discounts').checked = Boolean(settings.stackDiscounts);
+
+            document.getElementById('cfg-sneaker-banner-enabled').checked = sneakerEnabled;
+            document.getElementById('cfg-sneaker-badge').value = settings.sneakerBadge || defaultSettings.sneakerBadge;
+            document.getElementById('cfg-sneaker-title').value = settings.sneakerTitle || defaultSettings.sneakerTitle;
+            document.getElementById('cfg-sneaker-subtitle').value = settings.sneakerSubtitle || defaultSettings.sneakerSubtitle;
+            document.getElementById('cfg-sneaker-custom-img').value = settings.sneakerCustomImg || "";
+
+            renderCircularCategories();
+            renderCategoryPills();
+            renderAdminCategorySelect();
             renderAdvisors();
-            if (currentUser) renderAdminAdvisors();
+            renderCart();
+            renderComboBuilder();
+            if (currentUser) {
+                renderAdminAdvisors();
+                renderAdminCategories();
+            }
         }
 
         function renderAdvisors() {
@@ -1175,7 +1687,7 @@
             const advisors = getAdvisorsList();
             list.innerHTML = advisors.map((adv) => {
                 const cleanPhone = String(adv.phone || settings.whatsapp || "").replace(/\D/g, "");
-                const msg = encodeURIComponent(`Hola *${adv.name}* de *W REALS JOYERÍA* ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K.`);
+                const msg = encodeURIComponent(`Hola *${adv.name}* de *W REALS JOYERÍA* ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K y tenis.`);
                 return `
                     <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-300 card-editorial flex items-center justify-between gap-3 min-w-0">
                         <div class="min-w-0">
@@ -1194,25 +1706,23 @@
 
         function renderCircularCategories() {
             const row = document.getElementById('circular-categories-row');
-            const baseCats = [
-                { label: "Dúos y Combos", cat: "Todos", anchor: "#combos", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" },
-                { label: "Cadenas", cat: "Cadenas", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80" },
-                { label: "Pulseras", cat: "Pulseras", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=400&q=80" },
-                { label: "Anillos", cat: "Anillos", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80" },
-                { label: "Aretes", cat: "Aretes", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80" },
-                { label: "Dijes", cat: "Dijes", anchor: "#vitrina", img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=400&q=80" }
-            ];
+            const cats = getCategoriesList();
 
-            row.innerHTML = baseCats.map(item => `
-                <a href="${item.anchor}" onclick="filterCategory('${item.cat}')" class="flex flex-col items-center text-center w-24 sm:w-28 shrink-0 group">
-                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-cream-300 group-hover:border-gold-500 p-0.5 bg-white transition">
-                        <img src="${item.img}" alt="${item.label}" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition duration-300">
-                    </div>
-                    <span class="mt-2 text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-charcoal/85 group-hover:text-wine-700 leading-tight">
-                        ${item.label}
-                    </span>
-                </a>
-            `).join('');
+            row.innerHTML = cats.map(item => {
+                const anchor = item.anchor || "#vitrina";
+                const target = item.filterTarget || item.name;
+                const fallbackImg = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80";
+                return `
+                    <a href="${anchor}" onclick="filterCategory('${target.replace(/'/g, "\\'")}')" class="flex flex-col items-center text-center w-24 sm:w-28 shrink-0 group">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-cream-300 group-hover:border-gold-500 p-0.5 bg-white transition">
+                            <img src="${item.img || fallbackImg}" alt="${item.name}" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition duration-300">
+                        </div>
+                        <span class="mt-2 text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-charcoal/85 group-hover:text-wine-700 leading-tight">
+                            ${item.name}
+                        </span>
+                    </a>
+                `;
+            }).join('');
         }
 
         window.scrollCategories = function(dir) {
@@ -1221,12 +1731,21 @@
         };
 
         function renderCategoryPills() {
-            const categories = ["Todos", ...new Set(products.map(p => p.category).filter(Boolean))];
+            const configuredNames = getCategoriesList()
+                .filter(c => c.filterTarget !== "Todos")
+                .map(c => c.name);
+            const productCatNames = products
+                .filter(p => p.status !== "paused")
+                .map(p => p.category)
+                .filter(Boolean);
+            const categories = ["Todos", ...new Set([...configuredNames, ...productCatNames])];
+
             const container = document.getElementById('category-pills');
             container.innerHTML = categories.map(cat => {
                 const label = cat === "Todos" ? "Todo el Catálogo" : cat;
+                const safeCat = cat.replace(/'/g, "\\'");
                 return `
-                    <button type="button" onclick="filterCategory('${cat}')"
+                    <button type="button" onclick="filterCategory('${safeCat}')"
                         class="min-h-[38px] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
                             selectedCategory === cat
                                 ? 'bg-wine-600 text-white shadow-xs'
@@ -1284,9 +1803,15 @@
             return 0;
         }
 
+        window.selectProductSize = function(prodId, size) {
+            selectedCardSizes[String(prodId)] = String(size);
+            renderProducts();
+        };
+
         function renderProducts() {
             const grid = document.getElementById('products-grid');
             const filtered = products.filter(p => {
+                if (p.status === "paused") return false;
                 const matchCat = selectedCategory === "Todos" || p.category === selectedCategory;
                 const matchQuick =
                     quickFilter === "all" ||
@@ -1297,35 +1822,66 @@
                     !searchQuery ||
                     String(p.name || "").toLowerCase().includes(searchQuery) ||
                     String(p.category || "").toLowerCase().includes(searchQuery) ||
-                    String(p.desc || "").toLowerCase().includes(searchQuery);
+                    String(p.desc || "").toLowerCase().includes(searchQuery) ||
+                    String(p.note || "").toLowerCase().includes(searchQuery);
                 return matchCat && matchQuick && matchSearch;
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<p class="col-span-full text-center text-sm text-charcoal/60 py-10">No encontramos joyas con ese filtro. Prueba con "Todo el Catálogo".</p>`;
+                grid.innerHTML = `<p class="col-span-full text-center text-sm text-charcoal/60 py-10">No encontramos referencias con ese filtro. Prueba con "Todo el Catálogo".</p>`;
                 return;
             }
 
             grid.innerHTML = filtered.map(prod => {
+                const isSoldOut = prod.status === "soldout";
                 const pct = getDiscountPercent(prod);
-                const badgeText = prod.bestseller
-                    ? "Más vendido"
-                    : (pct > 0 ? `-${pct}%` : (prod.discountBadge ? "Descuento" : (prod.newBadge ? "Nuevo" : "")));
+                const badgeText = isSoldOut
+                    ? "Agotado"
+                    : (prod.bestseller
+                        ? "Más vendido"
+                        : (pct > 0 ? `-${pct}%` : (prod.discountBadge ? "Descuento" : (prod.newBadge ? "Nuevo" : ""))));
+
+                const sizes = Array.isArray(prod.sizes) ? prod.sizes : [];
+                const needsSize = productHasSizes(prod) && sizes.length > 0;
+                const chosenSize = selectedCardSizes[String(prod.id)] || "";
 
                 return `
-                    <article class="bg-white rounded-2xl overflow-hidden border border-cream-200 card-editorial flex flex-col min-w-0 group">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-cream-200 card-editorial flex flex-col min-w-0 group ${isSoldOut ? 'opacity-80' : ''}">
                         <div class="relative aspect-[4/5] bg-cream-100 overflow-hidden">
-                            <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isSoldOut ? 'grayscale-[35%]' : ''}">
                             ${badgeText ? `
-                                <span class="absolute top-3 left-3 bg-gold-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-xs">
+                                <span class="absolute top-3 left-3 ${isSoldOut ? 'bg-charcoal' : 'bg-gold-500'} text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-xs">
                                     ${badgeText}
                                 </span>
                             ` : ''}
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between space-y-3 min-w-0">
-                            <div>
+                            <div class="space-y-1.5">
                                 <h3 class="font-editorial text-xl font-semibold text-charcoal leading-snug">${prod.name}</h3>
-                                <p class="text-[11px] text-charcoal/60 mt-0.5">${prod.category} • ${prod.desc || "Oro Laminado 18K"}</p>
+                                <p class="text-[11px] text-charcoal/60">${prod.category} • ${prod.desc || "Oro Laminado 18K"}</p>
+                                ${prod.note ? `
+                                    <p class="text-[10px] text-wine-700 bg-cream-100 px-2.5 py-1 rounded-md border border-cream-200 inline-block">
+                                        ${prod.note}
+                                    </p>
+                                ` : ''}
+
+                                ${needsSize ? `
+                                    <div class="pt-1.5">
+                                        <p class="text-[10px] uppercase tracking-wider font-semibold text-charcoal/65 mb-1.5">Elige tu talla:</p>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${sizes.map(sz => `
+                                                <button type="button" onclick="selectProductSize('${prod.id}', '${sz}')"
+                                                    class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
+                                                        chosenSize === String(sz)
+                                                            ? 'bg-wine-600 text-white border-wine-600'
+                                                            : 'bg-cream-50 text-charcoal border-cream-300 hover:border-gold-500'
+                                                    }">
+                                                    ${sz}
+                                                </button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
                             </div>
                             <div class="pt-2 border-t border-cream-100 flex items-center justify-between gap-2">
                                 <div>
@@ -1334,9 +1890,15 @@
                                         <span class="text-[11px] text-charcoal/45 line-through">${formatCOP(prod.oldPrice)}</span>
                                     ` : ''}
                                 </div>
-                                <button onclick="addToCart('${prod.id}')" class="gold-btn text-[10px] uppercase tracking-wider font-bold px-3.5 py-2.5 rounded-full shrink-0">
-                                    + Agregar
-                                </button>
+                                ${isSoldOut ? `
+                                    <span class="px-3.5 py-2 rounded-full bg-cream-200 text-charcoal/65 text-[10px] uppercase tracking-wider font-bold shrink-0">
+                                        Agotado
+                                    </span>
+                                ` : `
+                                    <button onclick="addToCart('${prod.id}')" class="gold-btn text-[10px] uppercase tracking-wider font-bold px-3.5 py-2.5 rounded-full shrink-0">
+                                        + Agregar
+                                    </button>
+                                `}
                             </div>
                         </div>
                     </article>
@@ -1344,25 +1906,94 @@
             }).join('');
         }
 
+        window.setComboFilterCat = function(cat) {
+            comboFilterCat = cat;
+            renderComboBuilder();
+        };
+
+        window.selectComboItemSize = function(event, prodId, size) {
+            event.stopPropagation();
+            selectedComboCardSizes[String(prodId)] = String(size);
+            const existing = comboSelection.find(item => String(item.prodId) === String(prodId));
+            if (existing) {
+                existing.size = String(size);
+            }
+            renderComboBuilder();
+        };
+
         function renderComboBuilder() {
             const list = document.getElementById('combo-items-list');
-            list.innerHTML = products.map(prod => {
-                const isSelected = comboSelection.includes(prod.id);
+            const filterContainer = document.getElementById('combo-filter-pills');
+            const allowMix = settings.comboAllowMix !== false;
+
+            const availableProducts = products.filter(p => {
+                if (p.status === "paused" || p.status === "soldout") return false;
+                if (!allowMix && productHasSizes(p)) return false;
+                return true;
+            });
+
+            const comboCats = ["Todos", ...new Set(availableProducts.map(p => p.category).filter(Boolean))];
+            if (!comboCats.includes(comboFilterCat)) comboFilterCat = "Todos";
+
+            filterContainer.innerHTML = comboCats.map(cat => {
+                const safeCat = cat.replace(/'/g, "\\'");
+                return `
+                    <button type="button" onclick="setComboFilterCat('${safeCat}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+                            comboFilterCat === cat
+                                ? 'bg-charcoal text-white'
+                                : 'bg-white text-charcoal border border-cream-300 hover:border-gold-500'
+                        }">
+                        ${cat === "Todos" ? "Todas las piezas" : cat}
+                    </button>
+                `;
+            }).join('');
+
+            const visibleComboProducts = availableProducts.filter(p =>
+                comboFilterCat === "Todos" || p.category === comboFilterCat
+            );
+
+            list.innerHTML = visibleComboProducts.map(prod => {
+                const selectedEntry = comboSelection.find(item => String(item.prodId) === String(prod.id));
+                const isSelected = Boolean(selectedEntry);
+                const sizes = Array.isArray(prod.sizes) ? prod.sizes : [];
+                const needsSize = productHasSizes(prod) && sizes.length > 0;
+                const activeSize = (selectedEntry && selectedEntry.size) || selectedComboCardSizes[String(prod.id)] || "";
+
                 return `
                     <div onclick="toggleComboItem('${prod.id}')"
-                        class="cursor-pointer bg-white p-3 rounded-xl border transition flex items-center gap-3 min-w-0 ${
+                        class="cursor-pointer bg-white p-3 rounded-xl border transition space-y-2.5 min-w-0 ${
                             isSelected ? 'border-gold-500 ring-2 ring-gold-400/30 bg-cream-50' : 'border-cream-200 hover:border-gold-400'
                         }">
-                        <img src="${prod.img}" alt="${prod.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-semibold text-xs sm:text-sm text-charcoal truncate">${prod.name}</h4>
-                            <p class="text-xs text-gold-700 font-bold mt-0.5">${formatCOP(prod.price)}</p>
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${prod.img}" alt="${prod.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-semibold text-xs sm:text-sm text-charcoal truncate">${prod.name}</h4>
+                                <p class="text-[11px] text-charcoal/55">${prod.category}</p>
+                                <p class="text-xs text-gold-700 font-bold mt-0.5">${formatCOP(prod.price)}</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${
+                                isSelected ? 'bg-wine-600 border-wine-600 text-white' : 'border-cream-300'
+                            }">
+                                ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                            </div>
                         </div>
-                        <div class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${
-                            isSelected ? 'bg-wine-600 border-wine-600 text-white' : 'border-cream-300'
-                        }">
-                            ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
-                        </div>
+
+                        ${needsSize ? `
+                            <div class="pt-1.5 border-t border-cream-100 flex flex-wrap items-center gap-1.5">
+                                <span class="text-[10px] font-semibold text-charcoal/65 mr-1">Talla:</span>
+                                ${sizes.map(sz => `
+                                    <button type="button" onclick="selectComboItemSize(event, '${prod.id}', '${sz}')"
+                                        class="px-2 py-0.5 rounded text-[10px] font-bold border transition ${
+                                            activeSize === String(sz)
+                                                ? 'bg-wine-600 text-white border-wine-600'
+                                                : 'bg-cream-50 text-charcoal border-cream-300 hover:border-gold-500'
+                                        }">
+                                        ${sz}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
                     </div>
                 `;
             }).join('');
@@ -1370,35 +2001,54 @@
         }
 
         window.toggleComboItem = function(id) {
-            if (comboSelection.includes(id)) {
-                comboSelection = comboSelection.filter(item => item !== id);
+            const prod = products.find(p => String(p.id) === String(id));
+            if (!prod) return;
+            const exists = comboSelection.some(item => String(item.prodId) === String(id));
+
+            if (exists) {
+                comboSelection = comboSelection.filter(item => String(item.prodId) !== String(id));
             } else {
-                comboSelection.push(id);
+                const sizes = Array.isArray(prod.sizes) ? prod.sizes : [];
+                const needsSize = productHasSizes(prod) && sizes.length > 0;
+                const chosenSize = selectedComboCardSizes[String(id)] || "";
+                if (needsSize && !chosenSize) {
+                    alert(`Elige primero la talla para "${prod.name}" antes de sumarlo al combo.`);
+                    return;
+                }
+                comboSelection.push({ prodId: String(id), size: chosenSize });
             }
             renderComboBuilder();
         };
 
         function updateComboSummary() {
             const container = document.getElementById('selected-combo-list');
-            const selectedProds = products.filter(p => comboSelection.includes(p.id));
+            const minItems = Number(settings.comboMinItems ?? 2);
+            const comboPct = Number(settings.comboDiscountPct ?? 10);
 
-            if (selectedProds.length === 0) {
-                container.innerHTML = `<p class="text-charcoal/50 text-center py-6">Toca 2 o más joyas para armar tu combo.</p>`;
+            const resolved = comboSelection
+                .map(entry => {
+                    const prod = products.find(p => String(p.id) === String(entry.prodId));
+                    return prod ? { prod, size: entry.size } : null;
+                })
+                .filter(Boolean);
+
+            if (resolved.length === 0) {
+                container.innerHTML = `<p class="text-charcoal/50 text-center py-6">Toca ${minItems} o más piezas para armar tu combo.</p>`;
                 document.getElementById('combo-subtotal').textContent = "$0";
                 document.getElementById('combo-discount').textContent = "-$0";
                 document.getElementById('combo-total').textContent = "$0";
                 return;
             }
 
-            container.innerHTML = selectedProds.map(p => `
+            container.innerHTML = resolved.map(({ prod, size }) => `
                 <div class="flex justify-between items-center text-xs bg-cream-100 px-3 py-2 rounded-lg gap-2">
-                    <span class="font-medium text-charcoal truncate">${p.name}</span>
-                    <span class="font-semibold text-charcoal/80 shrink-0">${formatCOP(p.price)}</span>
+                    <span class="font-medium text-charcoal truncate">${prod.name}${size ? ` (Talla ${size})` : ''}</span>
+                    <span class="font-semibold text-charcoal/80 shrink-0">${formatCOP(prod.price)}</span>
                 </div>
             `).join('');
 
-            const subtotal = selectedProds.reduce((sum, p) => sum + Number(p.price || 0), 0);
-            const discount = selectedProds.length >= 2 ? Math.round(subtotal * 0.10) : 0;
+            const subtotal = resolved.reduce((sum, item) => sum + Number(item.prod.price || 0), 0);
+            const discount = resolved.length >= minItems ? Math.round(subtotal * (comboPct / 100)) : 0;
             const total = subtotal - discount;
 
             document.getElementById('combo-subtotal').textContent = formatCOP(subtotal);
@@ -1407,21 +2057,42 @@
         }
 
         window.addComboToCart = function() {
-            if (comboSelection.length < 2) {
-                alert("Selecciona al menos 2 joyas para armar tu combo con 10% de descuento.");
+            const minItems = Number(settings.comboMinItems ?? 2);
+            const comboPct = Number(settings.comboDiscountPct ?? 10);
+
+            if (comboSelection.length < minItems) {
+                alert(`Selecciona al menos ${minItems} piezas para armar tu combo con ${comboPct}% de descuento.`);
                 return;
             }
-            const selectedProds = products.filter(p => comboSelection.includes(p.id));
-            const subtotal = selectedProds.reduce((sum, p) => sum + Number(p.price || 0), 0);
-            const total = Math.round(subtotal * 0.90);
-            const names = selectedProds.map(p => p.name).join(" + ");
+
+            const resolved = comboSelection
+                .map(entry => {
+                    const prod = products.find(p => String(p.id) === String(entry.prodId));
+                    return prod ? { prod, size: entry.size } : null;
+                })
+                .filter(Boolean);
+
+            for (const item of resolved) {
+                const sizes = Array.isArray(item.prod.sizes) ? item.prod.sizes : [];
+                if (productHasSizes(item.prod) && sizes.length > 0 && !item.size) {
+                    alert(`Selecciona una talla para "${item.prod.name}".`);
+                    return;
+                }
+            }
+
+            const subtotal = resolved.reduce((sum, item) => sum + Number(item.prod.price || 0), 0);
+            const total = Math.round(subtotal * ((100 - comboPct) / 100));
+            const names = resolved
+                .map(item => `${item.prod.name}${item.size ? ` [Talla ${item.size}]` : ''}`)
+                .join(" + ");
 
             cart.push({
-                id: String(Date.now()),
-                name: `Combo 10% OFF (${names})`,
+                id: "combo-" + Date.now(),
+                name: `Combo ${comboPct}% OFF (${names})`,
                 price: total,
                 qty: 1,
-                img: selectedProds[0].img
+                isCombo: true,
+                img: resolved[0].prod.img
             });
             saveCart();
             comboSelection = [];
@@ -1431,26 +2102,69 @@
 
         window.addToCart = function(id) {
             const prod = products.find(p => String(p.id) === String(id));
-            if (!prod) return;
-            const existing = cart.find(item => String(item.id) === String(id));
+            if (!prod || prod.status === "soldout" || prod.status === "paused") return;
+
+            const sizes = Array.isArray(prod.sizes) ? prod.sizes : [];
+            const needsSize = productHasSizes(prod) && sizes.length > 0;
+            const chosenSize = selectedCardSizes[String(id)] || "";
+
+            if (needsSize && !chosenSize) {
+                alert(`Por favor selecciona tu talla para "${prod.name}" antes de agregarlo al carrito.`);
+                return;
+            }
+
+            const cartKey = chosenSize ? `${prod.id}__${chosenSize}` : String(prod.id);
+            const displayName = chosenSize ? `${prod.name} (Talla ${chosenSize})` : prod.name;
+
+            const existing = cart.find(item => String(item.cartKey || item.id) === cartKey);
             if (existing) {
                 existing.qty += 1;
             } else {
-                cart.push({ ...prod, qty: 1 });
+                cart.push({
+                    ...prod,
+                    cartKey,
+                    selectedSize: chosenSize,
+                    name: displayName,
+                    isCombo: false,
+                    qty: 1
+                });
             }
             saveCart();
             toggleCart(true);
         };
 
-        window.updateQty = function(id, delta) {
-            const item = cart.find(i => String(i.id) === String(id));
+        window.updateQty = function(cartKey, delta) {
+            const item = cart.find(i => String(i.cartKey || i.id) === String(cartKey));
             if (!item) return;
             item.qty += delta;
             if (item.qty <= 0) {
-                cart = cart.filter(i => String(i.id) !== String(id));
+                cart = cart.filter(i => String(i.cartKey || i.id) !== String(cartKey));
             }
             saveCart();
         };
+
+        function calculateCartTotals() {
+            const subtotal = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
+            const enabled = settings.amountDiscountEnabled !== false;
+            const minAmount = Number(settings.amountDiscountMin ?? 300000);
+            const pct = Number(settings.amountDiscountPct ?? 7);
+            const stack = Boolean(settings.stackDiscounts);
+
+            if (!enabled || pct <= 0 || subtotal <= 0) {
+                return { subtotal, discount: 0, total: subtotal, pct, minAmount, enabled };
+            }
+
+            const eligibleSubtotal = stack
+                ? subtotal
+                : cart.filter(i => !i.isCombo).reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
+
+            if (subtotal >= minAmount && eligibleSubtotal > 0) {
+                const discount = Math.round(eligibleSubtotal * (pct / 100));
+                return { subtotal, discount, total: subtotal - discount, pct, minAmount, enabled };
+            }
+
+            return { subtotal, discount: 0, total: subtotal, pct, minAmount, enabled };
+        }
 
         function saveCart() {
             localStorage.setItem('wreals_cart', JSON.stringify(cart));
@@ -1460,10 +2174,29 @@
         function renderCart() {
             const container = document.getElementById('cart-items');
             const countBadge = document.getElementById('cart-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const discountRow = document.getElementById('cart-discount-row');
+            const discountLabel = document.getElementById('cart-discount-label');
+            const discountEl = document.getElementById('cart-discount');
             const totalEl = document.getElementById('cart-total');
+            const promoHint = document.getElementById('cart-promo-hint');
 
             const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
             countBadge.textContent = totalItems;
+
+            const totals = calculateCartTotals();
+
+            if (totals.enabled && totals.pct > 0) {
+                promoHint.classList.remove('hidden');
+                if (totals.subtotal >= totals.minAmount && totals.discount > 0) {
+                    promoHint.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i> ¡Aplicaste <strong>${totals.pct}% de descuento</strong> por compra superior a ${formatCOP(totals.minAmount)}!`;
+                } else {
+                    const missing = Math.max(0, totals.minAmount - totals.subtotal);
+                    promoHint.innerHTML = `<i class="fa-solid fa-tag text-wine-700 mr-1"></i> Obtén <strong>${totals.pct}% OFF</strong> en compras desde ${formatCOP(totals.minAmount)}${missing > 0 && totals.subtotal > 0 ? ` (te faltan ${formatCOP(missing)})` : ''}.`;
+                }
+            } else {
+                promoHint.classList.add('hidden');
+            }
 
             if (cart.length === 0) {
                 container.innerHTML = `
@@ -1472,27 +2205,39 @@
                         <p class="text-xs sm:text-sm">Tu carrito está vacío.</p>
                     </div>
                 `;
+                subtotalEl.textContent = "$0";
+                discountRow.classList.add('hidden');
                 totalEl.textContent = "$0";
                 return;
             }
 
-            container.innerHTML = cart.map(item => `
-                <div class="flex gap-3 bg-white p-3 rounded-xl border border-cream-200 items-center min-w-0">
-                    <img src="${item.img}" alt="${item.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
-                    <div class="flex-1 min-w-0">
-                        <h4 class="font-semibold text-xs text-charcoal truncate">${item.name}</h4>
-                        <p class="text-xs font-bold text-gold-700 mt-0.5">${formatCOP(item.price)}</p>
-                        <div class="flex items-center gap-2 mt-2">
-                            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">-</button>
-                            <span class="text-xs font-semibold">${item.qty}</span>
-                            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">+</button>
+            container.innerHTML = cart.map(item => {
+                const key = String(item.cartKey || item.id).replace(/'/g, "\\'");
+                return `
+                    <div class="flex gap-3 bg-white p-3 rounded-xl border border-cream-200 items-center min-w-0">
+                        <img src="${item.img}" alt="${item.name}" class="w-14 h-16 rounded-lg object-cover bg-cream-100 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-semibold text-xs text-charcoal truncate">${item.name}</h4>
+                            <p class="text-xs font-bold text-gold-700 mt-0.5">${formatCOP(item.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty('${key}', -1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">-</button>
+                                <span class="text-xs font-semibold">${item.qty}</span>
+                                <button onclick="updateQty('${key}', 1)" class="w-6 h-6 rounded bg-cream-100 text-xs font-bold">+</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
-            const total = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
-            totalEl.textContent = formatCOP(total);
+            subtotalEl.textContent = formatCOP(totals.subtotal);
+            if (totals.discount > 0) {
+                discountRow.classList.remove('hidden');
+                discountLabel.textContent = `Descuento (${totals.pct}% > ${formatCOP(totals.minAmount)}):`;
+                discountEl.textContent = `-${formatCOP(totals.discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+            totalEl.textContent = formatCOP(totals.total);
         }
 
         window.toggleCart = function(open) {
@@ -1515,7 +2260,7 @@
             }
             const name = document.getElementById('customer-name').value.trim() || "Cliente";
             const city = document.getElementById('customer-city').value.trim() || "Por confirmar";
-            const total = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
+            const totals = calculateCartTotals();
 
             let message = `✨ *NUEVO PEDIDO - W REALS JOYERÍA 18K* ✨%0A%0A`;
             message += `👤 *Cliente:* ${encodeURIComponent(name)}%0A`;
@@ -1526,7 +2271,12 @@
                 message += `• ${item.qty}x ${encodeURIComponent(item.name)} - ${encodeURIComponent(formatCOP(item.price * item.qty))}%0A`;
             });
 
-            message += `%0A💰 *TOTAL:* ${encodeURIComponent(formatCOP(total))}%0A%0A`;
+            if (totals.discount > 0) {
+                message += `%0A💵 *Subtotal:* ${encodeURIComponent(formatCOP(totals.subtotal))}%0A`;
+                message += `🏷️ *Descuento (${totals.pct}%):* -${encodeURIComponent(formatCOP(totals.discount))}%0A`;
+            }
+
+            message += `%0A💰 *TOTAL:* ${encodeURIComponent(formatCOP(totals.total))}%0A%0A`;
             message += `Quedo atento(a) para confirmar disponibilidad y medio de pago. ¡Gracias!`;
 
             const phone = String(settings.whatsapp || defaultSettings.whatsapp).replace(/\D/g, '');
@@ -1541,7 +2291,7 @@
 
         window.openDirectWhatsApp = function() {
             const phone = String(settings.whatsapp || defaultSettings.whatsapp).replace(/\D/g, '');
-            const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K.");
+            const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Quisiera recibir asesoría sobre sus joyas en Oro Laminado 18K y tenis.");
             window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
         };
 
@@ -1556,7 +2306,7 @@
         };
 
         window.switchAdminTab = function(tabName) {
-            ['products', 'advisors', 'store'].forEach(t => {
+            ['products', 'categories', 'promos', 'advisors', 'store'].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
             });
             document.querySelectorAll('.atab-btn').forEach(btn => {
@@ -1568,6 +2318,77 @@
             });
         };
 
+        window.setProductStep = function(stepNum) {
+            [1, 2, 3].forEach(n => {
+                document.getElementById(`prod-step-${n}`).classList.toggle('hidden', n !== stepNum);
+            });
+            document.querySelectorAll('.pstep-btn').forEach(btn => {
+                const n = Number(btn.dataset.pstepBtn);
+                if (n === stepNum) {
+                    btn.className = 'pstep-btn py-2 px-2.5 rounded-lg text-[11px] font-bold bg-wine-600 text-white text-center';
+                } else {
+                    btn.className = 'pstep-btn py-2 px-2.5 rounded-lg text-[11px] font-bold bg-cream-100 text-charcoal border border-cream-300 text-center';
+                }
+            });
+            if (stepNum === 3) {
+                onProductCategoryChange();
+            }
+        };
+
+        function renderAdminCategorySelect() {
+            const select = document.getElementById('prod-cat');
+            const currentVal = select.value;
+            const cats = getCategoriesList().filter(c => c.filterTarget !== "Todos");
+            select.innerHTML = cats.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+            if (currentVal && cats.some(c => c.name === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        window.onProductCategoryChange = function() {
+            const catName = document.getElementById('prod-cat').value;
+            const usesSizes = categoryUsesSizes(catName);
+            document.getElementById('prod-sizes-box').classList.toggle('hidden', !usesSizes);
+            renderAdminSizesGrid();
+        };
+
+        function renderAdminSizesGrid() {
+            const grid = document.getElementById('prod-sizes-grid');
+            grid.innerHTML = standardShoeSizes.map(sz => {
+                const active = selectedAdminSizes.includes(sz);
+                return `
+                    <button type="button" onclick="toggleAdminSize('${sz}')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                            active
+                                ? 'bg-wine-600 text-white border-wine-600'
+                                : 'bg-white text-charcoal border-cream-300 hover:border-gold-500'
+                        }">
+                        ${sz}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.toggleAdminSize = function(sz) {
+            if (selectedAdminSizes.includes(sz)) {
+                selectedAdminSizes = selectedAdminSizes.filter(s => s !== sz);
+            } else {
+                selectedAdminSizes = [...selectedAdminSizes, sz].sort((a, b) => Number(a) - Number(b));
+            }
+            document.getElementById('prod-custom-sizes').value = selectedAdminSizes.join(", ");
+            renderAdminSizesGrid();
+        };
+
+        window.toggleAllSizes = function() {
+            if (selectedAdminSizes.length === standardShoeSizes.length) {
+                selectedAdminSizes = [];
+            } else {
+                selectedAdminSizes = [...standardShoeSizes];
+            }
+            document.getElementById('prod-custom-sizes').value = selectedAdminSizes.join(", ");
+            renderAdminSizesGrid();
+        };
+
         function updateAdminModalView() {
             const loginBox = document.getElementById('admin-login-box');
             const contentBox = document.getElementById('admin-content-box');
@@ -1575,8 +2396,11 @@
                 loginBox.classList.add('hidden');
                 contentBox.classList.remove('hidden');
                 document.getElementById('admin-active-email').textContent = currentUser.email;
+                renderAdminCategorySelect();
                 renderAdminProducts();
+                renderAdminCategories();
                 renderAdminAdvisors();
+                setProductStep(1);
             } else {
                 loginBox.classList.remove('hidden');
                 contentBox.classList.add('hidden');
@@ -1634,7 +2458,22 @@
                 mapsUrl: document.getElementById('cfg-maps').value.trim() || defaultSettings.mapsUrl,
                 hours: document.getElementById('cfg-hours').value.trim() || defaultSettings.hours,
                 banner: document.getElementById('cfg-banner').value.trim() || defaultSettings.banner,
+                heroKicker: document.getElementById('cfg-hero-kicker').value.trim() || defaultSettings.heroKicker,
+                heroSubtitle: document.getElementById('cfg-hero-subtitle').value.trim() || defaultSettings.heroSubtitle,
                 heroImg: document.getElementById('cfg-hero-img').value.trim() || defaultSettings.heroImg,
+                amountDiscountEnabled: document.getElementById('cfg-amount-disc-enabled').checked,
+                amountDiscountMin: Math.max(0, parseInt(document.getElementById('cfg-amount-disc-min').value, 10) || 0),
+                amountDiscountPct: Math.min(90, Math.max(0, parseFloat(document.getElementById('cfg-amount-disc-pct').value) || 0)),
+                comboDiscountPct: Math.min(90, Math.max(0, parseFloat(document.getElementById('cfg-combo-pct').value) || 0)),
+                comboMinItems: Math.max(2, parseInt(document.getElementById('cfg-combo-min-items').value, 10) || 2),
+                comboAllowMix: document.getElementById('cfg-combo-allow-mix').checked,
+                stackDiscounts: document.getElementById('cfg-stack-discounts').checked,
+                sneakerBannerEnabled: document.getElementById('cfg-sneaker-banner-enabled').checked,
+                sneakerBadge: document.getElementById('cfg-sneaker-badge').value.trim() || defaultSettings.sneakerBadge,
+                sneakerTitle: document.getElementById('cfg-sneaker-title').value.trim() || defaultSettings.sneakerTitle,
+                sneakerSubtitle: document.getElementById('cfg-sneaker-subtitle').value.trim() || defaultSettings.sneakerSubtitle,
+                sneakerCustomImg: document.getElementById('cfg-sneaker-custom-img').value.trim(),
+                categories: getCategoriesList(),
                 advisors: getAdvisorsList()
             };
             try {
@@ -1647,6 +2486,114 @@
             }
         };
 
+        // Categorías Editables
+        window.addCategoryItem = async function() {
+            if (!requireAuth()) return;
+            const name = document.getElementById('new-cat-name').value.trim();
+            const img = document.getElementById('new-cat-img').value.trim() || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80";
+            const hasSizes = document.getElementById('new-cat-sizes').checked;
+
+            if (!name) {
+                alert("Escribe el nombre de la categoría.");
+                return;
+            }
+
+            const current = getCategoriesList();
+            const next = [...current, {
+                id: "cat-" + Date.now(),
+                name,
+                hasSizes,
+                anchor: "#vitrina",
+                filterTarget: name,
+                img
+            }];
+
+            try {
+                await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
+                document.getElementById('new-cat-name').value = "";
+                document.getElementById('new-cat-img').value = "";
+                document.getElementById('new-cat-sizes').checked = false;
+            } catch (err) {
+                alert("Error al crear categoría: " + err.message);
+            }
+        };
+
+        window.renameCategoryItem = async function(catId) {
+            if (!requireAuth()) return;
+            const current = getCategoriesList();
+            const target = current.find(c => c.id === catId);
+            if (!target) return;
+            const newName = prompt("Nuevo nombre para esta categoría:", target.name);
+            if (!newName || !newName.trim()) return;
+            const cleanName = newName.trim();
+
+            const next = current.map(c => {
+                if (c.id !== catId) return c;
+                return {
+                    ...c,
+                    name: cleanName,
+                    filterTarget: c.filterTarget === "Todos" ? "Todos" : cleanName
+                };
+            });
+
+            await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
+        };
+
+        window.editCategoryImage = async function(catId) {
+            if (!requireAuth()) return;
+            const current = getCategoriesList();
+            const target = current.find(c => c.id === catId);
+            if (!target) return;
+            const newImg = prompt(`Nueva URL de imagen circular para "${target.name}":`, target.img);
+            if (!newImg || !newImg.trim()) return;
+
+            const next = current.map(c => c.id === catId ? { ...c, img: newImg.trim() } : c);
+            await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
+        };
+
+        window.toggleCategorySizesFlag = async function(catId) {
+            if (!requireAuth()) return;
+            const current = getCategoriesList();
+            const next = current.map(c => c.id === catId ? { ...c, hasSizes: !c.hasSizes } : c);
+            await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
+        };
+
+        window.deleteCategoryItem = async function(catId) {
+            if (!requireAuth()) return;
+            const current = getCategoriesList();
+            if (current.length <= 1) {
+                alert("Deja al menos 1 categoría activa.");
+                return;
+            }
+            const next = current.filter(c => c.id !== catId);
+            await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
+        };
+
+        function renderAdminCategories() {
+            const list = document.getElementById('admin-categories-list');
+            const cats = getCategoriesList();
+            list.innerHTML = cats.map(c => `
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-cream-50 px-3.5 py-2.5 rounded-lg border border-cream-200 text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${c.img}" alt="${c.name}" class="w-9 h-9 rounded-full object-cover border border-cream-300 shrink-0">
+                        <div class="truncate">
+                            <span class="font-bold text-charcoal">${c.name}</span>
+                            <span class="ml-2 px-2 py-0.5 rounded text-[10px] ${c.hasSizes ? 'bg-wine-600 text-white' : 'bg-cream-200 text-charcoal/70'}">
+                                ${c.hasSizes ? 'Con tallas' : 'Sin tallas'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <button onclick="renameCategoryItem('${c.id}')" class="text-gold-700 hover:underline font-semibold">Renombrar</button>
+                        <button onclick="editCategoryImage('${c.id}')" class="text-charcoal/75 hover:underline font-semibold">Foto</button>
+                        <button onclick="toggleCategorySizesFlag('${c.id}')" class="text-charcoal/75 hover:underline font-semibold">Tallas Sí/No</button>
+                        <button onclick="deleteCategoryItem('${c.id}')" class="text-wine-700 hover:underline font-semibold">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Asesores WhatsApp
         window.addAdvisor = async function() {
             if (!requireAuth()) return;
             const name = document.getElementById('adv-name').value.trim();
@@ -1710,60 +2657,106 @@
             `).join('');
         }
 
+        // Productos (Paso a paso + Duplicar + Estado + Nota)
         window.startEditProduct = function(id) {
             const prod = products.find(p => String(p.id) === String(id));
             if (!prod) return;
             editingProductId = String(prod.id);
             document.getElementById('prod-form-title').textContent = `Editando: ${prod.name}`;
             document.getElementById('cancel-edit-prod-btn').classList.remove('hidden');
-            document.getElementById('save-prod-btn').textContent = "Guardar Cambios de la Joya";
+            document.getElementById('save-prod-btn').textContent = "Guardar Cambios del Producto";
 
+            renderAdminCategorySelect();
             document.getElementById('prod-name').value = prod.name || "";
             document.getElementById('prod-cat').value = prod.category || "Cadenas";
+            document.getElementById('prod-status').value = prod.status || "available";
             document.getElementById('prod-price').value = prod.price || "";
             document.getElementById('prod-old-price').value = prod.oldPrice || "";
             document.getElementById('prod-img-url').value = prod.img || "";
             document.getElementById('prod-img-preview').src = prod.img || "";
             document.getElementById('prod-desc').value = prod.desc || "";
+            document.getElementById('prod-note').value = prod.note || "";
             document.getElementById('prod-bestseller').checked = Boolean(prod.bestseller);
             document.getElementById('prod-discount-badge').checked = Boolean(prod.discountBadge);
             document.getElementById('prod-new-badge').checked = Boolean(prod.newBadge);
 
+            selectedAdminSizes = Array.isArray(prod.sizes) && prod.sizes.length > 0
+                ? [...prod.sizes]
+                : ["36", "37", "38", "39", "40"];
+            document.getElementById('prod-custom-sizes').value = selectedAdminSizes.join(", ");
+
             switchAdminTab('products');
+            setProductStep(1);
             document.getElementById('admin-content-box').scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.duplicateProduct = async function(id) {
+            if (!requireAuth()) return;
+            const prod = products.find(p => String(p.id) === String(id));
+            if (!prod) return;
+            const copyId = String(Date.now());
+            const copyPayload = {
+                ...prod,
+                id: copyId,
+                name: `${prod.name} (Copia)`,
+                order: Date.now()
+            };
+            try {
+                await setDoc(doc(db, 'products', copyId), copyPayload);
+                startEditProduct(copyId);
+            } catch (err) {
+                alert("No se pudo duplicar el producto: " + err.message);
+            }
         };
 
         window.cancelProductEdit = function() {
             editingProductId = null;
-            document.getElementById('prod-form-title').textContent = "Agregar Nueva Joya";
+            document.getElementById('prod-form-title').textContent = "Agregar Producto (Joya o Tenis)";
             document.getElementById('cancel-edit-prod-btn').classList.add('hidden');
-            document.getElementById('save-prod-btn').textContent = "+ Guardar Joya en Catálogo";
+            document.getElementById('save-prod-btn').textContent = "+ Guardar Producto en Catálogo";
 
             document.getElementById('prod-name').value = "";
+            document.getElementById('prod-status').value = "available";
             document.getElementById('prod-price').value = "";
             document.getElementById('prod-old-price').value = "";
             document.getElementById('prod-img-url').value = "";
             document.getElementById('prod-file-input').value = "";
             document.getElementById('prod-desc').value = "";
+            document.getElementById('prod-note').value = "";
             document.getElementById('prod-bestseller').checked = false;
             document.getElementById('prod-discount-badge').checked = false;
             document.getElementById('prod-new-badge').checked = false;
+            selectedAdminSizes = ["36", "37", "38", "39", "40"];
+            document.getElementById('prod-custom-sizes').value = selectedAdminSizes.join(", ");
+            setProductStep(1);
         };
 
         window.saveProductForm = async function() {
             if (!requireAuth()) return;
             const name = document.getElementById('prod-name').value.trim();
             const category = document.getElementById('prod-cat').value;
+            const status = document.getElementById('prod-status').value || "available";
             const price = parseInt(document.getElementById('prod-price').value, 10);
             const oldPrice = parseInt(document.getElementById('prod-old-price').value, 10) || 0;
             const img = document.getElementById('prod-img-url').value.trim() || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80";
             const desc = document.getElementById('prod-desc').value.trim() || "Oro Laminado 18K • 30 micras";
+            const note = document.getElementById('prod-note').value.trim();
             const bestseller = document.getElementById('prod-bestseller').checked;
             const discountBadge = document.getElementById('prod-discount-badge').checked || (oldPrice > price && price > 0);
             const newBadge = document.getElementById('prod-new-badge').checked;
 
+            let sizes = [];
+            if (categoryUsesSizes(category)) {
+                const rawCustom = document.getElementById('prod-custom-sizes').value.trim();
+                if (rawCustom) {
+                    sizes = rawCustom.split(",").map(s => s.trim()).filter(Boolean);
+                } else {
+                    sizes = [...selectedAdminSizes];
+                }
+            }
+
             if (!name || !price) {
-                alert("Completa al menos el nombre y el precio actual de la joya.");
+                alert("Completa al menos el nombre (Paso 1) y el precio actual (Paso 2).");
                 return;
             }
 
@@ -1775,9 +2768,12 @@
                 id: prodId,
                 name,
                 category,
+                status,
                 price,
                 oldPrice,
                 desc,
+                note,
+                sizes,
                 img,
                 bestseller,
                 discountBadge,
@@ -1789,13 +2785,13 @@
                 await setDoc(doc(db, 'products', prodId), payload);
                 cancelProductEdit();
             } catch (err) {
-                alert("No se pudo guardar la joya: " + err.message);
+                alert("No se pudo guardar el producto: " + err.message);
             }
         };
 
         window.deleteProduct = async function(id) {
             if (!requireAuth()) return;
-            if (!confirm("¿Eliminar esta joya del catálogo?")) return;
+            if (!confirm("¿Eliminar este producto del catálogo?")) return;
             try {
                 await deleteDoc(doc(db, 'products', String(id)));
             } catch (err) {
@@ -1806,27 +2802,44 @@
         function renderAdminProducts() {
             document.getElementById('admin-prod-count').textContent = products.length;
             const list = document.getElementById('admin-products-list');
-            list.innerHTML = products.map(p => `
-                <div class="flex flex-wrap justify-between items-center gap-2 bg-cream-50 px-3.5 py-2.5 rounded-lg border border-cream-200 text-xs">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${p.img}" alt="${p.name}" class="w-10 h-12 rounded object-cover bg-white shrink-0">
-                        <div class="truncate">
-                            <span class="font-bold text-charcoal">${p.name}</span>
-                            <span class="text-gold-700 font-semibold ml-1.5">${formatCOP(p.price)}</span>
-                            ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-charcoal/45 line-through ml-1">${formatCOP(p.oldPrice)}</span>` : ''}
+            const statusLabels = {
+                available: { text: "Disponible", cls: "bg-emerald-100 text-emerald-800" },
+                soldout: { text: "Agotado", cls: "bg-wine-600 text-white" },
+                paused: { text: "Pausado", cls: "bg-cream-200 text-charcoal/70" }
+            };
+
+            list.innerHTML = products.map(p => {
+                const st = statusLabels[p.status || "available"] || statusLabels.available;
+                const sizeText = Array.isArray(p.sizes) && p.sizes.length > 0 ? ` • Tallas: ${p.sizes.join(", ")}` : "";
+                return `
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-cream-50 px-3.5 py-2.5 rounded-lg border border-cream-200 text-xs">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${p.img}" alt="${p.name}" class="w-10 h-12 rounded object-cover bg-white shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="font-bold text-charcoal truncate">${p.name}</span>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${st.cls}">${st.text}</span>
+                                </div>
+                                <p class="text-[11px] text-charcoal/70 truncate">
+                                    <span class="text-gold-700 font-semibold">${formatCOP(p.price)}</span>
+                                    ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-charcoal/45 line-through ml-1">${formatCOP(p.oldPrice)}</span>` : ''}
+                                    <span> • ${p.category}${sizeText}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <button onclick="startEditProduct('${p.id}')" class="text-gold-700 hover:underline font-semibold">Editar</button>
+                            <button onclick="duplicateProduct('${p.id}')" class="text-charcoal/75 hover:underline font-semibold">Duplicar</button>
+                            <button onclick="deleteProduct('${p.id}')" class="text-wine-700 hover:underline font-semibold">Eliminar</button>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <button onclick="startEditProduct('${p.id}')" class="text-gold-700 hover:underline font-semibold">Editar</button>
-                        <button onclick="deleteProduct('${p.id}')" class="text-wine-700 hover:underline font-semibold">Eliminar</button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         window.resetDemoData = async function() {
             if (!requireAuth()) return;
-            if (confirm("¿Restaurar las joyas base iniciales en Firestore?")) {
+            if (confirm("¿Restaurar los productos base iniciales en Firestore?")) {
                 try {
                     const batch = writeBatch(db);
                     products.forEach(p => batch.delete(doc(db, 'products', String(p.id))));
@@ -1835,6 +2848,155 @@
                 } catch (err) {
                     alert("Error al restaurar: " + err.message);
                 }
+            }
+        };
+
+        // Exportación e Importación en Archivo Plano (JSON y CSV)
+        window.exportFlatFileJSON = function() {
+            const backup = {
+                exportedAt: new Date().toISOString(),
+                store: "W Reals Joyería",
+                settings,
+                products
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `wreals-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        window.exportFlatFileCSV = function() {
+            const headers = ["id", "name", "category", "status", "price", "oldPrice", "sizes", "desc", "note", "bestseller", "discountBadge", "newBadge", "img"];
+            const escapeCSV = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+            const rows = products.map(p => [
+                p.id,
+                p.name,
+                p.category,
+                p.status || "available",
+                p.price || 0,
+                p.oldPrice || 0,
+                Array.isArray(p.sizes) ? p.sizes.join("|") : "",
+                p.desc || "",
+                p.note || "",
+                p.bestseller ? "1" : "0",
+                p.discountBadge ? "1" : "0",
+                p.newBadge ? "1" : "0",
+                p.img || ""
+            ].map(escapeCSV).join(","));
+
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `wreals-catalogo-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = "";
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(current);
+                    current = "";
+                } else {
+                    current += ch;
+                }
+            }
+            result.push(current);
+            return result;
+        }
+
+        window.importFlatFile = async function(event) {
+            if (!requireAuth()) return;
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const text = await file.text();
+                const batch = writeBatch(db);
+                let importedCount = 0;
+
+                if (file.name.toLowerCase().endsWith(".json")) {
+                    const parsed = JSON.parse(text);
+                    if (parsed.settings && typeof parsed.settings === "object") {
+                        batch.set(doc(db, 'settings', 'store'), { ...defaultSettings, ...parsed.settings });
+                    }
+                    if (Array.isArray(parsed.products)) {
+                        parsed.products.forEach((p, idx) => {
+                            const id = String(p.id || Date.now() + idx);
+                            batch.set(doc(db, 'products', id), {
+                                id,
+                                name: String(p.name || "Producto"),
+                                category: String(p.category || "Cadenas"),
+                                status: String(p.status || "available"),
+                                price: Number(p.price) || 0,
+                                oldPrice: Number(p.oldPrice) || 0,
+                                sizes: Array.isArray(p.sizes) ? p.sizes : [],
+                                desc: String(p.desc || ""),
+                                note: String(p.note || ""),
+                                bestseller: Boolean(p.bestseller),
+                                discountBadge: Boolean(p.discountBadge),
+                                newBadge: Boolean(p.newBadge),
+                                img: String(p.img || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"),
+                                order: typeof p.order === "number" ? p.order : Date.now() + idx
+                            });
+                            importedCount++;
+                        });
+                    }
+                } else {
+                    const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
+                    if (lines.length < 2) {
+                        alert("El archivo CSV no contiene filas de productos.");
+                        return;
+                    }
+                    const headers = parseCSVLine(lines[0]).map(h => h.trim());
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = parseCSVLine(lines[i]);
+                        const row = {};
+                        headers.forEach((h, idx) => { row[h] = cols[idx] ?? ""; });
+                        if (!row.name) continue;
+                        const id = String(row.id || Date.now() + i);
+                        const sizes = row.sizes ? row.sizes.split("|").map(s => s.trim()).filter(Boolean) : [];
+                        batch.set(doc(db, 'products', id), {
+                            id,
+                            name: row.name.trim(),
+                            category: (row.category || "Cadenas").trim(),
+                            status: (row.status || "available").trim(),
+                            price: parseInt(row.price, 10) || 0,
+                            oldPrice: parseInt(row.oldPrice, 10) || 0,
+                            sizes,
+                            desc: row.desc || "",
+                            note: row.note || "",
+                            bestseller: row.bestseller === "1" || row.bestseller === "true",
+                            discountBadge: row.discountBadge === "1" || row.discountBadge === "true",
+                            newBadge: row.newBadge === "1" || row.newBadge === "true",
+                            img: row.img || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
+                            order: Date.now() + i
+                        });
+                        importedCount++;
+                    }
+                }
+
+                await batch.commit();
+                event.target.value = "";
+                alert(`Archivo plano sincronizado correctamente (${importedCount} productos cargados).`);
+            } catch (err) {
+                alert("No se pudo leer el archivo plano: " + err.message);
             }
         };
 
