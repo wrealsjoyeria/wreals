@@ -1083,9 +1083,20 @@
                                         <label class="block text-[11px] font-semibold mb-1">Subtítulo del anuncio de Tenis</label>
                                         <input type="text" id="cfg-sneaker-subtitle" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
                                     </div>
-                                    <div class="sm:col-span-2">
-                                        <label class="block text-[11px] font-semibold mb-1">Imagen personalizada opcional (deja vacío para usar el tenis animado blanco/crema)</label>
-                                        <input type="text" id="cfg-sneaker-custom-img" placeholder="Opcional: https://..." class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    <div class="sm:col-span-2 bg-white p-3.5 rounded-xl border border-cream-200 space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                                                Imagen del anuncio de tenis (subir desde galería/PC o URL)
+                                            </label>
+                                            <button type="button" onclick="clearSneakerCustomImg()" class="text-[11px] font-semibold text-wine-700 hover:underline">
+                                                Usar animación crema por defecto
+                                            </button>
+                                        </div>
+                                        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                            <input type="file" id="sneaker-file-input" accept="image/*" onchange="handleImageUpload(event, 'sneaker')" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600">
+                                            <img id="sneaker-img-preview" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80" alt="Vista previa anuncio tenis" class="w-20 h-14 rounded-lg object-cover border border-cream-300 bg-cream-100 shrink-0">
+                                        </div>
+                                        <input type="text" id="cfg-sneaker-custom-img" oninput="syncUrlPreview('sneaker')" placeholder="Opcional: pega aquí una URL de imagen (https://...)" class="w-full px-3 py-2 bg-cream-50 border border-cream-300 rounded-lg text-xs">
                                     </div>
                                 </div>
                             </div>
@@ -1210,6 +1221,7 @@
         const db = getFirestore(app);
 
         const standardShoeSizes = ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44"];
+        const fallbackSneakerPreview = "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80";
 
         const comparisonRows = [
             {
@@ -1581,6 +1593,9 @@
                 } else if (target === 'hero') {
                     document.getElementById('cfg-hero-img').value = compressed;
                     document.getElementById('hero-img-preview').src = compressed;
+                } else if (target === 'sneaker') {
+                    document.getElementById('cfg-sneaker-custom-img').value = compressed;
+                    document.getElementById('sneaker-img-preview').src = compressed;
                 }
             } catch (err) {
                 alert("No se pudo procesar esa imagen. Intenta con otra foto.");
@@ -1594,7 +1609,16 @@
             } else if (target === 'hero') {
                 const val = document.getElementById('cfg-hero-img').value.trim();
                 if (val) document.getElementById('hero-img-preview').src = val;
+            } else if (target === 'sneaker') {
+                const val = document.getElementById('cfg-sneaker-custom-img').value.trim();
+                document.getElementById('sneaker-img-preview').src = val || fallbackSneakerPreview;
             }
+        };
+
+        window.clearSneakerCustomImg = function() {
+            document.getElementById('cfg-sneaker-custom-img').value = "";
+            document.getElementById('sneaker-file-input').value = "";
+            document.getElementById('sneaker-img-preview').src = fallbackSneakerPreview;
         };
 
         function getAdvisorsList() {
@@ -1632,8 +1656,10 @@
             const sneakerVisual = document.getElementById('sneaker-banner-visual');
             if (settings.sneakerCustomImg && settings.sneakerCustomImg.trim()) {
                 sneakerVisual.innerHTML = `<img src="${settings.sneakerCustomImg.trim()}" alt="Tenis Multimarca W Reals" class="w-full h-44 object-cover rounded-xl">`;
+                document.getElementById('sneaker-img-preview').src = settings.sneakerCustomImg.trim();
             } else {
                 sneakerVisual.innerHTML = defaultSneakerSvgHtml;
+                document.getElementById('sneaker-img-preview').src = fallbackSneakerPreview;
             }
 
             // Subtítulo dinámico de combos
