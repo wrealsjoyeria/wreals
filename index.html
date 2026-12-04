@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
@@ -80,7 +80,7 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Ilustraciones SVG estilo referencia comparativa */
+        /* Ilustraciones comparativas */
         .gold-orb-solid {
             background: radial-gradient(circle at 32% 28%, #F6E28A 0%, #D4AF37 48%, #8F6514 100%);
             box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.45), 0 6px 14px rgba(125,91,18,0.22);
@@ -119,6 +119,41 @@
         .sneaker-shadow-anim {
             animation: sneakerShadow 4s ease-in-out infinite;
             transform-origin: center center;
+        }
+        /* Animación tierna para íconos de redes sociales */
+        @keyframes cuteIconBob {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            35% {
+                transform: translateY(-3px) rotate(-3deg);
+            }
+            70% {
+                transform: translateY(-1.5px) rotate(3deg);
+            }
+        }
+        .social-cute-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+        .social-cute-btn:hover {
+            transform: translateY(-4px) scale(1.07);
+        }
+        .social-cute-icon {
+            animation: cuteIconBob 3.8s ease-in-out infinite;
+        }
+        .social-cute-btn:nth-child(2) .social-cute-icon { animation-delay: 0.35s; }
+        .social-cute-btn:nth-child(3) .social-cute-icon { animation-delay: 0.7s; }
+        .social-cute-btn:nth-child(4) .social-cute-icon { animation-delay: 1.05s; }
+        .social-cute-btn:nth-child(5) .social-cute-icon { animation-delay: 1.4s; }
+        .social-cute-btn:nth-child(6) .social-cute-icon { animation-delay: 1.75s; }
+
+        /* Gradiente Instagram característico */
+        .ig-badge-bg {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+        .tiktok-badge-bg {
+            background-color: #111111;
+            box-shadow: -2px 0 0 rgba(37, 244, 238, 0.55), 2px 0 0 rgba(254, 44, 85, 0.55);
         }
     </style>
 </head>
@@ -208,7 +243,7 @@
                     <a href="#combos" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Arma tu Combo</a>
                     <a href="#calidad" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Por qué Oro Laminado 18K</a>
                     <a href="#mayoristas" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Mayoristas</a>
-                    <a href="#asesores-contacto" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Asesores WhatsApp</a>
+                    <a href="#asesores-contacto" onclick="toggleMobileMenu(false)" class="py-1 hover:text-wine-600">Contacto y Redes</a>
                 </nav>
             </div>
             <button onclick="toggleMobileMenu(false); openAdminModal();" class="mt-6 w-full py-3 rounded-full border border-cream-300 text-[11px] uppercase tracking-widest font-semibold text-charcoal/80">
@@ -237,6 +272,11 @@
                     <a href="#combos" class="px-6 py-3 rounded-full border border-charcoal/25 bg-white hover:border-wine-600 text-[11px] uppercase tracking-[0.2em] font-semibold text-charcoal transition">
                         Arma tu Combo
                     </a>
+                </div>
+
+                <!-- Sello sofisticado y compacto de autoría en el inicio -->
+                <div id="hero-creator-badge" class="pt-2 flex justify-center md:justify-start">
+                    <!-- Rendered by JS -->
                 </div>
             </div>
             <div class="md:col-span-6 min-w-0">
@@ -297,7 +337,7 @@
         </div>
     </section>
 
-    <!-- Anuncio Principal de Tenis Multimarca (Estética Boutique Crema / Blanco / Dorado / Vino) -->
+    <!-- Anuncio Principal de Tenis Multimarca (Estética Boutique Crema / Marfil / Dorado) -->
     <section id="anuncio-tenis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2 min-w-0">
         <div class="bg-cream-100 rounded-2xl border border-cream-300 card-editorial p-6 sm:p-10 grid md:grid-cols-12 gap-6 sm:gap-8 items-center overflow-hidden">
             <div class="md:col-span-7 min-w-0 space-y-3.5 text-center md:text-left">
@@ -320,83 +360,86 @@
                 </div>
             </div>
 
-            <!-- Ilustración Animada Tierna y Elegante sin Marca (Blanco/Crema + Toques en Salida de Cordones) -->
+            <!-- Ilustración Animada Tierna y Elegante sin Marca (Crema, Marfil, Beige y Dorado) -->
             <div class="md:col-span-5 min-w-0 flex flex-col items-center justify-center">
                 <div id="sneaker-banner-visual" class="w-full max-w-[300px] bg-white rounded-2xl border border-cream-200 p-5 flex flex-col items-center justify-center relative">
-                    <svg viewBox="0 0 320 190" class="w-full h-auto sneaker-float-anim" role="img" aria-label="Tenis estilo boutique blanco y crema con detalles dorados">
+                    <svg viewBox="0 0 320 190" class="w-full h-auto sneaker-float-anim" role="img" aria-label="Tenis estilo boutique crema y marfil con ojetes dorados">
                         <defs>
                             <linearGradient id="sneakerBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#FFFFFF"/>
-                                <stop offset="65%" stop-color="#FAF7F2"/>
-                                <stop offset="100%" stop-color="#F2ECE1"/>
+                                <stop offset="55%" stop-color="#FAF7F2"/>
+                                <stop offset="100%" stop-color="#EDE3D2"/>
+                            </linearGradient>
+                            <linearGradient id="sneakerSuedeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F2E8D5"/>
+                                <stop offset="100%" stop-color="#DFCFAF"/>
                             </linearGradient>
                             <linearGradient id="sneakerSoleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                                 <stop offset="0%" stop-color="#FAF7F2"/>
-                                <stop offset="100%" stop-color="#E5DCCB"/>
+                                <stop offset="100%" stop-color="#E5D9C3"/>
                             </linearGradient>
                             <linearGradient id="goldTrimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#A67C1E"/>
-                                <stop offset="50%" stop-color="#D4AF37"/>
+                                <stop offset="50%" stop-color="#E4C35A"/>
                                 <stop offset="100%" stop-color="#C59B27"/>
                             </linearGradient>
                         </defs>
 
-                        <!-- Destellos sutiles dorados -->
-                        <path d="M52 44 L54 50 L60 52 L54 54 L52 60 L50 54 L44 52 L50 50 Z" fill="#D4AF37" opacity="0.65"/>
+                        <!-- Destellos dorados suaves -->
+                        <path d="M52 44 L54 50 L60 52 L54 54 L52 60 L50 54 L44 52 L50 50 Z" fill="#D4AF37" opacity="0.7"/>
                         <circle cx="268" cy="48" r="2.8" fill="#C59B27" opacity="0.55"/>
-                        <circle cx="256" cy="36" r="1.8" fill="#7E1D2C" opacity="0.45"/>
+                        <circle cx="256" cy="36" r="1.8" fill="#D4AF37" opacity="0.5"/>
 
-                        <!-- Lengüeta tierna y redondeada -->
-                        <path d="M132 54 C134 38, 152 34, 162 46 L174 68 L136 74 Z" fill="#F2ECE1" stroke="#D8CEBC" stroke-width="1.5"/>
-                        <!-- Ribete dorado en la lengüeta -->
+                        <!-- Lengüeta tierna y redondeada en marfil y ribete dorado -->
+                        <path d="M132 54 C134 38, 152 34, 162 46 L174 68 L136 74 Z" fill="url(#sneakerSuedeGrad)" stroke="#C9B799" stroke-width="1.5"/>
                         <path d="M137 47 C144 40, 154 41, 160 48" fill="none" stroke="url(#goldTrimGrad)" stroke-width="2.2" stroke-linecap="round"/>
 
-                        <!-- Cuerpo principal del tenis (silueta amable, limpia y sin marcas) -->
+                        <!-- Cuerpo principal del tenis (silueta amable, textura suave y sin marcas) -->
                         <path d="M44 128 C40 112, 48 92, 66 84 C84 76, 102 74, 122 66 L154 56 C168 68, 188 84, 218 92 C248 100, 274 106, 280 122 C282 128, 278 134, 270 135 L50 135 C45 135, 44 131, 44 128 Z"
-                              fill="url(#sneakerBodyGrad)" stroke="#D8CEBC" stroke-width="1.8" stroke-linejoin="round"/>
+                              fill="url(#sneakerBodyGrad)" stroke="#C9B799" stroke-width="1.8" stroke-linejoin="round"/>
 
-                        <!-- Detalle en el talón (vino suave y filo dorado) -->
-                        <path d="M46 112 C48 98, 56 88, 69 83 L76 116 L46 118 Z" fill="#7E1D2C" opacity="0.9"/>
+                        <!-- Talón en gamuza beige cálida y costura dorada -->
+                        <path d="M46 112 C48 98, 56 88, 69 83 L76 116 L46 118 Z" fill="url(#sneakerSuedeGrad)"/>
                         <path d="M69 83 L76 116" stroke="url(#goldTrimGrad)" stroke-width="2" stroke-linecap="round"/>
 
-                        <!-- Panel lateral suave en crema (sin logos) -->
-                        <path d="M88 122 C115 114, 155 112, 198 116 C220 118, 240 122, 256 126" fill="none" stroke="#E5DCCB" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Costura lateral suave en crema dorado (sin logos) -->
+                        <path d="M88 122 C115 114, 155 112, 198 116 C220 118, 240 122, 256 126" fill="none" stroke="#D8C7A8" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
 
                         <!-- Puntera redondeada estilo tierno -->
-                        <path d="M234 97 C256 102, 275 109, 279 124 L242 127 C238 115, 236 105, 234 97 Z" fill="#FAF7F2" stroke="#E5DCCB" stroke-width="1.4"/>
+                        <path d="M234 97 C256 102, 275 109, 279 124 L242 127 C238 115, 236 105, 234 97 Z" fill="#FAF7F2" stroke="#D8C7A8" stroke-width="1.4"/>
 
-                        <!-- Refuerzo elegante en la salida de los cordones (ojetera crema con filo dorado y vino) -->
+                        <!-- Ojetera crema con filo dorado brillante -->
                         <path d="M138 62 L198 92 L189 102 L129 72 Z" fill="#FFFFFF" stroke="url(#goldTrimGrad)" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path d="M134 69 L192 98" stroke="#7E1D2C" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+                        <path d="M134 69 L192 98" stroke="#C59B27" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.65"/>
 
-                        <!-- Ojales dorados y cordones cruzados con lazo delicado -->
-                        <circle cx="143" cy="69" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
-                        <circle cx="157" cy="76" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
-                        <circle cx="171" cy="83" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
-                        <circle cx="185" cy="90" r="3.2" fill="#FFFFFF" stroke="#C59B27" stroke-width="1.8"/>
+                        <!-- Ojetes dorados brillantes -->
+                        <circle cx="143" cy="69" r="3.4" fill="#FFFDF8" stroke="#C59B27" stroke-width="2"/>
+                        <circle cx="157" cy="76" r="3.4" fill="#FFFDF8" stroke="#C59B27" stroke-width="2"/>
+                        <circle cx="171" cy="83" r="3.4" fill="#FFFDF8" stroke="#C59B27" stroke-width="2"/>
+                        <circle cx="185" cy="90" r="3.4" fill="#FFFDF8" stroke="#C59B27" stroke-width="2"/>
 
-                        <!-- Cordones en blanco marfil con puntas doradas -->
-                        <path d="M143 69 C149 62, 156 64, 157 76" fill="none" stroke="#191817" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round"/>
-                        <path d="M143 69 C149 62, 156 64, 157 76" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Cordones en marfil suave con borde beige -->
+                        <path d="M143 69 C149 62, 156 64, 157 76" fill="none" stroke="#B8A382" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M143 69 C149 62, 156 64, 157 76" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round"/>
 
-                        <path d="M157 76 C163 69, 170 71, 171 83" fill="none" stroke="#191817" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round"/>
-                        <path d="M157 76 C163 69, 170 71, 171 83" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M157 76 C163 69, 170 71, 171 83" fill="none" stroke="#B8A382" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M157 76 C163 69, 170 71, 171 83" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round"/>
 
-                        <path d="M171 83 C177 76, 184 78, 185 90" fill="none" stroke="#191817" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round"/>
-                        <path d="M171 83 C177 76, 184 78, 185 90" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M171 83 C177 76, 184 78, 185 90" fill="none" stroke="#B8A382" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M171 83 C177 76, 184 78, 185 90" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round"/>
 
-                        <!-- Lazos superiores en salida de cordones con herrete dorado -->
-                        <path d="M142 68 C126 56, 118 66, 134 74" fill="none" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M142 68 C134 52, 146 48, 148 64" fill="none" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
+                        <!-- Lazos superiores con puntas doradas -->
+                        <path d="M142 68 C126 56, 118 66, 134 74" fill="none" stroke="#F5EFE4" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M142 68 C134 52, 146 48, 148 64" fill="none" stroke="#F5EFE4" stroke-width="2.8" stroke-linecap="round"/>
                         <line x1="131" y1="73" x2="127" y2="75" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round"/>
                         <line x1="148" y1="64" x2="149" y2="68" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round"/>
 
-                        <!-- Suela boutique con línea dorada fina -->
+                        <!-- Suela boutique crema con línea dorada fina -->
                         <path d="M44 134 L276 134 C281 134, 283 140, 281 146 C279 151, 273 153, 265 153 L53 153 C46 153, 42 149, 42 143 C42 138, 42 134, 44 134 Z"
-                              fill="url(#sneakerSoleGrad)" stroke="#D8CEBC" stroke-width="1.6"/>
-                        <line x1="48" y1="141" x2="274" y2="141" stroke="url(#goldTrimGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                              fill="url(#sneakerSoleGrad)" stroke="#C9B799" stroke-width="1.6"/>
+                        <line x1="48" y1="141" x2="274" y2="141" stroke="url(#goldTrimGrad)" stroke-width="1.6" stroke-linecap="round"/>
                     </svg>
-                    <div class="w-44 h-2.5 rounded-full bg-charcoal/20 blur-[2px] sneaker-shadow-anim -mt-1"></div>
+                    <div class="w-44 h-2.5 rounded-full bg-gold-700/15 blur-[2px] sneaker-shadow-anim -mt-1"></div>
                 </div>
             </div>
         </div>
@@ -427,7 +470,7 @@
             </div>
         </div>
 
-        <!-- Selector de Categoría del Catálogo (Fácil de tocar en celular) -->
+        <!-- Selector de Categoría del Catálogo -->
         <div class="mb-8">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-charcoal/60 mb-2.5">Selecciona una categoría del catálogo:</p>
             <div id="category-pills" class="flex flex-wrap gap-2">
@@ -491,7 +534,6 @@
     <!-- Comparativa: Oro Laminado 18K vs Baño de Oro vs Oro Macizo 18K -->
     <section id="calidad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 min-w-0">
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-            <!-- Columna Izquierda Explicativa -->
             <div class="lg:col-span-4 min-w-0 space-y-3.5">
                 <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
                     ¿Por qué oro laminado 18K?
@@ -507,7 +549,7 @@
                 </a>
             </div>
 
-            <!-- Columna Derecha: Vista Móvil -->
+            <!-- Vista Móvil -->
             <div class="lg:hidden min-w-0 space-y-4">
                 <div class="bg-cream-50 border border-cream-300 rounded-2xl p-3.5 sm:p-4 card-editorial">
                     <p class="font-editorial italic text-lg font-semibold text-charcoal pb-2.5 mb-3 text-center border-b border-cream-200">
@@ -516,7 +558,6 @@
                     <p class="text-[10px] text-center text-charcoal/60 mb-3">Toca una opción para resaltarla:</p>
 
                     <div id="mobile-tier-selector" class="grid grid-cols-3 gap-2 text-center items-stretch">
-                        <!-- Oro Macizo -->
                         <button type="button" onclick="selectTierFocus('solid')" data-tier="solid"
                             class="tier-card rounded-2xl p-2.5 border border-cream-300 bg-cream-50/70 flex flex-col items-center justify-between transition text-center">
                             <span class="h-4 mb-1"></span>
@@ -528,7 +569,6 @@
                             <p class="text-[10px] text-charcoal/75 leading-tight">Oro en toda la pieza</p>
                         </button>
 
-                        <!-- Oro Laminado 18K (Recomendado) -->
                         <button type="button" onclick="selectTierFocus('laminate')" data-tier="laminate"
                             class="tier-card rounded-2xl p-2.5 border-2 border-gold-500 bg-cream-100 flex flex-col items-center justify-between transition text-center shadow-xs">
                             <span class="inline-block bg-gold-500 text-white text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">
@@ -539,7 +579,6 @@
                             <p class="text-[10px] font-semibold text-charcoal leading-tight">30 micras en oro 18K</p>
                         </button>
 
-                        <!-- Baño de Oro -->
                         <button type="button" onclick="selectTierFocus('plated')" data-tier="plated"
                             class="tier-card rounded-2xl p-2.5 border border-cream-300 bg-cream-50/70 flex flex-col items-center justify-between transition text-center">
                             <span class="h-4 mb-1"></span>
@@ -550,13 +589,12 @@
                     </div>
                 </div>
 
-                <!-- Detalle de los 7 criterios en móvil -->
                 <div id="mobile-comparison-cards" class="space-y-3">
                     <!-- Rendered by JS -->
                 </div>
             </div>
 
-            <!-- Columna Derecha: Vista Computador (Tabla Comparativa Completa) -->
+            <!-- Vista Computador -->
             <div class="hidden lg:block lg:col-span-8 min-w-0 bg-white rounded-2xl border border-cream-300 card-editorial overflow-hidden">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -608,7 +646,7 @@
         </div>
     </section>
 
-    <!-- Asesores por WhatsApp y Punto Físico -->
+    <!-- Asesores por WhatsApp, Punto Físico, Redes Sociales y Bloque Personal "W Reals • Creado por" -->
     <section id="asesores-contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-w-0">
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-cream-200 pb-4 mb-8">
             <h2 class="font-editorial italic text-3xl sm:text-4xl font-semibold text-charcoal">Escríbenos por WhatsApp</h2>
@@ -624,7 +662,7 @@
                 </div>
             </div>
 
-            <!-- Punto Físico, Horario y Google Maps -->
+            <!-- Punto Físico y Horario -->
             <div class="lg:col-span-5 min-w-0 space-y-4">
                 <div class="bg-white p-6 rounded-2xl border border-cream-300 card-editorial space-y-5">
                     <h3 class="font-editorial text-2xl font-semibold text-charcoal">Punto Físico y Horario</h3>
@@ -652,6 +690,24 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Fila Inferior de Contacto: Redes Oficiales (Izquierda) + Bloque Personal Más Grande y Notorio (Derecha) -->
+        <div id="contact-socials-and-creator" class="mt-10 grid lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Redes Sociales Oficiales de W Reals Joyería -->
+            <div id="contact-socials-wrapper" class="lg:col-span-5 min-w-0 bg-white p-6 sm:p-7 rounded-2xl border border-cream-300 card-editorial flex flex-col justify-center">
+                <p class="text-[10px] uppercase tracking-[0.25em] text-wine-700 font-semibold">Comunidad Oficial</p>
+                <h3 class="font-editorial italic text-2xl sm:text-3xl font-semibold text-charcoal mt-1">Síguenos en Redes</h3>
+                <p class="text-xs text-charcoal/65 mt-1">Novedades, entregas reales y lanzamientos de W Reals Joyería.</p>
+                <div id="contact-socials-row" class="mt-5 flex flex-wrap gap-3 sm:gap-3.5">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Tarjeta Personal Independiente y Notoria ("W Reals • Creado por...") -->
+            <div id="creator-card-container" class="lg:col-span-7 min-w-0">
+                <!-- Rendered by JS -->
             </div>
         </div>
     </section>
@@ -690,14 +746,17 @@
                 </ul>
             </div>
 
-            <div class="min-w-0 space-y-2.5">
-                <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">Contacto</h5>
+            <div class="min-w-0 space-y-3">
+                <h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 mb-2">Contacto y Redes</h5>
                 <p id="footer-hours-text" class="text-cream-100/80">
                     <i class="fa-regular fa-clock text-gold-400 mr-2"></i>Lunes a Sábado: 9:00 AM - 7:00 PM
                 </p>
-                <button onclick="openDirectWhatsApp()" class="inline-flex items-center text-gold-400 hover:underline font-medium pt-1">
+                <button onclick="openDirectWhatsApp()" class="inline-flex items-center text-gold-400 hover:underline font-medium">
                     <i class="fa-brands fa-whatsapp text-base mr-2"></i> WhatsApp Principal
                 </button>
+                <div id="footer-socials-row" class="pt-2 flex flex-wrap gap-2.5">
+                    <!-- Rendered by JS -->
+                </div>
             </div>
 
             <div class="min-w-0 space-y-3">
@@ -784,7 +843,7 @@
                 <div class="p-5 sm:p-6 bg-charcoal text-white flex justify-between items-center">
                     <div>
                         <h3 class="font-editorial text-2xl font-semibold">Panel de Administración • W Reals</h3>
-                        <p class="text-[11px] text-cream-100/75 mt-0.5">Gestiona joyas, tenis, tallas, categorías, descuentos, textos y respaldo en archivo plano</p>
+                        <p class="text-[11px] text-cream-100/75 mt-0.5">Edición directa sin recargar código: productos, categorías, redes sociales, firma personal, descuentos y respaldo</p>
                     </div>
                     <button onclick="closeAdminModal()" class="p-1.5 text-white/70 hover:text-white text-xl">&times;</button>
                 </div>
@@ -806,22 +865,25 @@
                         <button onclick="logoutAdmin()" class="text-wine-700 hover:underline font-semibold">Cerrar Sesión</button>
                     </div>
 
-                    <!-- Pestañas Internas del Panel -->
+                    <!-- Pestañas Internas del Panel (6 pestañas completas) -->
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="switchAdminTab('products')" data-atab="products" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-white">
-                            1. Joyas y Tenis (Paso a Paso)
+                        <button onclick="switchAdminTab('products')" data-atab="products" class="atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-charcoal text-white">
+                            1. Joyas y Tenis
                         </button>
-                        <button onclick="switchAdminTab('categories')" data-atab="categories" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
-                            2. Categorías Editables
+                        <button onclick="switchAdminTab('categories')" data-atab="categories" class="atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            2. Categorías
                         </button>
-                        <button onclick="switchAdminTab('promos')" data-atab="promos" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
-                            3. Combos, Descuentos y Anuncio Tenis
+                        <button onclick="switchAdminTab('promos')" data-atab="promos" class="atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            3. Combos, Descuentos y Tenis
                         </button>
-                        <button onclick="switchAdminTab('advisors')" data-atab="advisors" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
-                            4. Asesores WhatsApp
+                        <button onclick="switchAdminTab('socials')" data-atab="socials" class="atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            4. Redes y Creado Por
                         </button>
-                        <button onclick="switchAdminTab('store')" data-atab="store" class="atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
-                            5. Textos, Maps y Archivo Plano
+                        <button onclick="switchAdminTab('advisors')" data-atab="advisors" class="atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            5. Asesores WhatsApp
+                        </button>
+                        <button onclick="switchAdminTab('store')" data-atab="store" class="atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal">
+                            6. Textos, Maps y Respaldo
                         </button>
                     </div>
 
@@ -923,7 +985,6 @@
 
                             <!-- PASO 3 -->
                             <div id="prod-step-3" class="hidden space-y-4 text-xs sm:text-sm">
-                                <!-- Selector de tallas (se activa automáticamente para Tenis o categorías con tallas) -->
                                 <div id="prod-sizes-box" class="bg-cream-100 p-4 rounded-xl border border-cream-200 space-y-2.5">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <label class="text-[11px] font-bold uppercase tracking-wider text-charcoal">
@@ -942,7 +1003,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Etiquetas para Filtros Rápidos -->
                                 <div class="space-y-2">
                                     <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal/75">Etiquetas en vitrina:</p>
                                     <div class="flex flex-wrap gap-4 text-xs">
@@ -984,22 +1044,47 @@
                         </div>
                     </div>
 
-                    <!-- TAB 2: CATEGORÍAS EDITABLES -->
+                    <!-- TAB 2: CATEGORÍAS EDITABLES (CON SUBIDA DE FOTO DESDE GALERÍA/PC) -->
                     <div id="admin-tab-categories" class="hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
-                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Categorías del Catálogo y Colecciones Circulares</h4>
-                            <p class="text-xs text-charcoal/70">Crea nuevas categorías, renombra las existentes o activa el selector de tallas para categorías de calzado.</p>
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 pb-3">
+                                <div>
+                                    <h4 id="cat-form-title" class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Agregar Nueva Categoría</h4>
+                                    <p class="text-xs text-charcoal/70 mt-0.5">Sube la foto circular directo desde tu galería o PC, o edita cualquier categoría existente sin borrarla.</p>
+                                </div>
+                                <button type="button" id="cancel-edit-cat-btn" onclick="cancelCategoryEdit()" class="hidden text-xs text-charcoal/60 hover:text-charcoal underline">
+                                    Cancelar edición
+                                </button>
+                            </div>
 
-                            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm bg-cream-100 p-3.5 rounded-xl border border-cream-200">
-                                <input type="text" id="new-cat-name" placeholder="Nombre (Ej. Tenis o Tobilleras)" class="px-3 py-2 bg-white border border-cream-300 rounded-lg">
-                                <input type="text" id="new-cat-img" placeholder="URL imagen circular (opcional)" class="px-3 py-2 bg-white border border-cream-300 rounded-lg">
-                                <div class="flex items-center justify-between gap-2">
-                                    <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
-                                        <input type="checkbox" id="new-cat-sizes">
-                                        <span>Usa tallas</span>
+                            <div class="space-y-3 text-xs sm:text-sm bg-cream-100 p-4 rounded-xl border border-cream-200">
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold mb-1">Nombre de la categoría</label>
+                                        <input type="text" id="cat-form-name" placeholder="Ej. Tenis, Tobilleras, Cadenas..." class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                    </div>
+                                    <div class="flex items-end pb-1">
+                                        <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                                            <input type="checkbox" id="cat-form-sizes" class="rounded">
+                                            <span>Esta categoría usa selector de tallas (calzado)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-3 rounded-xl border border-cream-200 space-y-2">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                                        Foto circular de la categoría (subir desde galería/PC o URL)
                                     </label>
-                                    <button type="button" onclick="addCategoryItem()" class="gold-btn text-xs font-semibold px-4 py-2 rounded-lg shrink-0">
-                                        + Agregar
+                                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                        <input type="file" id="cat-file-input" accept="image/*" onchange="handleImageUpload(event, 'cat')" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600">
+                                        <img id="cat-img-preview" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Vista previa categoría" class="w-14 h-14 rounded-full object-cover border border-cream-300 bg-cream-100 shrink-0">
+                                    </div>
+                                    <input type="text" id="cat-form-img" oninput="syncUrlPreview('cat')" placeholder="O pega aquí una URL de imagen (https://...)" class="w-full px-3 py-2 bg-cream-50 border border-cream-300 rounded-lg text-xs">
+                                </div>
+
+                                <div class="flex justify-end">
+                                    <button type="button" id="save-cat-btn" onclick="saveCategoryForm()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-5 py-2.5 rounded-lg">
+                                        + Agregar Categoría
                                     </button>
                                 </div>
                             </div>
@@ -1015,10 +1100,10 @@
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-5">
                             <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Reglas de Descuento por Monto y Combos</h4>
 
-                            <!-- Regla de descuento por monto (ej. 7% por compras > $300.000) -->
+                            <!-- Regla de descuento por monto (aplica a toda la página incluyendo combos, con casilla para Tenis) -->
                             <div class="bg-cream-100 p-4 rounded-xl border border-cream-200 space-y-3 text-xs sm:text-sm">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-charcoal">Descuento automático por monto mínimo de compra</span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-bold text-charcoal">Descuento automático por monto mínimo en toda la tienda (incluye Combos)</span>
                                     <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-wine-700">
                                         <input type="checkbox" id="cfg-amount-disc-enabled" class="rounded">
                                         <span>Activo</span>
@@ -1033,6 +1118,12 @@
                                         <label class="block text-[11px] font-semibold mb-1">Porcentaje de descuento (ej. 7)</label>
                                         <input type="number" id="cfg-amount-disc-pct" min="1" max="90" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
                                     </div>
+                                </div>
+                                <div class="pt-1">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-charcoal">
+                                        <input type="checkbox" id="cfg-amount-disc-sneakers" class="rounded text-wine-600">
+                                        <span>Aplicar también este descuento por monto a los Tenis</span>
+                                    </label>
                                 </div>
                             </div>
 
@@ -1049,14 +1140,10 @@
                                         <input type="number" id="cfg-combo-min-items" min="2" max="10" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
                                     </div>
                                 </div>
-                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-1 text-xs">
+                                <div class="pt-1 text-xs">
                                     <label class="inline-flex items-center gap-2 cursor-pointer">
                                         <input type="checkbox" id="cfg-combo-allow-mix" class="rounded">
                                         <span>Permitir combinar Tenis + Joyas en el mismo combo</span>
-                                    </label>
-                                    <label class="inline-flex items-center gap-2 cursor-pointer">
-                                        <input type="checkbox" id="cfg-stack-discounts" class="rounded">
-                                        <span>Acumular descuento de Combo + descuento por monto</span>
                                     </label>
                                 </div>
                             </div>
@@ -1107,16 +1194,82 @@
                         </div>
                     </div>
 
-                    <!-- TAB 4: ASESORES WHATSAPP -->
+                    <!-- TAB 4: REDES SOCIALES OFICIALES, THREADS Y BLOQUE PERSONAL "CREADO POR" -->
+                    <div id="admin-tab-socials" class="hidden space-y-5">
+                        <!-- Redes Sociales de la Tienda -->
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
+                            <div>
+                                <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Redes Sociales Oficiales de W Reals Joyería</h4>
+                                <p class="text-xs text-charcoal/70 mt-0.5">Activa o apaga cada red y edita directamente su nombre visible y enlace. Threads va independiente de Instagram.</p>
+                            </div>
+
+                            <div id="admin-socials-list" class="space-y-3">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Bloque Personal Aparte y Visible ("W Reals • Creado por Sebastian Quintero") -->
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Tarjeta Personal: W Reals • Creado Por</h4>
+                                    <p class="text-xs text-charcoal/70 mt-0.5">Se muestra aparte de las redes de la tienda en un espacio visible y elegante, y con un sello sofisticado en el inicio.</p>
+                                </div>
+                                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-wine-700">
+                                    <input type="checkbox" id="cfg-creator-enabled" class="rounded">
+                                    <span>Visible en la página</span>
+                                </label>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-3.5 bg-cream-100 p-4 rounded-xl border border-cream-200 text-xs sm:text-sm">
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Título principal de la tarjeta</label>
+                                    <input type="text" id="cfg-creator-brand" placeholder="W Reals Joyería" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Etiqueta de autoría</label>
+                                    <input type="text" id="cfg-creator-label" placeholder="Creado por" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-semibold mb-1">Frase bonita en tipografía editorial</label>
+                                    <input type="text" id="cfg-creator-phrase" placeholder="Un brillo pensado para acompañarte cada día." class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Tu nombre</label>
+                                    <input type="text" id="cfg-creator-name" placeholder="Sebastian Quintero" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold mb-1">Tu usuario de Instagram</label>
+                                    <input type="text" id="cfg-creator-handle" placeholder="@sebastianquintero" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-semibold mb-1">Enlace (URL) de tu Instagram personal</label>
+                                    <input type="text" id="cfg-creator-ig-url" placeholder="https://www.instagram.com/tu_usuario/" class="w-full px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="saveSocialsAndCreator()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-lg">
+                                Guardar Redes y Tarjeta Personal en la Nube
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: ASESORES WHATSAPP (EDICIÓN DIRECTA SIN TENER QUE BORRAR) -->
                     <div id="admin-tab-advisors" class="hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
-                            <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Asesores de WhatsApp</h4>
-                            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-                                <input type="text" id="adv-name" placeholder="Nombre (Ej. Asesoría Valentina)" class="px-3 py-2 border border-cream-300 rounded-lg">
-                                <input type="text" id="adv-role" placeholder="Detalle (Ej. Detal, tenis y combos)" class="px-3 py-2 border border-cream-300 rounded-lg">
-                                <input type="text" id="adv-phone" placeholder="WhatsApp con 57 (Ej. 573001234567)" class="px-3 py-2 border border-cream-300 rounded-lg">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 pb-3">
+                                <h4 id="adv-form-title" class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Agregar Asesor de WhatsApp</h4>
+                                <button type="button" id="cancel-edit-adv-btn" onclick="cancelAdvisorEdit()" class="hidden text-xs text-charcoal/60 hover:text-charcoal underline">
+                                    Cancelar edición
+                                </button>
                             </div>
-                            <button type="button" onclick="addAdvisor()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-5 py-2.5 rounded-lg">
+
+                            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm bg-cream-100 p-3.5 rounded-xl border border-cream-200">
+                                <input type="text" id="adv-name" placeholder="Nombre (Ej. Asesoría Valentina)" class="px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                <input type="text" id="adv-role" placeholder="Detalle (Ej. Detal, tenis y combos)" class="px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                                <input type="text" id="adv-phone" placeholder="WhatsApp con 57 (Ej. 573001234567)" class="px-3 py-2 bg-white border border-cream-300 rounded-lg">
+                            </div>
+                            <button type="button" id="save-adv-btn" onclick="saveAdvisorForm()" class="gold-btn text-xs uppercase tracking-widest font-semibold px-5 py-2.5 rounded-lg">
                                 + Agregar Asesor
                             </button>
 
@@ -1126,7 +1279,7 @@
                         </div>
                     </div>
 
-                    <!-- TAB 5: TEXTOS, UBICACIÓN, GOOGLE MAPS Y ARCHIVO PLANO -->
+                    <!-- TAB 6: TEXTOS, UBICACIÓN, GOOGLE MAPS Y ARCHIVO PLANO -->
                     <div id="admin-tab-store" class="hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
                             <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Configuración de Tienda, Textos, Dirección y Portada</h4>
@@ -1177,7 +1330,7 @@
                         <div class="bg-white p-4 sm:p-5 rounded-xl border border-cream-200 space-y-4">
                             <div>
                                 <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-wine-700">Archivo Plano de Respaldo y Carga Rápida (JSON / CSV)</h4>
-                                <p class="text-xs text-charcoal/70 mt-1">Exporta tu catálogo completo (productos, tallas, categorías y reglas) en archivo plano o importa un archivo para actualizar Firebase al instante.</p>
+                                <p class="text-xs text-charcoal/70 mt-1">Exporta tu catálogo completo (productos, tallas, categorías, redes y reglas) en archivo plano o importa un archivo para actualizar Firebase al instante.</p>
                             </div>
 
                             <div class="flex flex-wrap gap-3">
@@ -1222,57 +1375,16 @@
 
         const standardShoeSizes = ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44"];
         const fallbackSneakerPreview = "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80";
+        const fallbackCategoryImg = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80";
 
         const comparisonRows = [
-            {
-                icon: "fa-shield-halved",
-                label: "Durabilidad",
-                solid: { text: "Máxima", ok: true },
-                laminate: { text: "Alta para uso diario", ok: true },
-                plated: { text: "Baja", ok: false }
-            },
-            {
-                icon: "fa-layer-group",
-                label: "Espesor",
-                solid: { text: "Todo en oro 18K", ok: true },
-                laminate: { text: "30 micras en oro 18K", ok: true },
-                plated: { text: "1 capa muy delgada", ok: false }
-            },
-            {
-                icon: "fa-gem",
-                label: "Resistencia al desgaste",
-                solid: { text: "Total", ok: true },
-                laminate: { text: "Excelente", ok: true },
-                plated: { text: "Baja", ok: false }
-            },
-            {
-                icon: "fa-eye",
-                label: "Apariencia",
-                solid: { text: "Oro 18K", ok: true },
-                laminate: { text: "Color de oro 18K", ok: true },
-                plated: { text: "Se desvanece pronto", ok: false }
-            },
-            {
-                icon: "fa-tag",
-                label: "Precio",
-                solid: { text: "Muy alto", ok: false },
-                laminate: { text: "Accesible", ok: true },
-                plated: { text: "Muy bajo", ok: true }
-            },
-            {
-                icon: "fa-water",
-                label: "Agua",
-                solid: { text: "Ideal", ok: true },
-                laminate: { text: "Uso diario; evitar mar", ok: true },
-                plated: { text: "No recomendado", ok: false }
-            },
-            {
-                icon: "fa-triangle-exclamation",
-                label: "Riesgo de despintarse",
-                solid: { text: "Nulo", ok: true },
-                laminate: { text: "Bajo, cubierto garantía", ok: true },
-                plated: { text: "Muy alto", ok: false }
-            }
+            { icon: "fa-shield-halved", label: "Durabilidad", solid: { text: "Máxima", ok: true }, laminate: { text: "Alta para uso diario", ok: true }, plated: { text: "Baja", ok: false } },
+            { icon: "fa-layer-group", label: "Espesor", solid: { text: "Todo en oro 18K", ok: true }, laminate: { text: "30 micras en oro 18K", ok: true }, plated: { text: "1 capa muy delgada", ok: false } },
+            { icon: "fa-gem", label: "Resistencia al desgaste", solid: { text: "Total", ok: true }, laminate: { text: "Excelente", ok: true }, plated: { text: "Baja", ok: false } },
+            { icon: "fa-eye", label: "Apariencia", solid: { text: "Oro 18K", ok: true }, laminate: { text: "Color de oro 18K", ok: true }, plated: { text: "Se desvanece pronto", ok: false } },
+            { icon: "fa-tag", label: "Precio", solid: { text: "Muy alto", ok: false }, laminate: { text: "Accesible", ok: true }, plated: { text: "Muy bajo", ok: true } },
+            { icon: "fa-water", label: "Agua", solid: { text: "Ideal", ok: true }, laminate: { text: "Uso diario; evitar mar", ok: true }, plated: { text: "No recomendado", ok: false } },
+            { icon: "fa-triangle-exclamation", label: "Riesgo de despintarse", solid: { text: "Nulo", ok: true }, laminate: { text: "Bajo, cubierto garantía", ok: true }, plated: { text: "Muy alto", ok: false } }
         ];
 
         const defaultCategories = [
@@ -1286,19 +1398,28 @@
         ];
 
         const defaultAdvisors = [
-            {
-                id: "adv-1",
-                name: "Asesoría Principal 1",
-                role: "Pedidos al detal, tallas y combos",
-                phone: "573000000000"
-            },
-            {
-                id: "adv-2",
-                name: "Asesoría Principal 2",
-                role: "Envíos nacionales, internacionales y mayoristas",
-                phone: "573000000000"
-            }
+            { id: "adv-1", name: "Asesoría Principal 1", role: "Pedidos al detal, tallas y combos", phone: "573000000000" },
+            { id: "adv-2", name: "Asesoría Principal 2", role: "Envíos nacionales, internacionales y mayoristas", phone: "573000000000" }
         ];
+
+        const defaultSocials = [
+            { id: "instagram", label: "Instagram", enabled: true, url: "https://www.instagram.com/" },
+            { id: "threads", label: "Threads", enabled: true, url: "https://www.threads.net/" },
+            { id: "whatsapp", label: "WhatsApp", enabled: true, url: "" },
+            { id: "tiktok", label: "TikTok", enabled: false, url: "" },
+            { id: "facebook", label: "Facebook", enabled: false, url: "" },
+            { id: "youtube", label: "YouTube", enabled: false, url: "" }
+        ];
+
+        const defaultCreatorProfile = {
+            enabled: true,
+            brand: "W Reals Joyería",
+            phrase: "Un brillo pensado para acompañarte cada día.",
+            label: "Creado por",
+            name: "Sebastian Quintero",
+            handle: "@sebastianquintero",
+            igUrl: "https://www.instagram.com/"
+        };
 
         const defaultSettings = {
             whatsapp: "573000000000",
@@ -1312,132 +1433,29 @@
             amountDiscountEnabled: true,
             amountDiscountMin: 300000,
             amountDiscountPct: 7,
+            amountDiscountIncludeSneakers: true,
             comboDiscountPct: 10,
             comboMinItems: 2,
             comboAllowMix: true,
-            stackDiscounts: false,
             sneakerBannerEnabled: true,
             sneakerBadge: "Nueva Línea Multimarca • W Reals",
             sneakerTitle: "Tenis seleccionados con el mismo sello de distinción",
             sneakerSubtitle: "Elige tu talla ideal en referencias multimarca cuidadosamente curadas y combínalas con tus piezas favoritas de Oro Laminado 18K.",
             sneakerCustomImg: "",
             categories: defaultCategories,
-            advisors: defaultAdvisors
+            advisors: defaultAdvisors,
+            socials: defaultSocials,
+            creatorProfile: defaultCreatorProfile
         };
 
         const defaultProducts = [
-            {
-                id: "1",
-                name: "Cadena Tejido Cubano 18K",
-                category: "Cadenas",
-                price: 165000,
-                oldPrice: 195000,
-                desc: "60 cm • Oro Laminado 18K 30 micras • Broche seguro",
-                note: "",
-                status: "available",
-                sizes: [],
-                img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
-                bestseller: true,
-                discountBadge: true,
-                newBadge: false,
-                order: 1
-            },
-            {
-                id: "2",
-                name: "Pulsera Eslabón Cartier 18K",
-                category: "Pulseras",
-                price: 125000,
-                oldPrice: 0,
-                desc: "21 cm • Brillo espejo • Resistente al uso diario",
-                note: "",
-                status: "available",
-                sizes: [],
-                img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
-                bestseller: true,
-                discountBadge: false,
-                newBadge: true,
-                order: 2
-            },
-            {
-                id: "3",
-                name: "Anillo Sello Imperial 18K",
-                category: "Anillos",
-                price: 98000,
-                oldPrice: 118000,
-                desc: "Tallas 7 a 10 • Circonia fina • Hipoalergénico",
-                note: "",
-                status: "available",
-                sizes: [],
-                img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80",
-                bestseller: false,
-                discountBadge: true,
-                newBadge: false,
-                order: 3
-            },
-            {
-                id: "4",
-                name: "Topos Esfera Lisa 18K",
-                category: "Aretes",
-                price: 65000,
-                oldPrice: 0,
-                desc: "8 mm • Poste antialérgico • Garantía escrita",
-                note: "",
-                status: "available",
-                sizes: [],
-                img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
-                bestseller: true,
-                discountBadge: false,
-                newBadge: true,
-                order: 4
-            },
-            {
-                id: "5",
-                name: "Dije Cruz Biselada + Cadena",
-                category: "Dijes",
-                price: 155000,
-                oldPrice: 0,
-                desc: "Incluye cadena 50 cm • Ideal para regalo",
-                note: "",
-                status: "available",
-                sizes: [],
-                img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80",
-                bestseller: false,
-                discountBadge: false,
-                newBadge: true,
-                order: 5
-            },
-            {
-                id: "6",
-                name: "Cadena Tejido Chino 18K",
-                category: "Cadenas",
-                price: 145000,
-                oldPrice: 170000,
-                desc: "55 cm • Clásico elegante • 30 micras de oro 18K",
-                note: "",
-                status: "available",
-                sizes: [],
-                img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",
-                bestseller: false,
-                discountBadge: true,
-                newBadge: false,
-                order: 6
-            },
-            {
-                id: "7",
-                name: "Tenis Court Marfil & Dorado",
-                category: "Tenis",
-                price: 210000,
-                oldPrice: 245000,
-                desc: "Multimarca • Acabado suave tono crema • Suela cómoda",
-                note: "Horma normal • Disponible en tallas seleccionadas",
-                status: "available",
-                sizes: ["36", "37", "38", "39", "40", "41"],
-                img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
-                bestseller: true,
-                discountBadge: true,
-                newBadge: true,
-                order: 7
-            }
+            { id: "1", name: "Cadena Tejido Cubano 18K", category: "Cadenas", price: 165000, oldPrice: 195000, desc: "60 cm • Oro Laminado 18K 30 micras • Broche seguro", note: "", status: "available", sizes: [], img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80", bestseller: true, discountBadge: true, newBadge: false, order: 1 },
+            { id: "2", name: "Pulsera Eslabón Cartier 18K", category: "Pulseras", price: 125000, oldPrice: 0, desc: "21 cm • Brillo espejo • Resistente al uso diario", note: "", status: "available", sizes: [], img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80", bestseller: true, discountBadge: false, newBadge: true, order: 2 },
+            { id: "3", name: "Anillo Sello Imperial 18K", category: "Anillos", price: 98000, oldPrice: 118000, desc: "Tallas 7 a 10 • Circonia fina • Hipoalergénico", note: "", status: "available", sizes: [], img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80", bestseller: false, discountBadge: true, newBadge: false, order: 3 },
+            { id: "4", name: "Topos Esfera Lisa 18K", category: "Aretes", price: 65000, oldPrice: 0, desc: "8 mm • Poste antialérgico • Garantía escrita", note: "", status: "available", sizes: [], img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80", bestseller: true, discountBadge: false, newBadge: true, order: 4 },
+            { id: "5", name: "Dije Cruz Biselada + Cadena", category: "Dijes", price: 155000, oldPrice: 0, desc: "Incluye cadena 50 cm • Ideal para regalo", note: "", status: "available", sizes: [], img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80", bestseller: false, discountBadge: false, newBadge: true, order: 5 },
+            { id: "6", name: "Cadena Tejido Chino 18K", category: "Cadenas", price: 145000, oldPrice: 170000, desc: "55 cm • Clásico elegante • 30 micras de oro 18K", note: "", status: "available", sizes: [], img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80", bestseller: false, discountBadge: true, newBadge: false, order: 6 },
+            { id: "7", name: "Tenis Court Marfil & Dorado", category: "Tenis", price: 210000, oldPrice: 245000, desc: "Multimarca • Acabado suave tono crema • Suela cómoda", note: "Horma normal • Disponible en tallas seleccionadas", status: "available", sizes: ["36", "37", "38", "39", "40", "41"], img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80", bestseller: true, discountBadge: true, newBadge: true, order: 7 }
         ];
 
         let settings = { ...defaultSettings };
@@ -1445,14 +1463,16 @@
         let hasCloudProducts = false;
         let currentUser = null;
         let editingProductId = null;
+        let editingCategoryId = null;
+        let editingAdvisorId = null;
         let cart = JSON.parse(localStorage.getItem('wreals_cart')) || [];
         let selectedCategory = "Todos";
         let quickFilter = "all";
         let searchQuery = "";
-        let comboSelection = []; // [{ prodId, size }]
+        let comboSelection = [];
         let comboFilterCat = "Todos";
-        let selectedCardSizes = {}; // { prodId: size }
-        let selectedComboCardSizes = {}; // { prodId: size }
+        let selectedCardSizes = {};
+        let selectedComboCardSizes = {};
         let selectedAdminSizes = ["36", "37", "38", "39", "40"];
         let tierFocus = "laminate";
         const defaultSneakerSvgHtml = document.getElementById('sneaker-banner-visual').innerHTML;
@@ -1471,6 +1491,27 @@
                 : defaultCategories;
         }
 
+        function getAdvisorsList() {
+            return Array.isArray(settings.advisors) && settings.advisors.length > 0
+                ? settings.advisors
+                : defaultAdvisors;
+        }
+
+        function getSocialsList() {
+            const saved = Array.isArray(settings.socials) ? settings.socials : [];
+            return defaultSocials.map(def => {
+                const match = saved.find(s => s.id === def.id);
+                return match ? { ...def, ...match } : { ...def };
+            });
+        }
+
+        function getCreatorProfile() {
+            return {
+                ...defaultCreatorProfile,
+                ...(settings.creatorProfile && typeof settings.creatorProfile === 'object' ? settings.creatorProfile : {})
+            };
+        }
+
         function categoryUsesSizes(categoryName) {
             const cat = getCategoriesList().find(c => c.name.toLowerCase() === String(categoryName || "").toLowerCase());
             if (cat) return Boolean(cat.hasSizes);
@@ -1480,6 +1521,155 @@
         function productHasSizes(prod) {
             if (Array.isArray(prod.sizes) && prod.sizes.length > 0) return true;
             return categoryUsesSizes(prod.category);
+        }
+
+        function renderSocialVisual(id) {
+            switch (id) {
+                case "instagram":
+                    return {
+                        badgeClass: "ig-badge-bg text-white shadow-sm",
+                        iconHtml: `<i class="fa-brands fa-instagram text-lg social-cute-icon"></i>`
+                    };
+                case "threads":
+                    return {
+                        badgeClass: "bg-[#111111] text-white shadow-sm",
+                        iconHtml: `<i class="fa-brands fa-threads text-lg social-cute-icon"></i>`
+                    };
+                case "whatsapp":
+                    return {
+                        badgeClass: "bg-[#25D366] text-white shadow-sm",
+                        iconHtml: `<i class="fa-brands fa-whatsapp text-lg social-cute-icon"></i>`
+                    };
+                case "tiktok":
+                    return {
+                        badgeClass: "tiktok-badge-bg text-white",
+                        iconHtml: `<i class="fa-brands fa-tiktok text-base social-cute-icon"></i>`
+                    };
+                case "facebook":
+                    return {
+                        badgeClass: "bg-[#1877F2] text-white shadow-sm",
+                        iconHtml: `<i class="fa-brands fa-facebook-f text-base social-cute-icon"></i>`
+                    };
+                case "youtube":
+                    return {
+                        badgeClass: "bg-[#FF0000] text-white shadow-sm",
+                        iconHtml: `<i class="fa-brands fa-youtube text-base social-cute-icon"></i>`
+                    };
+                default:
+                    return {
+                        badgeClass: "bg-gold-500 text-white shadow-sm",
+                        iconHtml: `<i class="fa-solid fa-link text-base social-cute-icon"></i>`
+                    };
+            }
+        }
+
+        function resolveSocialHref(social) {
+            const rawUrl = String(social.url || "").trim();
+            if (rawUrl) return rawUrl;
+            if (social.id === "whatsapp") {
+                const phone = String(settings.whatsapp || defaultSettings.whatsapp).replace(/\D/g, '');
+                const msg = encodeURIComponent("Hola W REALS JOYERÍA ✨ Quisiera recibir asesoría.");
+                return `https://wa.me/${phone}?text=${msg}`;
+            }
+            return "";
+        }
+
+        function renderSocialsAndCreator() {
+            const socials = getSocialsList().filter(s => s.enabled && resolveSocialHref(s));
+            const contactWrapper = document.getElementById('contact-socials-wrapper');
+            const contactRow = document.getElementById('contact-socials-row');
+            const footerRow = document.getElementById('footer-socials-row');
+
+            if (socials.length === 0) {
+                contactWrapper.classList.add('hidden');
+                footerRow.innerHTML = "";
+            } else {
+                contactWrapper.classList.remove('hidden');
+                contactRow.innerHTML = socials.map(s => {
+                    const href = resolveSocialHref(s);
+                    const vis = renderSocialVisual(s.id);
+                    return `
+                        <a href="${href}" target="_blank" rel="noopener noreferrer" class="social-cute-btn group flex flex-col items-center gap-1.5 min-w-[62px]">
+                            <span class="w-12 h-12 rounded-2xl ${vis.badgeClass} flex items-center justify-center">
+                                ${vis.iconHtml}
+                            </span>
+                            <span class="text-[11px] font-semibold text-charcoal/80 group-hover:text-wine-700 transition">${s.label}</span>
+                        </a>
+                    `;
+                }).join('');
+
+                footerRow.innerHTML = socials.map(s => {
+                    const href = resolveSocialHref(s);
+                    const vis = renderSocialVisual(s.id);
+                    return `
+                        <a href="${href}" target="_blank" rel="noopener noreferrer" title="${s.label}" aria-label="${s.label}" class="social-cute-btn w-9 h-9 rounded-xl ${vis.badgeClass} flex items-center justify-center">
+                            ${vis.iconHtml}
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            // Bloque personal ("W Reals Joyería • Creado por...")
+            const creator = getCreatorProfile();
+            const heroBadge = document.getElementById('hero-creator-badge');
+            const contactCreatorBox = document.getElementById('creator-card-container');
+
+            if (!creator.enabled) {
+                heroBadge.classList.add('hidden');
+                contactCreatorBox.classList.add('hidden');
+                return;
+            }
+
+            heroBadge.classList.remove('hidden');
+            contactCreatorBox.classList.remove('hidden');
+
+            const igHref = String(creator.igUrl || "").trim();
+            const handleText = String(creator.handle || "").trim();
+
+            heroBadge.innerHTML = `
+                <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2.5 bg-white/95 border border-gold-400/60 px-3.5 py-2 rounded-full card-editorial">
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-wine-700">${creator.brand}</span>
+                    <span class="text-gold-500">•</span>
+                    <span class="font-editorial italic text-base sm:text-lg text-charcoal font-semibold">
+                        ${creator.label} ${creator.name}
+                    </span>
+                    ${igHref ? `
+                        <a href="${igHref}" target="_blank" rel="noopener noreferrer" class="social-cute-btn inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-cream-100 border border-cream-300 hover:border-gold-500 text-[11px] font-semibold text-charcoal">
+                            <span class="w-5 h-5 rounded-full ig-badge-bg text-white flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-[11px] social-cute-icon"></i>
+                            </span>
+                            <span>${handleText || "Instagram"}</span>
+                        </a>
+                    ` : ''}
+                </div>
+            `;
+
+            contactCreatorBox.innerHTML = `
+                <div class="h-full bg-cream-100 rounded-2xl border-2 border-gold-400/70 card-editorial p-7 sm:p-9 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                    <div class="w-full max-w-lg border border-gold-400/40 rounded-xl p-6 sm:p-7 bg-white/80 space-y-3.5">
+                        <p class="text-xs sm:text-sm uppercase tracking-[0.28em] font-bold text-charcoal">
+                            ${creator.brand}
+                        </p>
+                        <div class="w-16 h-[1px] bg-gold-500 mx-auto"></div>
+                        <p class="font-editorial italic text-2xl sm:text-3xl text-wine-700 font-medium leading-snug">
+                            “${creator.phrase}”
+                        </p>
+                        <p class="font-editorial text-xl sm:text-2xl text-charcoal font-semibold pt-1">
+                            <span class="italic font-normal text-charcoal/80">${creator.label}</span> ${creator.name}
+                        </p>
+                        ${(igHref || handleText) ? `
+                            <div class="pt-2">
+                                <a ${igHref ? `href="${igHref}" target="_blank" rel="noopener noreferrer"` : ''} class="social-cute-btn inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-cream-100 border border-gold-400/70 shadow-xs hover:border-wine-600 transition">
+                                    <span class="w-7 h-7 rounded-lg ig-badge-bg text-white flex items-center justify-center shadow-xs">
+                                        <i class="fa-brands fa-instagram text-sm social-cute-icon"></i>
+                                    </span>
+                                    <span class="text-xs sm:text-sm font-semibold text-charcoal tracking-wide">${handleText || creator.name}</span>
+                                </a>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
         }
 
         window.selectTierFocus = function(tier) {
@@ -1516,9 +1706,7 @@
             `).join('');
 
             const boxClass = (key) => {
-                if (tierFocus === key) {
-                    return 'bg-cream-100 border-2 border-gold-500 shadow-xs';
-                }
+                if (tierFocus === key) return 'bg-cream-100 border-2 border-gold-500 shadow-xs';
                 return 'bg-cream-50 border border-cream-200';
             };
 
@@ -1596,6 +1784,9 @@
                 } else if (target === 'sneaker') {
                     document.getElementById('cfg-sneaker-custom-img').value = compressed;
                     document.getElementById('sneaker-img-preview').src = compressed;
+                } else if (target === 'cat') {
+                    document.getElementById('cat-form-img').value = compressed;
+                    document.getElementById('cat-img-preview').src = compressed;
                 }
             } catch (err) {
                 alert("No se pudo procesar esa imagen. Intenta con otra foto.");
@@ -1612,6 +1803,9 @@
             } else if (target === 'sneaker') {
                 const val = document.getElementById('cfg-sneaker-custom-img').value.trim();
                 document.getElementById('sneaker-img-preview').src = val || fallbackSneakerPreview;
+            } else if (target === 'cat') {
+                const val = document.getElementById('cat-form-img').value.trim();
+                document.getElementById('cat-img-preview').src = val || fallbackCategoryImg;
             }
         };
 
@@ -1620,12 +1814,6 @@
             document.getElementById('sneaker-file-input').value = "";
             document.getElementById('sneaker-img-preview').src = fallbackSneakerPreview;
         };
-
-        function getAdvisorsList() {
-            return Array.isArray(settings.advisors) && settings.advisors.length > 0
-                ? settings.advisors
-                : defaultAdvisors;
-        }
 
         function applySettings() {
             document.getElementById('top-banner').textContent = settings.banner || defaultSettings.banner;
@@ -1685,10 +1873,10 @@
             document.getElementById('cfg-amount-disc-enabled').checked = settings.amountDiscountEnabled !== false;
             document.getElementById('cfg-amount-disc-min').value = Number(settings.amountDiscountMin ?? 300000);
             document.getElementById('cfg-amount-disc-pct').value = Number(settings.amountDiscountPct ?? 7);
+            document.getElementById('cfg-amount-disc-sneakers').checked = settings.amountDiscountIncludeSneakers !== false;
             document.getElementById('cfg-combo-pct').value = comboPct;
             document.getElementById('cfg-combo-min-items').value = comboMin;
             document.getElementById('cfg-combo-allow-mix').checked = settings.comboAllowMix !== false;
-            document.getElementById('cfg-stack-discounts').checked = Boolean(settings.stackDiscounts);
 
             document.getElementById('cfg-sneaker-banner-enabled').checked = sneakerEnabled;
             document.getElementById('cfg-sneaker-badge').value = settings.sneakerBadge || defaultSettings.sneakerBadge;
@@ -1696,15 +1884,27 @@
             document.getElementById('cfg-sneaker-subtitle').value = settings.sneakerSubtitle || defaultSettings.sneakerSubtitle;
             document.getElementById('cfg-sneaker-custom-img').value = settings.sneakerCustomImg || "";
 
+            // Llenar inputs de Tarjeta Personal
+            const creator = getCreatorProfile();
+            document.getElementById('cfg-creator-enabled').checked = creator.enabled !== false;
+            document.getElementById('cfg-creator-brand').value = creator.brand || defaultCreatorProfile.brand;
+            document.getElementById('cfg-creator-label').value = creator.label || defaultCreatorProfile.label;
+            document.getElementById('cfg-creator-phrase').value = creator.phrase || defaultCreatorProfile.phrase;
+            document.getElementById('cfg-creator-name').value = creator.name || defaultCreatorProfile.name;
+            document.getElementById('cfg-creator-handle').value = creator.handle || defaultCreatorProfile.handle;
+            document.getElementById('cfg-creator-ig-url').value = creator.igUrl || defaultCreatorProfile.igUrl;
+
             renderCircularCategories();
             renderCategoryPills();
             renderAdminCategorySelect();
             renderAdvisors();
+            renderSocialsAndCreator();
             renderCart();
             renderComboBuilder();
             if (currentUser) {
                 renderAdminAdvisors();
                 renderAdminCategories();
+                renderAdminSocials();
             }
         }
 
@@ -1737,11 +1937,10 @@
             row.innerHTML = cats.map(item => {
                 const anchor = item.anchor || "#vitrina";
                 const target = item.filterTarget || item.name;
-                const fallbackImg = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80";
                 return `
                     <a href="${anchor}" onclick="filterCategory('${target.replace(/'/g, "\\'")}')" class="flex flex-col items-center text-center w-24 sm:w-28 shrink-0 group">
                         <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-cream-300 group-hover:border-gold-500 p-0.5 bg-white transition">
-                            <img src="${item.img || fallbackImg}" alt="${item.name}" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition duration-300">
+                            <img src="${item.img || fallbackCategoryImg}" alt="${item.name}" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition duration-300">
                         </div>
                         <span class="mt-2 text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-charcoal/85 group-hover:text-wine-700 leading-tight">
                             ${item.name}
@@ -2112,12 +2311,21 @@
                 .map(item => `${item.prod.name}${item.size ? ` [Talla ${item.size}]` : ''}`)
                 .join(" + ");
 
+            const hasSneakersInCombo = resolved.some(item => productHasSizes(item.prod));
+            const nonSneakerComboShare = subtotal > 0
+                ? resolved
+                    .filter(item => !productHasSizes(item.prod))
+                    .reduce((sum, item) => sum + Number(item.prod.price || 0), 0) / subtotal
+                : 1;
+
             cart.push({
                 id: "combo-" + Date.now(),
                 name: `Combo ${comboPct}% OFF (${names})`,
                 price: total,
                 qty: 1,
                 isCombo: true,
+                hasSneakers: hasSneakersInCombo,
+                nonSneakerRatio: nonSneakerComboShare,
                 img: resolved[0].prod.img
             });
             saveCart();
@@ -2152,6 +2360,7 @@
                     selectedSize: chosenSize,
                     name: displayName,
                     isCombo: false,
+                    hasSneakers: productHasSizes(prod),
                     qty: 1
                 });
             }
@@ -2169,27 +2378,38 @@
             saveCart();
         };
 
+        // Descuento por monto mínimo: aplica a toda la página incluyendo combos, y respeta la casilla de Tenis
         function calculateCartTotals() {
             const subtotal = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
             const enabled = settings.amountDiscountEnabled !== false;
             const minAmount = Number(settings.amountDiscountMin ?? 300000);
             const pct = Number(settings.amountDiscountPct ?? 7);
-            const stack = Boolean(settings.stackDiscounts);
+            const includeSneakers = settings.amountDiscountIncludeSneakers !== false;
 
             if (!enabled || pct <= 0 || subtotal <= 0) {
-                return { subtotal, discount: 0, total: subtotal, pct, minAmount, enabled };
+                return { subtotal, discount: 0, total: subtotal, pct, minAmount, enabled, includeSneakers };
             }
 
-            const eligibleSubtotal = stack
+            const eligibleSubtotal = includeSneakers
                 ? subtotal
-                : cart.filter(i => !i.isCombo).reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
+                : cart.reduce((sum, item) => {
+                    const lineTotal = Number(item.price) * item.qty;
+                    if (item.isCombo) {
+                        const ratio = typeof item.nonSneakerRatio === "number"
+                            ? item.nonSneakerRatio
+                            : (item.hasSneakers ? 0 : 1);
+                        return sum + (lineTotal * ratio);
+                    }
+                    const isSneaker = Boolean(item.hasSneakers) || productHasSizes(item);
+                    return isSneaker ? sum : sum + lineTotal;
+                }, 0);
 
             if (subtotal >= minAmount && eligibleSubtotal > 0) {
                 const discount = Math.round(eligibleSubtotal * (pct / 100));
-                return { subtotal, discount, total: subtotal - discount, pct, minAmount, enabled };
+                return { subtotal, discount, total: subtotal - discount, pct, minAmount, enabled, includeSneakers };
             }
 
-            return { subtotal, discount: 0, total: subtotal, pct, minAmount, enabled };
+            return { subtotal, discount: 0, total: subtotal, pct, minAmount, enabled, includeSneakers };
         }
 
         function saveCart() {
@@ -2214,11 +2434,14 @@
 
             if (totals.enabled && totals.pct > 0) {
                 promoHint.classList.remove('hidden');
+                const scopeNote = totals.includeSneakers
+                    ? "en toda tu compra (incluye combos y tenis)"
+                    : "en joyas y combos (no incluye tenis)";
                 if (totals.subtotal >= totals.minAmount && totals.discount > 0) {
-                    promoHint.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i> ¡Aplicaste <strong>${totals.pct}% de descuento</strong> por compra superior a ${formatCOP(totals.minAmount)}!`;
+                    promoHint.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i> ¡Aplicaste <strong>${totals.pct}% de descuento</strong> ${scopeNote} por superar ${formatCOP(totals.minAmount)}!`;
                 } else {
                     const missing = Math.max(0, totals.minAmount - totals.subtotal);
-                    promoHint.innerHTML = `<i class="fa-solid fa-tag text-wine-700 mr-1"></i> Obtén <strong>${totals.pct}% OFF</strong> en compras desde ${formatCOP(totals.minAmount)}${missing > 0 && totals.subtotal > 0 ? ` (te faltan ${formatCOP(missing)})` : ''}.`;
+                    promoHint.innerHTML = `<i class="fa-solid fa-tag text-wine-700 mr-1"></i> Obtén <strong>${totals.pct}% OFF</strong> ${scopeNote} en compras desde ${formatCOP(totals.minAmount)}${missing > 0 && totals.subtotal > 0 ? ` (te faltan ${formatCOP(missing)})` : ''}.`;
                 }
             } else {
                 promoHint.classList.add('hidden');
@@ -2332,14 +2555,14 @@
         };
 
         window.switchAdminTab = function(tabName) {
-            ['products', 'categories', 'promos', 'advisors', 'store'].forEach(t => {
+            ['products', 'categories', 'promos', 'socials', 'advisors', 'store'].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
             });
             document.querySelectorAll('.atab-btn').forEach(btn => {
                 if (btn.dataset.atab === tabName) {
-                    btn.className = 'atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-white';
+                    btn.className = 'atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-charcoal text-white';
                 } else {
-                    btn.className = 'atab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal';
+                    btn.className = 'atab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-cream-300 text-charcoal';
                 }
             });
         };
@@ -2425,6 +2648,7 @@
                 renderAdminCategorySelect();
                 renderAdminProducts();
                 renderAdminCategories();
+                renderAdminSocials();
                 renderAdminAdvisors();
                 setProductStep(1);
             } else {
@@ -2490,17 +2714,19 @@
                 amountDiscountEnabled: document.getElementById('cfg-amount-disc-enabled').checked,
                 amountDiscountMin: Math.max(0, parseInt(document.getElementById('cfg-amount-disc-min').value, 10) || 0),
                 amountDiscountPct: Math.min(90, Math.max(0, parseFloat(document.getElementById('cfg-amount-disc-pct').value) || 0)),
+                amountDiscountIncludeSneakers: document.getElementById('cfg-amount-disc-sneakers').checked,
                 comboDiscountPct: Math.min(90, Math.max(0, parseFloat(document.getElementById('cfg-combo-pct').value) || 0)),
                 comboMinItems: Math.max(2, parseInt(document.getElementById('cfg-combo-min-items').value, 10) || 2),
                 comboAllowMix: document.getElementById('cfg-combo-allow-mix').checked,
-                stackDiscounts: document.getElementById('cfg-stack-discounts').checked,
                 sneakerBannerEnabled: document.getElementById('cfg-sneaker-banner-enabled').checked,
                 sneakerBadge: document.getElementById('cfg-sneaker-badge').value.trim() || defaultSettings.sneakerBadge,
                 sneakerTitle: document.getElementById('cfg-sneaker-title').value.trim() || defaultSettings.sneakerTitle,
                 sneakerSubtitle: document.getElementById('cfg-sneaker-subtitle').value.trim() || defaultSettings.sneakerSubtitle,
                 sneakerCustomImg: document.getElementById('cfg-sneaker-custom-img').value.trim(),
                 categories: getCategoriesList(),
-                advisors: getAdvisorsList()
+                advisors: getAdvisorsList(),
+                socials: getSocialsList(),
+                creatorProfile: getCreatorProfile()
             };
             try {
                 await setDoc(doc(db, 'settings', 'store'), updated);
@@ -2512,12 +2738,124 @@
             }
         };
 
-        // Categorías Editables
-        window.addCategoryItem = async function() {
+        // Tab 4: Redes Sociales y Tarjeta Personal (Edición directa sin crear/borrar)
+        function renderAdminSocials() {
+            const container = document.getElementById('admin-socials-list');
+            const socials = getSocialsList();
+
+            container.innerHTML = socials.map(s => {
+                const vis = renderSocialVisual(s.id);
+                const isWhatsApp = s.id === "whatsapp";
+                return `
+                    <div class="bg-cream-50 p-3.5 rounded-xl border border-cream-200 space-y-2.5 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl ${vis.badgeClass} flex items-center justify-center shrink-0">
+                                    ${vis.iconHtml}
+                                </span>
+                                <span class="font-bold text-charcoal">${s.label}</span>
+                                ${s.id === "threads" ? `<span class="px-2 py-0.5 rounded bg-charcoal text-white text-[10px]">Independiente</span>` : ''}
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-wine-700">
+                                <input type="checkbox" data-soc-enabled="${s.id}" ${s.enabled ? 'checked' : ''} class="rounded">
+                                <span>Mostrar</span>
+                            </label>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-semibold text-charcoal/70 mb-0.5">Nombre visible</label>
+                                <input type="text" data-soc-label="${s.id}" value="${s.label}" class="w-full px-3 py-1.5 bg-white border border-cream-300 rounded-lg">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-semibold text-charcoal/70 mb-0.5">
+                                    ${isWhatsApp ? 'Enlace (déjalo vacío para usar el WhatsApp principal automáticamente)' : 'Enlace (URL)'}
+                                </label>
+                                <input type="text" data-soc-url="${s.id}" value="${s.url || ''}" placeholder="https://..." class="w-full px-3 py-1.5 bg-white border border-cream-300 rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.saveSocialsAndCreator = async function() {
             if (!requireAuth()) return;
-            const name = document.getElementById('new-cat-name').value.trim();
-            const img = document.getElementById('new-cat-img').value.trim() || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80";
-            const hasSizes = document.getElementById('new-cat-sizes').checked;
+            const currentSocials = getSocialsList();
+            const updatedSocials = currentSocials.map(s => {
+                const enabledEl = document.querySelector(`[data-soc-enabled="${s.id}"]`);
+                const labelEl = document.querySelector(`[data-soc-label="${s.id}"]`);
+                const urlEl = document.querySelector(`[data-soc-url="${s.id}"]`);
+                return {
+                    ...s,
+                    enabled: enabledEl ? enabledEl.checked : s.enabled,
+                    label: labelEl && labelEl.value.trim() ? labelEl.value.trim() : s.label,
+                    url: urlEl ? urlEl.value.trim() : s.url
+                };
+            });
+
+            const updatedCreator = {
+                enabled: document.getElementById('cfg-creator-enabled').checked,
+                brand: document.getElementById('cfg-creator-brand').value.trim() || defaultCreatorProfile.brand,
+                label: document.getElementById('cfg-creator-label').value.trim() || defaultCreatorProfile.label,
+                phrase: document.getElementById('cfg-creator-phrase').value.trim() || defaultCreatorProfile.phrase,
+                name: document.getElementById('cfg-creator-name').value.trim() || defaultCreatorProfile.name,
+                handle: document.getElementById('cfg-creator-handle').value.trim(),
+                igUrl: document.getElementById('cfg-creator-ig-url').value.trim()
+            };
+
+            const nextSettings = {
+                ...settings,
+                socials: updatedSocials,
+                creatorProfile: updatedCreator
+            };
+
+            try {
+                await setDoc(doc(db, 'settings', 'store'), nextSettings);
+                settings = nextSettings;
+                applySettings();
+                alert("Redes sociales y tarjeta personal guardadas en la nube.");
+            } catch (err) {
+                alert("Error al guardar: " + err.message);
+            }
+        };
+
+        // Categorías Editables (Edición directa + subida desde galería/PC)
+        window.startEditCategory = function(catId) {
+            const current = getCategoriesList();
+            const target = current.find(c => c.id === catId);
+            if (!target) return;
+
+            editingCategoryId = catId;
+            document.getElementById('cat-form-title').textContent = `Editando Categoría: ${target.name}`;
+            document.getElementById('cancel-edit-cat-btn').classList.remove('hidden');
+            document.getElementById('save-cat-btn').textContent = "Guardar Cambios de Categoría";
+
+            document.getElementById('cat-form-name').value = target.name || "";
+            document.getElementById('cat-form-sizes').checked = Boolean(target.hasSizes);
+            document.getElementById('cat-form-img').value = target.img || "";
+            document.getElementById('cat-img-preview').src = target.img || fallbackCategoryImg;
+            document.getElementById('cat-file-input').value = "";
+            document.getElementById('admin-content-box').scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.cancelCategoryEdit = function() {
+            editingCategoryId = null;
+            document.getElementById('cat-form-title').textContent = "Agregar Nueva Categoría";
+            document.getElementById('cancel-edit-cat-btn').classList.add('hidden');
+            document.getElementById('save-cat-btn').textContent = "+ Agregar Categoría";
+
+            document.getElementById('cat-form-name').value = "";
+            document.getElementById('cat-form-sizes').checked = false;
+            document.getElementById('cat-form-img').value = "";
+            document.getElementById('cat-img-preview').src = fallbackCategoryImg;
+            document.getElementById('cat-file-input').value = "";
+        };
+
+        window.saveCategoryForm = async function() {
+            if (!requireAuth()) return;
+            const name = document.getElementById('cat-form-name').value.trim();
+            const img = document.getElementById('cat-form-img').value.trim() || fallbackCategoryImg;
+            const hasSizes = document.getElementById('cat-form-sizes').checked;
 
             if (!name) {
                 alert("Escribe el nombre de la categoría.");
@@ -2525,63 +2863,36 @@
             }
 
             const current = getCategoriesList();
-            const next = [...current, {
-                id: "cat-" + Date.now(),
-                name,
-                hasSizes,
-                anchor: "#vitrina",
-                filterTarget: name,
-                img
-            }];
+            let next;
+
+            if (editingCategoryId) {
+                next = current.map(c => {
+                    if (c.id !== editingCategoryId) return c;
+                    return {
+                        ...c,
+                        name,
+                        hasSizes,
+                        img,
+                        filterTarget: c.filterTarget === "Todos" ? "Todos" : name
+                    };
+                });
+            } else {
+                next = [...current, {
+                    id: "cat-" + Date.now(),
+                    name,
+                    hasSizes,
+                    anchor: "#vitrina",
+                    filterTarget: name,
+                    img
+                }];
+            }
 
             try {
                 await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
-                document.getElementById('new-cat-name').value = "";
-                document.getElementById('new-cat-img').value = "";
-                document.getElementById('new-cat-sizes').checked = false;
+                cancelCategoryEdit();
             } catch (err) {
-                alert("Error al crear categoría: " + err.message);
+                alert("Error al guardar categoría: " + err.message);
             }
-        };
-
-        window.renameCategoryItem = async function(catId) {
-            if (!requireAuth()) return;
-            const current = getCategoriesList();
-            const target = current.find(c => c.id === catId);
-            if (!target) return;
-            const newName = prompt("Nuevo nombre para esta categoría:", target.name);
-            if (!newName || !newName.trim()) return;
-            const cleanName = newName.trim();
-
-            const next = current.map(c => {
-                if (c.id !== catId) return c;
-                return {
-                    ...c,
-                    name: cleanName,
-                    filterTarget: c.filterTarget === "Todos" ? "Todos" : cleanName
-                };
-            });
-
-            await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
-        };
-
-        window.editCategoryImage = async function(catId) {
-            if (!requireAuth()) return;
-            const current = getCategoriesList();
-            const target = current.find(c => c.id === catId);
-            if (!target) return;
-            const newImg = prompt(`Nueva URL de imagen circular para "${target.name}":`, target.img);
-            if (!newImg || !newImg.trim()) return;
-
-            const next = current.map(c => c.id === catId ? { ...c, img: newImg.trim() } : c);
-            await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
-        };
-
-        window.toggleCategorySizesFlag = async function(catId) {
-            if (!requireAuth()) return;
-            const current = getCategoriesList();
-            const next = current.map(c => c.id === catId ? { ...c, hasSizes: !c.hasSizes } : c);
-            await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
         };
 
         window.deleteCategoryItem = async function(catId) {
@@ -2591,8 +2902,10 @@
                 alert("Deja al menos 1 categoría activa.");
                 return;
             }
+            if (!confirm("¿Eliminar esta categoría?")) return;
             const next = current.filter(c => c.id !== catId);
             await setDoc(doc(db, 'settings', 'store'), { ...settings, categories: next });
+            if (editingCategoryId === catId) cancelCategoryEdit();
         };
 
         function renderAdminCategories() {
@@ -2601,7 +2914,7 @@
             list.innerHTML = cats.map(c => `
                 <div class="flex flex-wrap justify-between items-center gap-2 bg-cream-50 px-3.5 py-2.5 rounded-lg border border-cream-200 text-xs">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${c.img}" alt="${c.name}" class="w-9 h-9 rounded-full object-cover border border-cream-300 shrink-0">
+                        <img src="${c.img || fallbackCategoryImg}" alt="${c.name}" class="w-9 h-9 rounded-full object-cover border border-cream-300 shrink-0">
                         <div class="truncate">
                             <span class="font-bold text-charcoal">${c.name}</span>
                             <span class="ml-2 px-2 py-0.5 rounded text-[10px] ${c.hasSizes ? 'bg-wine-600 text-white' : 'bg-cream-200 text-charcoal/70'}">
@@ -2610,17 +2923,42 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        <button onclick="renameCategoryItem('${c.id}')" class="text-gold-700 hover:underline font-semibold">Renombrar</button>
-                        <button onclick="editCategoryImage('${c.id}')" class="text-charcoal/75 hover:underline font-semibold">Foto</button>
-                        <button onclick="toggleCategorySizesFlag('${c.id}')" class="text-charcoal/75 hover:underline font-semibold">Tallas Sí/No</button>
+                        <button onclick="startEditCategory('${c.id}')" class="text-gold-700 hover:underline font-semibold">Editar nombre y foto</button>
                         <button onclick="deleteCategoryItem('${c.id}')" class="text-wine-700 hover:underline font-semibold">Eliminar</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Asesores WhatsApp
-        window.addAdvisor = async function() {
+        // Asesores WhatsApp (Edición directa en el formulario sin tener que crear uno nuevo)
+        window.startEditAdvisor = function(advId) {
+            const currentList = getAdvisorsList();
+            const target = currentList.find(a => a.id === advId);
+            if (!target) return;
+
+            editingAdvisorId = advId;
+            document.getElementById('adv-form-title').textContent = `Editando Asesor: ${target.name}`;
+            document.getElementById('cancel-edit-adv-btn').classList.remove('hidden');
+            document.getElementById('save-adv-btn').textContent = "Guardar Cambios del Asesor";
+
+            document.getElementById('adv-name').value = target.name || "";
+            document.getElementById('adv-role').value = target.role || "";
+            document.getElementById('adv-phone').value = target.phone || "";
+            document.getElementById('admin-content-box').scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.cancelAdvisorEdit = function() {
+            editingAdvisorId = null;
+            document.getElementById('adv-form-title').textContent = "Agregar Asesor de WhatsApp";
+            document.getElementById('cancel-edit-adv-btn').classList.add('hidden');
+            document.getElementById('save-adv-btn').textContent = "+ Agregar Asesor";
+
+            document.getElementById('adv-name').value = "";
+            document.getElementById('adv-role').value = "";
+            document.getElementById('adv-phone').value = "";
+        };
+
+        window.saveAdvisorForm = async function() {
             if (!requireAuth()) return;
             const name = document.getElementById('adv-name').value.trim();
             const role = document.getElementById('adv-role').value.trim() || "Asesoría personalizada W Reals";
@@ -2631,28 +2969,23 @@
                 return;
             }
 
-            const nextAdvisors = [...getAdvisorsList(), { id: "adv-" + Date.now(), name, role, phone }];
+            const currentList = getAdvisorsList();
+            let nextAdvisors;
+
+            if (editingAdvisorId) {
+                nextAdvisors = currentList.map(a =>
+                    a.id === editingAdvisorId ? { ...a, name, role, phone } : a
+                );
+            } else {
+                nextAdvisors = [...currentList, { id: "adv-" + Date.now(), name, role, phone }];
+            }
+
             try {
                 await setDoc(doc(db, 'settings', 'store'), { ...settings, advisors: nextAdvisors });
-                document.getElementById('adv-name').value = "";
-                document.getElementById('adv-role').value = "";
-                document.getElementById('adv-phone').value = "";
+                cancelAdvisorEdit();
             } catch (err) {
-                alert("Error al agregar asesor: " + err.message);
+                alert("Error al guardar asesor: " + err.message);
             }
-        };
-
-        window.editAdvisorPhone = async function(advId) {
-            if (!requireAuth()) return;
-            const currentList = getAdvisorsList();
-            const target = currentList.find(a => a.id === advId);
-            if (!target) return;
-            const newPhone = prompt(`Nuevo WhatsApp para ${target.name} (con 57):`, target.phone);
-            if (!newPhone) return;
-            const clean = newPhone.replace(/\D/g, '');
-            if (!clean) return;
-            const nextList = currentList.map(a => a.id === advId ? { ...a, phone: clean } : a);
-            await setDoc(doc(db, 'settings', 'store'), { ...settings, advisors: nextList });
         };
 
         window.deleteAdvisor = async function(advId) {
@@ -2662,8 +2995,10 @@
                 alert("Deja al menos 1 asesor activo.");
                 return;
             }
+            if (!confirm("¿Eliminar este asesor?")) return;
             const nextList = currentList.filter(a => a.id !== advId);
             await setDoc(doc(db, 'settings', 'store'), { ...settings, advisors: nextList });
+            if (editingAdvisorId === advId) cancelAdvisorEdit();
         };
 
         function renderAdminAdvisors() {
@@ -2676,14 +3011,14 @@
                         <span class="text-charcoal/65 ml-2">• +${a.phone} (${a.role})</span>
                     </div>
                     <div class="flex items-center gap-3">
-                        <button onclick="editAdvisorPhone('${a.id}')" class="text-gold-700 hover:underline font-semibold">Cambiar número</button>
+                        <button onclick="startEditAdvisor('${a.id}')" class="text-gold-700 hover:underline font-semibold">Editar</button>
                         <button onclick="deleteAdvisor('${a.id}')" class="text-wine-700 hover:underline font-semibold">Eliminar</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Productos (Paso a paso + Duplicar + Estado + Nota)
+        // Productos (Paso a paso + Edición directa + Duplicar + Estado + Nota)
         window.startEditProduct = function(id) {
             const prod = products.find(p => String(p.id) === String(id));
             if (!prod) return;
@@ -3026,9 +3361,18 @@
             }
         };
 
+        // Escucha en vivo de Firestore respetando todo lo ya guardado previamente
         onSnapshot(doc(db, 'settings', 'store'), (snap) => {
             if (snap.exists()) {
-                settings = { ...defaultSettings, ...snap.data() };
+                const cloud = snap.data();
+                settings = {
+                    ...defaultSettings,
+                    ...cloud,
+                    creatorProfile: {
+                        ...defaultCreatorProfile,
+                        ...(cloud.creatorProfile && typeof cloud.creatorProfile === 'object' ? cloud.creatorProfile : {})
+                    }
+                };
             } else {
                 settings = { ...defaultSettings };
             }
