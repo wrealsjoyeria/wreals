@@ -3161,7 +3161,7 @@
             document.getElementById('cfg-hero-img').value = storeSettings.heroImg || '';
             document.getElementById('hero-img-preview').src = storeSettings.heroImg || fallbackCategoryImg;
         }
-
+    
         window.setProductStep = function(step) {
             [1, 2, 3].forEach(s => {
                 document.getElementById(`prod-step-${s}`).classList.toggle('hidden', s !== step);
@@ -3270,7 +3270,32 @@
                 </div>
             `).join('');
         }
+document.addEventListener('paste', async (event) => {
+    const prodStep2 = document.getElementById('prod-step-2');
+    const adminModal = document.getElementById('admin-modal');
+    if (!prodStep2 || prodStep2.classList.contains('hidden')) return;
+    if (!adminModal || adminModal.classList.contains('hidden')) return;
 
+    const items = Array.from(event.clipboardData?.items || []);
+    const imageItems = items.filter(item => item.type && item.type.startsWith('image/'));
+    if (imageItems.length === 0) return;
+
+    event.preventDefault();
+    showToast(`Pegando ${imageItems.length} imagen(es)...`);
+
+    for (const item of imageItems) {
+        const file = item.getAsFile();
+        if (!file) continue;
+        try {
+            const dataUrl = await compressImageFile(file, 950, 0.78);
+            productFormGallery.push(dataUrl);
+        } catch (err) {
+            console.error(err);
+        }
+    }
+    renderProductGalleryManager();
+    showToast('Imagen pegada en la galería del producto');
+});
         window.saveProductForm = async function() {
             const name = document.getElementById('prod-name').value.trim();
             const category = document.getElementById('prod-cat').value;
