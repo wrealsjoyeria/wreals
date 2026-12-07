@@ -1059,11 +1059,11 @@
             <div class="p-5 sm:p-6 bg-white border-t border-cream-200 space-y-3">
                 <div>
                     <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Tu Nombre</label>
-                    <input type="text" id="customer-name" placeholder="Ej. Camila Rodríguez" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
+                    <input type="text" id="customer-name" placeholder="Ej. Camila Rodríguez" class="w-full px-3.5 py-2.5 text-base border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
                 </div>
                 <div>
                     <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Ciudad / País / Dirección de Entrega</label>
-                    <input type="text" id="customer-city" placeholder="Ej. Bogotá o envío internacional" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
+                    <input type="text" id="customer-city" placeholder="Ej. Bogotá o envío internacional" class="w-full px-3.5 py-2.5 text-base border border-cream-300 rounded-lg focus:outline-none focus:border-gold-500">
                 </div>
                 <div class="pt-2 border-t border-cream-200 space-y-1.5 text-xs sm:text-sm">
                     <div class="flex justify-between text-charcoal/70">
@@ -2993,22 +2993,35 @@
             `).join('');
         }
 
+     function openWhatsAppUrl(url) {
+            window.location.href = url;
+        }
+
+        function inquireCurrentProductWhatsApp() {
+            const prod = products.find(p => p.id === currentProductId);
+            if (!prod) return;
+            const sizeText = currentPdpSize ? ` (Talla ${currentPdpSize})` : '';
+            const msg = `Hola *W Reals Joyería*, me interesa este producto:\n• *${prod.name}*${sizeText}\n• Precio: ${formatCOP(prod.price)}\n• Cantidad: ${currentPdpQty}`;
+            const cleanPhone = String(settings.whatsapp || '').replace(/\D/g, '');
+            openWhatsAppUrl(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`);
+        }
+
         function openAdvisorChat(phone, name) {
             const clean = String(phone || settings.whatsapp || '').replace(/\D/g, '');
             const msg = encodeURIComponent(`Hola ${name}, vengo desde W Reals Joyería y me gustaría recibir asesoría.`);
-            window.open(`https://wa.me/${clean}?text=${msg}`, '_blank', 'noopener,noreferrer');
+            openWhatsAppUrl(`https://wa.me/${clean}?text=${msg}`);
         }
 
         function openDirectWhatsApp() {
             const clean = String(settings.whatsapp || '').replace(/\D/g, '');
             const msg = encodeURIComponent('Hola W Reals Joyería, quisiera información sobre su catálogo.');
-            window.open(`https://wa.me/${clean}?text=${msg}`, '_blank', 'noopener,noreferrer');
+            openWhatsAppUrl(`https://wa.me/${clean}?text=${msg}`);
         }
 
         function contactWholesale() {
             const clean = String(settings.whatsapp || '').replace(/\D/g, '');
             const msg = encodeURIComponent('Hola W Reals Joyería, me interesa cotizar compras al por mayor.');
-            window.open(`https://wa.me/${clean}?text=${msg}`, '_blank', 'noopener,noreferrer');
+            openWhatsAppUrl(`https://wa.me/${clean}?text=${msg}`);
         }
 
         function renderSocialsAndCreator() {
@@ -3232,7 +3245,7 @@
             lines.push(`*Total a pagar:* ${formatCOP(total)}`);
 
             const cleanPhone = String(settings.whatsapp || '').replace(/\D/g, '');
-            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+            openWhatsAppUrl(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`);
         }
 
         /* Menú Móvil */
@@ -4123,7 +4136,7 @@
             stepTopTicker, scrollCategories, toggleLikeProduct, toggleLikeCurrentProduct,
             toggleFavoritesDrawer, removeFavoriteItem, moveFavoriteToCart, moveAllFavoritesToCart,
             quickAddCardProduct, openProductDetail, setGalleryIndex, stepProductGallery,
-            selectPdpSize, changePdpQty, addCurrentProductToCart, shareCurrentProduct,
+            selectPdpSize, changePdpQty, addCurrentProductToCart, inquireCurrentProductWhatsApp, shareCurrentProduct,
             openLightbox, closeLightbox, setQuickFilter, setCategorySort,
             handleCategoryInnerSearch, clearCategoryInnerSearch, changeCatalogPage,
             setComboFilter, toggleComboItem, addComboToCart, selectTierFocus,
