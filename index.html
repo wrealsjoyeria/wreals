@@ -3632,7 +3632,7 @@
             renderAll();
             if (!isAdminAuthenticated || !auth.currentUser) return;
             try {
-                await setDoc(doc(db, 'settings', 'main'), settings, { merge: true });
+                await setDoc(doc(db, 'settings', 'store'), settings, { merge: true });
             } catch (err) {
                 showToast('Error al sincronizar ajustes: ' + (err.code || err.message));
             }
@@ -4095,7 +4095,7 @@
 
         /* Suscripción en Tiempo Real a Firestore */
         function initRealtimeListeners() {
-            onSnapshot(doc(db, 'settings', 'main'), (snap) => {
+            onSnapshot(doc(db, 'settings', 'store'), (snap) => {
                 if (snap.exists()) {
                     settings = { ...DEFAULT_SETTINGS, ...snap.data() };
                 }
