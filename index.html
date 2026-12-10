@@ -3635,15 +3635,22 @@
             }
         }
 
-        /* Ajustes Generales en Firestore (settings/main) */
+       /* Ajustes Generales en Firestore (settings/store) + Caché Instantánea */
         async function persistSettings(nextSettings) {
             settings = { ...DEFAULT_SETTINGS, ...nextSettings };
+            try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
             renderAll();
-            if (!isAdminAuthenticated || !auth.currentUser) return;
+            if (!isAdminAuthenticated) {
+                showToast('Inicia sesión como administrador para guardar en Firebase');
+                return;
+            }
             try {
+                if (!auth.currentUser && typeof signInAnonymously === 'function') {
+                    await signInAnonymously(auth);
+                }
                 await setDoc(doc(db, 'settings', 'store'), settings, { merge: true });
             } catch (err) {
-                showToast('Error al sincronizar ajustes: ' + (err.code || err.message));
+                showToast('Error al guardar en Firebase: ' + (err.code || err.message));
             }
         }
 
@@ -3882,17 +3889,23 @@
             renderAdminAdvisorsList();
         }
 
-        /* Redes y Creado Por */
-        function saveSocialsAndCreator() {
+    /* Redes y Creado Por */
+        async function saveSocialsAndCreator() {
             const nextSocials = (settings.socials || DEFAULT_SOCIALS).map(s => {
-                const en = document.getElementById(`soc-en-${s.id}`)?.checked ?? s.enabled;
-                const nm = document.getElementById(`soc-name-${s.id}`)?.value.trim() || s.name;
-                const hd = document.getElementById(`soc-handle-${s.id}`)?.value.trim() || s.handle;
-                const ur = document.getElementById(`soc-url-${s.id}`)?.value.trim() || s.url;
-                return { ...s, enabled: Boolean(en), name: nm, handle: hd, url: ur };
+                const enEl = document.getElementById(`soc-en-${s.id}`);
+                const nmEl = document.getElementById(`soc-name-${s.id}`);
+                const hdEl = document.getElementById(`soc-handle-${s.id}`);
+                const urEl = document.getElementById(`soc-url-${s.id}`);
+                return {
+                    ...s,
+                    enabled: enEl ? Boolean(enEl.checked) : Boolean(s.enabled),
+                    name: nmEl ? nmEl.value.trim() : (s.name || ''),
+                    handle: hdEl ? hdEl.value.trim() : (s.handle || ''),
+                    url: urEl ? urEl.value.trim() : (s.url || '')
+                };
             });
 
-            persistSettings({
+            await persistSettings({
                 ...settings,
                 socials: nextSocials,
                 creatorEnabled: Boolean(document.getElementById('cfg-creator-enabled')?.checked),
@@ -3903,7 +3916,7 @@
                 creatorHandle: document.getElementById('cfg-creator-handle')?.value.trim() || '',
                 creatorIgUrl: document.getElementById('cfg-creator-ig-url')?.value.trim() || ''
             });
-            showToast('Redes y tarjeta personal guardadas');
+            showToast('Redes y tarjeta personal guardadas en Firebase');
         }
 
         /* Guardar Secciones y Tienda */
