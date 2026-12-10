@@ -88,18 +88,26 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Blindaje de galería en celular: nunca flota ni invade otras secciones */
-        #view-product, #pdp-gallery-stage {
-            position: relative;
-            contain: layout paint;
-        }
-        #pdp-gallery-stage {
-            touch-action: pan-y;
-        }
-        #pdp-main-img {
-            position: relative !important;
-            transform: none !important;
-        }
+        /* Blindaje de galería en PC y celular: nunca flota ni invade otras secciones */
+#view-product {
+    position: relative;
+    overflow-x: hidden;
+}
+#pdp-gallery-stage {
+    position: relative !important;
+    overflow: hidden !important;
+    touch-action: pan-y;
+}
+#pdp-main-img {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    transform: none !important;
+    z-index: 1 !important;
+}
         .gold-orb-solid {
             background: radial-gradient(circle at 32% 28%, #F6E28A 0%, #D4AF37 48%, #8F6514 100%);
             box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.45), 0 6px 14px rgba(125,91,18,0.22);
@@ -2767,38 +2775,7 @@
             }
         }
 
-        function openLightbox() {
-            const prod = products.find(p => p.id === currentProductId);
-            if (!prod) return;
-            document.getElementById('image-lightbox').classList.remove('hidden');
-            syncLightbox();
-        }
-
-        function syncLightbox() {
-            const box = document.getElementById('image-lightbox');
-            if (!box || box.classList.contains('hidden')) return;
-            const prod = products.find(p => p.id === currentProductId);
-            if (!prod) return;
-            const imgs = getProductImages(prod);
-            document.getElementById('lightbox-img').src = imgs[currentGalleryIndex] || imgs[0];
-            document.getElementById('lightbox-counter').textContent = `${currentGalleryIndex + 1} DE ${imgs.length}`;
-            document.getElementById('lightbox-caption').textContent = prod.name;
-            document.getElementById('lightbox-prev')?.classList.toggle('hidden', imgs.length <= 1);
-            document.getElementById('lightbox-next')?.classList.toggle('hidden', imgs.length <= 1);
-        }
-
-        function closeLightbox() {
-            document.getElementById('image-lightbox')?.classList.add('hidden');
-        }
-
-        /* Búsqueda Global */
-        function toggleSearchBar() {
-            const box = document.getElementById('search-bar-box');
-            if (!box) return;
-            box.classList.toggle('hidden');
-            if (!box.classList.contains('hidden')) document.getElementById('search-input')?.focus();
-        }
-
+    0
         function handleGlobalSearch(val, openCat = false) {
             const q = String(val || '').trim().toLowerCase();
             if (!q) return;
@@ -4106,15 +4083,49 @@
             }
         }
 
-        /* Suscripción en Tiempo Real a Firestore */
+/* Todo en uno: Caché Instantánea + Optimización de Fotos + Firestore en Tiempo Real */
+        const CACHE_PRODUCTS_KEY = 'wreals_cache_products_v1';
+        const CACHE_SETTINGS_KEY = 'wreals_cache_settings_v1';
+
+        function optimizeCatalogImages() {
+            document.querySelectorAll('img').forEach((img) => {
+                if (img.id === 'pdp-main-img' || img.id === 'lightbox-img') return;
+                if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+                if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+            });
+        }
+
+        function hydrateFromLocalCache() {
+            try {
+                const cachedSettings = localStorage.getItem(CACHE_SETTINGS_KEY);
+                if (cachedSettings) {
+                    settings = { ...DEFAULT_SETTINGS, ...JSON.parse(cachedSettings) };
+                }
+                const cachedProducts = localStorage.getItem(CACHE_PRODUCTS_KEY);
+                if (cachedProducts) {
+                    const parsed = JSON.parse(cachedProducts);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        products = parsed;
+                    }
+                }
+            } catch (e) {}
+            renderAll();
+            optimizeCatalogImages();
+        }
+
         function initRealtimeListeners() {
+            hydrateFromLocalCache();
+
             onSnapshot(doc(db, 'settings', 'store'), (snap) => {
                 if (snap.exists()) {
                     settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+                    try { localStorage.setItem(CACHE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
                 }
                 renderAll();
+                optimizeCatalogImages();
             }, () => {
                 renderAll();
+                optimizeCatalogImages();
             });
 
             onSnapshot(collection(db, 'products'), (snapshot) => {
@@ -4122,10 +4133,13 @@
                     const loaded = [];
                     snapshot.forEach(d => loaded.push({ id: d.id, ...d.data() }));
                     products = loaded;
+                    try { localStorage.setItem(CACHE_PRODUCTS_KEY, JSON.stringify(products)); } catch (e) {}
                 }
                 renderAll();
+                optimizeCatalogImages();
             }, () => {
                 renderAll();
+                optimizeCatalogImages();
             });
         }
 
