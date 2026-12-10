@@ -3034,7 +3034,8 @@
             const enabledSocials = (settings.socials || DEFAULT_SOCIALS).filter(s => s.enabled !== false);
 
            const detectNetwork = (s) => {
-                const raw = `${s.badgeType || ''} ${s.id || ''} ${s.name || ''} ${s.url || ''}`.toLowerCase();
+                const item = (s && typeof s === 'object') ? s : { badgeType: String(s || '') };
+                const raw = `${item.badgeType || ''} ${item.id || ''} ${item.name || ''} ${item.url || ''}`.toLowerCase();
                 if (raw.includes('instagram') || raw.includes('ig')) return 'ig';
                 if (raw.includes('tiktok')) return 'tiktok';
                 if (raw.includes('threads')) return 'threads';
