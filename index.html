@@ -4156,6 +4156,7 @@
             onSnapshot(doc(db, 'settings', 'store'), (snap) => {
                 if (snap.exists()) {
                     settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+                    try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
                 }
                 renderAll();
             }, () => {
