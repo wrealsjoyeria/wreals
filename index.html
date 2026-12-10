@@ -3676,14 +3676,11 @@
             settings = { ...DEFAULT_SETTINGS, ...nextSettings };
             try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
             renderAll();
-            if (!isAdminAuthenticated) {
-                showToast('Inicia sesión como administrador para guardar en Firebase');
+            if (!isAdminAuthenticated || !auth.currentUser) {
+                showToast('Inicia sesión en el panel admin para sincronizar en Firebase');
                 return;
             }
             try {
-                if (!auth.currentUser && typeof signInAnonymously === 'function') {
-                    await signInAnonymously(auth);
-                }
                 await setDoc(doc(db, 'settings', 'store'), settings, { merge: true });
             } catch (err) {
                 showToast('Error al guardar en Firebase: ' + (err.code || err.message));
@@ -4159,7 +4156,8 @@
                     try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
                 }
                 renderAll();
-            }, () => {
+            }, (err) => {
+                console.warn('Firestore settings:', err);
                 renderAll();
             });
 
@@ -4168,9 +4166,11 @@
                     const loaded = [];
                     snapshot.forEach(d => loaded.push({ id: d.id, ...d.data() }));
                     products = loaded;
+                    try { localStorage.setItem('wreals_products_cache', JSON.stringify(products)); } catch (e) {}
                 }
                 renderAll();
-            }, () => {
+            }, (err) => {
+                console.warn('Firestore products:', err);
                 renderAll();
             });
         }
@@ -4183,7 +4183,9 @@
             toggleFavoritesDrawer, removeFavoriteItem, moveFavoriteToCart, moveAllFavoritesToCart,
             quickAddCardProduct, openProductDetail, setGalleryIndex, stepProductGallery,
             selectPdpSize, changePdpQty, addCurrentProductToCart, inquireCurrentProductWhatsApp, shareCurrentProduct,
-            openLightbox, closeLightbox, setQuickFilter, setCategorySort,
+            openLightbox: typeof openLightbox === 'function' ? openLightbox : () => {},
+            closeLightbox: typeof closeLightbox === 'function' ? closeLightbox : () => {},
+            setQuickFilter, setCategorySort,
             handleCategoryInnerSearch, clearCategoryInnerSearch, changeCatalogPage,
             setComboFilter, toggleComboItem, addComboToCart, selectTierFocus,
             openAdvisorChat, openDirectWhatsApp, contactWholesale, toggleCart,
@@ -4199,7 +4201,6 @@
             startEditAdvisor, cancelAdvisorEdit, deleteAdvisorById, saveSocialsAndCreator,
             saveStoreSettings, exportFlatFileJSON, exportFlatFileCSV, importFlatFile
         });
-
         loadLocalState();
         setupGalleryTouchSwipe();
         pushNavState({ view: 'home', sectionId: null });
