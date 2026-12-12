@@ -165,6 +165,14 @@
     </style>
 </head>
 <body class="antialiased selection:bg-gold-500 selection:text-white">
+<!-- Pantalla de carga inicial W REALS -->
+<div id="wreals-loader" style="position:fixed;inset:0;z-index:9999;background:#FAF6F0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.35s ease;">
+  <div style="width:52px;height:52px;border:3px solid #E6D8C3;border-top-color:#C59B27;border-radius:50%;animation:wrealsSpin 0.8s linear infinite;"></div>
+  <p style="margin-top:16px;font-family:serif;letter-spacing:0.18em;color:#8C6D1F;font-size:14px;font-weight:600;">W REALS JOYERÍA</p>
+</div>
+<style>
+  @keyframes wrealsSpin { to { transform: rotate(360deg); } }
+</style>
 
     <!-- Encabezado Principal -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-200 max-w-full">
@@ -3454,6 +3462,21 @@
             boxes.forEach(b => { b.checked = !allChecked; });
         }
 
+        function hideWrealsLoader() {
+            const loader = document.getElementById('wreals-loader');
+            if (!loader || loader.dataset.hiding) return;
+            loader.dataset.hiding = '1';
+            loader.style.opacity = '0';
+            setTimeout(() => loader.remove(), 350);
+        }
+
+        // Si ya hay caché local en el navegador, mostrar de inmediato sin esperar
+        if (localStorage.getItem('wreals_settings_cache') || localStorage.getItem('wreals_products_cache')) {
+            setTimeout(hideWrealsLoader, 120);
+        }
+        // Respaldo de seguridad si el internet está lento
+        setTimeout(hideWrealsLoader, 5000);
+
         function compressImageFile(file, maxW = 900, quality = 0.72) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -4247,7 +4270,7 @@
             }
         }
 
-        /* Suscripción en Tiempo Real a Firestore */
+       /* Suscripción en Tiempo Real a Firestore */
         function initRealtimeListeners() {
             onSnapshot(doc(db, 'settings', 'store'), (snap) => {
                 if (snap.exists()) {
@@ -4255,9 +4278,11 @@
                     try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
                 }
                 renderAll();
+                hideWrealsLoader();
             }, (err) => {
                 console.warn('Firestore settings:', err);
                 renderAll();
+                hideWrealsLoader();
             });
 
             onSnapshot(collection(db, 'products'), (snapshot) => {
