@@ -2308,8 +2308,8 @@
 
             row.innerHTML = items.map(item => `
                 <button type="button" onclick="openCategoryView('${escapeHtml(item.name)}')" class="group flex flex-col items-center gap-2 shrink-0 w-20 sm:w-24 text-center">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 border border-gold-400/70 group-hover:border-wine-600 transition bg-white overflow-hidden shadow-xs">
-                        <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" class="w-full h-full rounded-full object-cover group-hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 border border-gold-400/70 group-hover:border-wine-600 transition bg-cream-100 overflow-hidden shadow-xs">
+                        <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" fetchpriority="high" decoding="async" class="w-full h-full rounded-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
                     <span class="text-[11px] sm:text-xs font-semibold text-charcoal group-hover:text-wine-700 leading-tight line-clamp-2">${escapeHtml(item.name)}</span>
                 </button>
@@ -3741,8 +3741,8 @@
         function handleImageUpload(event, target) {
             const file = event.target.files?.[0];
             if (!file) return;
-            const targetW = target === 'cat' ? 240 : 900;
-            const targetQ = target === 'cat' ? 0.72 : 0.75;
+            const targetW = target === 'cat' ? 200 : 850;
+            const targetQ = target === 'cat' ? 0.68 : 0.72;
             compressImageFile(file, targetW, targetQ).then(dataUrl => {
                 if (target === 'banner') {
                     document.getElementById('bn-img-url').value = dataUrl;
