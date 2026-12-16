@@ -2304,7 +2304,21 @@
                     img: activeCats[0]?.img || 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80'
                 });
             }
-            activeCats.forEach(c => items.push({ name: c.name, img: c.img }));
+            const FIXED_CAT_IMGS = {
+                'cadenas': 'img/cat-cadenas.jpg',
+                'pulseras': 'img/cat-pulseras.jpg',
+                'anillos': 'img/cat-anillos.jpg',
+                'aretes': 'img/cat-aretes.jpg',
+                'tenis': 'img/cat-tenis.jpg'
+            };
+
+            activeCats.forEach(c => {
+                const key = String(c.name || '').trim().toLowerCase();
+                items.push({
+                    name: c.name,
+                    img: FIXED_CAT_IMGS[key] || c.img
+                });
+            });
 
             row.innerHTML = items.map(item => `
                 <button type="button" onclick="openCategoryView('${escapeHtml(item.name)}')" class="group flex flex-col items-center gap-2 shrink-0 w-20 sm:w-24 text-center">
