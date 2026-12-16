@@ -1773,14 +1773,13 @@
         const SNEAKER_SIZES = ['35', '36', '37', '38', '39', '40', '41', '42', '43'];
 
         let products = (() => {
-  try {
-    const cached = localStorage.getItem('wreals_products_cache');
-    const parsed = cached ? JSON.parse(cached) : null;
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_PRODUCTS];
-  } catch {
-    return [...DEFAULT_PRODUCTS];
-  }
-})();
+    try {
+      const cached = localStorage.getItem('wreals_products_cache');
+      const parsed = cached ? JSON.parse(cached) : null;
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch (_) {}
+    return typeof DEFAULT_PRODUCTS !== 'undefined' && Array.isArray(DEFAULT_PRODUCTS) ? [...DEFAULT_PRODUCTS] : [];
+  })();
         let settings = (() => {
             const base = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
             try {
@@ -1859,8 +1858,9 @@
         }
 
         function isSneakerCategory(catName) {
-            const found = (settings.categories || []).find(c => c.name.toLowerCase() === String(catName || '').toLowerCase());
-            return Boolean((found && found.hasSizes) || String(catName || '').toLowerCase() === 'tenis');
+            const clean = String(catName || '').trim().toLowerCase();
+            const found = (settings.categories || []).find(c => String(c.name || '').trim().toLowerCase() === clean);
+            return Boolean((found && found.hasSizes) || clean === 'tenis' || clean === 'zapatillas');
         }
 
         function getProductImages(prod) {
@@ -1885,11 +1885,12 @@
                 const rawCust = localStorage.getItem(STORAGE_KEYS.customer);
                 if (rawCust) {
                     const cust = JSON.parse(rawCust);
-                    if (cust?.name) document.getElementById('customer-name').value = cust.name;
-                    if (cust?.city) document.getElementById('customer-city').value = cust.city;
+                    const nameEl = document.getElementById('customer-name');
+                    const cityEl = document.getElementById('customer-city');
+                    if (cust?.name && nameEl) nameEl.value = cust.name;
+                    if (cust?.city && cityEl) cityEl.value = cust.city;
                 }
             } catch (_) {}
-
             ['customer-name', 'customer-city'].forEach(id => {
                 document.getElementById(id)?.addEventListener('input', () => {
                     try {
