@@ -2304,13 +2304,19 @@
                     img: activeCats[0]?.img || 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80'
                 });
             }
+            const FIXED_CAT_IMGS = {
+                'cadenas': 'img/cat-cadenas.jpg',
+                'pulseras': 'img/cat-pulseras.jpg',
+                'anillos': 'img/cat-anillos.jpg',
+                'aretes': 'img/cat-aretes.jpg',
+                'tenis': 'img/cat-tenis.jpg'
+            };
+
             activeCats.forEach(c => {
-                const chosenImg = c.img && !String(c.img).includes('images.unsplash.com')
-                    ? c.img
-                    : (DEFAULT_CATEGORIES.find(d => d.name.toLowerCase() === String(c.name || '').toLowerCase())?.img || c.img);
+                const key = String(c.name || '').trim().toLowerCase();
                 items.push({
                     name: c.name,
-                    img: chosenImg
+                    img: FIXED_CAT_IMGS[key] || c.img
                 });
             });
 
@@ -2339,16 +2345,10 @@
         }
 
         function getVisibleProducts() {
-            const activeCats = getActiveCategories();
-            const activeNames = new Set(activeCats.map(c => String(c.name || '').trim().toLowerCase()));
-            const hasCustomCatsFromDb = activeCats.length > 0;
+            const activeNames = new Set(getActiveCategories().map(c => c.name.toLowerCase()));
             const filtered = products.filter(p => {
-                if (!p || p.status === 'paused') return false;
-                const pCat = String(p.category || '').trim().toLowerCase();
-                if (pCat && hasCustomCatsFromDb && activeNames.size > 0 && !activeNames.has(pCat)) {
-                    const existsInAllCats = (settings.categories || []).some(c => String(c.name || '').trim().toLowerCase() === pCat);
-                    if (existsInAllCats) return false;
-                }
+                if (p.status === 'paused') return false;
+                if (p.category && activeNames.size > 0 && !activeNames.has(String(p.category).toLowerCase())) return false;
                 return true;
             });
             return sortProductsByManualOrder(filtered);
@@ -2373,7 +2373,7 @@
             return `
                 <article onclick="openProductDetail('${escapeHtml(p.id)}')" class="group bg-white rounded-2xl border border-cream-200 hover:border-gold-400 transition overflow-hidden flex flex-col justify-between cursor-pointer card-editorial min-w-0">
                     <div class="relative aspect-square bg-cream-100 overflow-hidden">
-                       <img src="${escapeHtml(mainImg)}" alt="${escapeHtml(p.name)}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <img src="${escapeHtml(mainImg)}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         ${badgeText ? `<span class="absolute top-2.5 left-2.5 ${isSoldOut ? 'bg-charcoal/85' : 'bg-wine-600'} text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">${escapeHtml(badgeText)}</span>` : ''}
                         <button type="button" onclick="toggleLikeProduct('${escapeHtml(p.id)}', event)" aria-label="Guardar en favoritos" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 border border-cream-300 flex items-center justify-center shadow-xs transition">
                             <i class="${isFav ? 'fa-solid text-wine-600' : 'fa-regular text-charcoal/70'} fa-heart text-xs"></i>
