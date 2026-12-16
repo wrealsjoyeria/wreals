@@ -816,10 +816,10 @@
                         Nombre del Producto
                     </h1>
 
-                    <div class="flex items-baseline gap-3 pt-1">
+                    <div class="flex flex-wrap items-baseline gap-3 pt-1">
                         <span id="pdp-price" class="text-2xl sm:text-3xl font-bold text-gold-700">$0</span>
-                        <span id="pdp-old-price" class="hidden text-sm text-charcoal/45 line-through">$0</span>
-                        <span id="pdp-discount-tag" class="hidden px-2 py-0.5 rounded bg-wine-600 text-white text-[10px] font-bold"></span>
+                        <span id="pdp-old-price" class="hidden text-base sm:text-lg text-charcoal/75 font-semibold line-through decoration-wine-600 decoration-2">$0</span>
+                        <span id="pdp-discount-tag" class="hidden px-2.5 py-0.5 rounded bg-wine-600 text-white text-[11px] font-bold"></span>
                     </div>
                 </div>
 
@@ -2321,13 +2321,23 @@
             if (row) row.scrollBy({ left: dir * 240, behavior: 'smooth' });
         }
 
+        function sortProductsByManualOrder(list) {
+            return [...list].sort((a, b) => {
+                const oa = Number.isFinite(Number(a.order)) ? Number(a.order) : 999999;
+                const ob = Number.isFinite(Number(b.order)) ? Number(b.order) : 999999;
+                if (oa !== ob) return oa - ob;
+                return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+            });
+        }
+
         function getVisibleProducts() {
             const activeNames = new Set(getActiveCategories().map(c => c.name.toLowerCase()));
-            return products.filter(p => {
+            const filtered = products.filter(p => {
                 if (p.status === 'paused') return false;
                 if (p.category && activeNames.size > 0 && !activeNames.has(String(p.category).toLowerCase())) return false;
                 return true;
             });
+            return sortProductsByManualOrder(filtered);
         }
 
         function renderProductCard(p, compact = false) {
@@ -2363,12 +2373,11 @@
                             ${!compact && p.desc ? `<p class="text-[11px] text-charcoal/60 line-clamp-1 mt-1">${escapeHtml(p.desc)}</p>` : ''}
                         </div>
 
-                        <div class="flex items-end justify-between gap-2 pt-1">
+                       <div class="flex items-end justify-between gap-2 pt-1">
                             <div class="min-w-0">
+                                ${hasOldPrice ? `<p class="text-[11px] sm:text-xs text-charcoal/70 font-medium line-through decoration-wine-600/80 decoration-[1.5px]">Antes ${formatCOP(p.oldPrice)}</p>` : ''}
                                 <p class="text-xs sm:text-sm font-bold text-gold-700">${formatCOP(p.price)}</p>
-                                ${hasOldPrice ? `<p class="text-[10px] text-charcoal/45 line-through">${formatCOP(p.oldPrice)}</p>` : ''}
                             </div>
-
                             ${isSoldOut ? `
                                 <span class="text-[10px] font-bold uppercase text-charcoal/50 px-2 py-1">Agotado</span>
                             ` : `
@@ -3732,7 +3741,9 @@
         function handleImageUpload(event, target) {
             const file = event.target.files?.[0];
             if (!file) return;
-            compressImageFile(file, 1000, 0.82).then(dataUrl => {
+            const targetW = target === 'cat' ? 240 : 900;
+            const targetQ = target === 'cat' ? 0.72 : 0.75;
+            compressImageFile(file, targetW, targetQ).then(dataUrl => {
                 if (target === 'banner') {
                     document.getElementById('bn-img-url').value = dataUrl;
                     const prev = document.getElementById('bn-img-preview');
@@ -3918,6 +3929,34 @@
             renderAdminProductsList();
         }
 
+        async function moveProductOrder(id, delta) {
+            const ordered = sortProductsByManualOrder(products);
+            const idx = ordered.findIndex(p => p.id === id);
+            const targetIdx = idx + delta;
+            if (idx < 0 || targetIdx < 0 || targetIdx >= ordered.length) return;
+
+            const temp = ordered[idx];
+            ordered[idx] = ordered[targetIdx];
+            ordered[targetIdx] = temp;
+
+            ordered.forEach((item, i) => { item.order = i + 1; });
+            products = ordered;
+            try { localStorage.setItem('wreals_products_cache', JSON.stringify(products)); } catch (e) {}
+            renderAll();
+            renderAdminProductsList();
+
+            if (!isAdminAuthenticated || !auth.currentUser) return;
+            try {
+                const batch = writeBatch(db);
+                ordered.forEach((item, i) => {
+                    batch.set(doc(db, 'products', item.id), { order: i + 1 }, { merge: true });
+                });
+                await batch.commit();
+                showToast('Orden actualizado en Firebase');
+            } catch (err) {
+                showToast('Error al guardar orden: ' + (err.code || err.message));
+            }
+        }
         async function toggleProductVisibility(id) {
             const p = products.find(x => x.id === id);
             if (!p) return;
@@ -4092,7 +4131,7 @@
                 }).join('');
             }
 
-            const filtered = products.filter(p => {
+            const filtered = sortProductsByManualOrder(products).filter(p => {
                 if (adminProdCategoryFilter === 'Ocultos') {
                     if (p.status !== 'paused') return false;
                 } else if (adminProdCategoryFilter !== 'Todas') {
@@ -4193,10 +4232,12 @@
                             <p class="text-[11px] text-charcoal/60"><span class="font-semibold ${isVisible ? 'text-emerald-700' : 'text-amber-700'}">${isVisible ? 'Activa en tienda' : 'Desactivada'}</span>${c.hasSizes ? ' • Usa tallas' : ''}</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="toggleCategoryVisibility('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 rounded-lg border font-semibold ${isVisible ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100' : 'bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100'}">${isVisible ? 'Desactivar' : 'Activar'}</button>
-                        <button type="button" onclick="startEditCategory('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-cream-300 font-semibold">Editar</button>
-                        <button type="button" onclick="deleteCategoryById('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 font-semibold">Borrar</button>
+                   <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="moveProductOrder('${escapeHtml(p.id)}', -1)" title="Subir posición" class="px-2 py-1.5 rounded-lg bg-white border border-cream-300 font-bold text-charcoal hover:border-gold-500">↑</button>
+                        <button type="button" onclick="moveProductOrder('${escapeHtml(p.id)}', 1)" title="Bajar posición" class="px-2 py-1.5 rounded-lg bg-white border border-cream-300 font-bold text-charcoal hover:border-gold-500">↓</button>
+                        <button type="button" onclick="toggleProductVisibility('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg border font-semibold ${isPaused ? 'bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100' : 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100'}">${isPaused ? 'Mostrar' : 'Ocultar'}</button>
+                        <button type="button" onclick="startEditProduct('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-cream-300 font-semibold text-charcoal hover:border-gold-500">Editar</button>
+                        <button type="button" onclick="deleteProductById('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 font-semibold hover:bg-red-100">Borrar</button>
                     </div>
                 </div>
             `;
@@ -4325,7 +4366,7 @@
             syncUrlPreview, clearBannerImgInput, clearSneakerCustomImg, saveBannerForm,
             startEditBanner, cancelBannerEdit, deleteBannerById, saveCategoryForm,
             startEditCategory, cancelCategoryEdit, toggleCategoryVisibility, deleteCategoryById,
-            setAdminProdCategoryFilter, setAdminProdSearch, toggleProductVisibility, saveAdvisorForm,
+            setAdminProdCategoryFilter, setAdminProdSearch, moveProductOrder, toggleProductVisibility, saveAdvisorForm,
             startEditAdvisor, cancelAdvisorEdit, deleteAdvisorById, saveSocialsAndCreator,
             saveStoreSettings, exportFlatFileJSON, exportFlatFileCSV, importFlatFile
         });
