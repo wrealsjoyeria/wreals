@@ -1627,27 +1627,8 @@
 
 <!-- ====== PEGA LA PARTE 2 JUSTO DEBAJO DE ESTA LÍNEA ====== -->
 <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getFirestore,
-            initializeFirestore,
-            persistentLocalCache,
-            persistentMultipleTabManager,
-            collection,
-            query, where, limit, getDocsFromServer,
-            doc,
-            setDoc,
-            deleteDoc,
-            onSnapshot,
-            writeBatch
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import {
-            getAuth,
-            signInWithEmailAndPassword,
-            signOut,
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
+        let db, auth, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, signInWithEmailAndPassword, signOut;
+        let firebaseConnecting = false;
         const firebaseConfig = {
             apiKey: "AIzaSyBZyACcc9mTBD2hQJTvxHqr5A2gDVWQ8Nk",
             authDomain: "wreals-joyeria.firebaseapp.com",
@@ -1657,17 +1638,28 @@
             appId: "1:1060291393266:web:5b618848e5f87217d4826b"
         };
 
-        const app = initializeApp(firebaseConfig);
-        let db;
-        try {
-            db = initializeFirestore(app, {
-                localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})
-            });
-        } catch (err) {
-            console.warn('Caché persistente no disponible:', err);
-            db = getFirestore(app);
+        async function connectFirebase() {
+            if (firebaseConnecting || auth) return;
+            firebaseConnecting = true;
+            try {
+                const [appSdk, fs, au] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'),
+                    import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')
+                ]);
+                const app = appSdk.initializeApp(firebaseConfig);
+                try { db = fs.initializeFirestore(app, {localCache: fs.persistentLocalCache({tabManager: fs.persistentMultipleTabManager()})}); }
+                catch (_) { db = fs.getFirestore(app); }
+                ({collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch} = fs);
+                ({signInWithEmailAndPassword, signOut} = au);
+                auth = au.getAuth(app);
+                au.onAuthStateChanged(auth, user => { isAdminAuthenticated = Boolean(user); syncAdminAuthUI(); });
+                initRealtimeListeners();
+            } catch (err) {
+                console.warn('Conexión Firebase:', err);
+                setTimeout(connectFirebase, 5000);
+            } finally { firebaseConnecting = false; }
         }
-        const auth = getAuth(app);
 
         const STORAGE_KEYS = {
             cart: 'wreals_cart_v4',
@@ -3368,10 +3360,10 @@
             const loginBox = document.getElementById('admin-login-box');
             const contentBox = document.getElementById('admin-content-box');
             const emailEl = document.getElementById('admin-active-email');
-            if (isAdminAuthenticated && auth.currentUser && productsConfirmed && settingsConfirmed) {
+            if (isAdminAuthenticated && auth?.currentUser && productsConfirmed && settingsConfirmed) {
                 loginBox?.classList.add('hidden');
                 contentBox?.classList.remove('hidden');
-                if (emailEl) emailEl.textContent = auth.currentUser.email || 'Administrador';
+                if (emailEl) emailEl.textContent = auth?.currentUser.email || 'Administrador';
                 hydrateAdminFormInputs();
                 renderAdminLists();
             } else {
@@ -3381,6 +3373,7 @@
         }
 
         async function verifyAdmin() {
+            if (!auth) { showToast("Conectando con Firebase. Intenta en un momento."); return; }
             const email = document.getElementById('admin-email-input')?.value.trim();
             const pass = document.getElementById('admin-pass-input')?.value;
             if (!email || !pass) {
@@ -3402,10 +3395,7 @@
             } catch (_) {}
         }
 
-        onAuthStateChanged(auth, (user) => {
-            isAdminAuthenticated = Boolean(user);
-            syncAdminAuthUI();
-        });
+
 
         function switchAdminTab(tab) {
             activeAdminTab = tab;
@@ -3738,6 +3728,8 @@
         }
 
         async function resetDemoData() {
+            if (!isAdminAuthenticated || !productsConfirmed || !settingsConfirmed) return;
+            if (!confirm("Esta acción agrega productos de demostración que no pertenecen a tu inventario real. ¿Continuar?")) return;
             if (!confirm('¿Restaurar los productos base de ejemplo? Esto no borra otros documentos distintos.')) return;
             try {
                 const batch = writeBatch(db);
@@ -3757,7 +3749,7 @@
             settings = { ...DEFAULT_SETTINGS, ...nextSettings };
             try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
             renderAll();
-            if (!isAdminAuthenticated || !auth.currentUser) {
+            if (!isAdminAuthenticated || !auth?.currentUser) {
                 showToast('Inicia sesión en el panel admin para sincronizar en Firebase');
                 return;
             }
@@ -3984,7 +3976,7 @@
             renderAll();
             renderAdminProductsList();
 
-            if (!isAdminAuthenticated || !auth.currentUser) return;
+            if (!isAdminAuthenticated || !auth?.currentUser) return;
             try {
                 const batch = writeBatch(db);
                 ordered.forEach((item, i) => {
@@ -4004,7 +3996,7 @@
             products = products.map(x => x.id === id ? updated : x);
             renderAll();
             renderAdminProductsList();
-            if (!isAdminAuthenticated || !auth.currentUser) {
+            if (!isAdminAuthenticated || !auth?.currentUser) {
                 showToast('Inicia sesión en el panel admin para sincronizar en Firebase');
                 return;
             }
@@ -4336,7 +4328,7 @@
             try {
                 const text = await file.text();
                 const parsed = JSON.parse(text);
-                if (Array.isArray(parsed.products) && isAdminAuthenticated && auth.currentUser) {
+                if (Array.isArray(parsed.products) && isAdminAuthenticated && auth?.currentUser) {
                     const batch = writeBatch(db);
                     parsed.products.forEach(p => {
                         if (p && p.id) batch.set(doc(db, 'products', String(p.id)), p, { merge: true });
@@ -4455,7 +4447,8 @@
         renderAll();
         // La tienda queda disponible sin esperar a toda la colección.
         dismissWrealsLoaderNow();
-        initRealtimeListeners();
+        // Permitir que el navegador pinte el catálogo antes de iniciar Firebase.
+        requestAnimationFrame(() => setTimeout(connectFirebase, 0));
         if (new URLSearchParams(window.location.search).get("admin") === "1") {
             openAdminModal();
         }
