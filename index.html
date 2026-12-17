@@ -4354,20 +4354,6 @@
             });
         }
 
-            onSnapshot(collection(db, 'products'), (snapshot) => {
-                if (!snapshot.empty) {
-                    const loaded = [];
-                    snapshot.forEach(d => loaded.push({ id: d.id, ...d.data() }));
-                    products = loaded;
-                    try { localStorage.setItem('wreals_products_cache', JSON.stringify(products)); } catch (e) {}
-                }
-                renderAll();
-            }, (err) => {
-                console.warn('Firestore products:', err);
-                renderAll();
-            });
-        }
-
         /* Exponer funciones necesarias en window para atributos onclick */
         Object.assign(window, {
             navigateToHome, openPrimaryCatalog, openCategoryView, handleSmartBack,
