@@ -4315,20 +4315,44 @@
             }
         }
 
-       /* Suscripción en Tiempo Real a Firestore */
+     let __wrealsRenderRaf = null;
+        function scheduleRender() {
+            if (__wrealsRenderRaf) return;
+            __wrealsRenderRaf = requestAnimationFrame(() => {
+                __wrealsRenderRaf = null;
+                if (typeof renderAll === 'function') renderAll();
+                if (typeof hideWrealsLoader === 'function') hideWrealsLoader();
+            });
+        }
+
+        /* Suscripción en Tiempo Real a Firestore */
         function initRealtimeListeners() {
             onSnapshot(doc(db, 'settings', 'store'), (snap) => {
                 if (snap.exists()) {
                     settings = { ...DEFAULT_SETTINGS, ...snap.data() };
                     try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
                 }
-                renderAll();
-                hideWrealsLoader();
+                scheduleRender();
             }, (err) => {
                 console.warn('Firestore settings:', err);
-                renderAll();
-                hideWrealsLoader();
+                scheduleRender();
             });
+
+            onSnapshot(collection(db, 'products'), (snap) => {
+                const docs = [];
+                snap.forEach((d) => {
+                    docs.push({ id: d.id, ...d.data() });
+                });
+                products = docs;
+                try {
+                    localStorage.setItem('wreals_products_cache', JSON.stringify(products));
+                } catch (e) {}
+                scheduleRender();
+            }, (err) => {
+                console.warn('Firestore products:', err);
+                scheduleRender();
+            });
+        }
 
             onSnapshot(collection(db, 'products'), (snapshot) => {
                 if (!snapshot.empty) {
