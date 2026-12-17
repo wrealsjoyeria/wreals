@@ -1872,6 +1872,26 @@
 
         function loadLocalState() {
             try {
+                const rawSettings = localStorage.getItem('wreals_settings_cache');
+                if (rawSettings) {
+                    const parsedSettings = JSON.parse(rawSettings);
+                    if (parsedSettings && typeof parsedSettings === 'object') {
+                        settings = { ...DEFAULT_SETTINGS, ...parsedSettings };
+                    }
+                }
+            } catch (_) {}
+
+            try {
+                const rawProducts = localStorage.getItem('wreals_products_cache');
+                if (rawProducts) {
+                    const parsedProducts = JSON.parse(rawProducts);
+                    if (Array.isArray(parsedProducts) && parsedProducts.length > 0) {
+                        products = parsedProducts;
+                    }
+                }
+            } catch (_) {}
+
+            try {
                 const rawCart = localStorage.getItem(STORAGE_KEYS.cart);
                 if (rawCart) cart = JSON.parse(rawCart) || [];
             } catch (_) { cart = []; }
