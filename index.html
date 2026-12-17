@@ -4442,23 +4442,8 @@
             setAdminProdCategoryFilter, setAdminProdSearch, moveProductOrder, toggleProductVisibility, saveAdvisorForm,
             startEditAdvisor, cancelAdvisorEdit, deleteAdvisorById, saveSocialsAndCreator,
             saveStoreSettings, exportFlatFileJSON, exportFlatFileCSV, importFlatFile
-        });
+      });
         let __wrealsLoaderDismissed = false;
-        function dismissWrealsLoaderNow() {
-            if (__wrealsLoaderDismissed) return;
-            __wrealsLoaderDismissed = true;
-            try {
-                if (typeof hideWrealsLoader === 'function') hideWrealsLoader();
-            } catch (_) {}
-            const loader = document.getElementById('wreals-loader');
-            if (loader) {
-                loader.style.opacity = '0';
-                loader.style.pointerEvents = 'none';
-                setTimeout(() => { loader.style.display = 'none'; }, 200);
-            }
-        }
-
-       let __wrealsLoaderDismissed = false;
         function dismissWrealsLoaderNow() {
             if (__wrealsLoaderDismissed) return;
             __wrealsLoaderDismissed = true;
@@ -4480,7 +4465,5 @@
         setTimeout(dismissWrealsLoaderNow, 5000);
         initRealtimeListeners();
     </script>
-</body>
-</html>
 </body>
 </html>
