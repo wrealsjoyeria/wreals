@@ -221,9 +221,6 @@
                         <span id="favorites-count" class="hidden absolute -top-0.5 -right-0.5 bg-wine-600 text-white text-[9px] font-bold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center shadow-xs">0</span>
                     </button>
 
-                    <button type="button" onclick="openAdminModal()" title="Panel Administrador" class="p-2 text-charcoal/60 hover:text-gold-700 transition">
-                        <i class="fa-solid fa-gear text-sm sm:text-base"></i>
-                    </button>
 
                     <button type="button" onclick="toggleCart(true)" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-cream-300 bg-cream-100 hover:border-gold-500 text-charcoal text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition">
                         <i class="fa-solid fa-bag-shopping text-wine-600"></i>
@@ -286,9 +283,7 @@
                     <a href="#asesores-contacto" onclick="toggleMobileMenu(false); navigateToHome('asesores-contacto'); return false;" class="py-1 hover:text-wine-600">Contacto y Redes</a>
                 </nav>
             </div>
-            <button type="button" onclick="toggleMobileMenu(false); openAdminModal();" class="mt-6 w-full py-3 rounded-full border border-cream-300 text-[11px] uppercase tracking-widest font-semibold text-charcoal/80">
-                <i class="fa-solid fa-gear mr-1.5 text-gold-700"></i> Panel Administrador
-            </button>
+
         </div>
     </div>
 
@@ -1639,6 +1634,9 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getFirestore,
+            initializeFirestore,
+            persistentLocalCache,
+            persistentMultipleTabManager,
             collection,
             doc,
             setDoc,
@@ -1663,7 +1661,15 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, {
+                localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})
+            });
+        } catch (err) {
+            console.warn('Caché persistente no disponible:', err);
+            db = getFirestore(app);
+        }
         const auth = getAuth(app);
 
         const STORAGE_KEYS = {
@@ -1772,23 +1778,19 @@
 
         const SNEAKER_SIZES = ['35', '36', '37', '38', '39', '40', '41', '42', '43'];
 
-        let products = (() => {
-    try {
-      const cached = localStorage.getItem('wreals_products_cache');
-      const parsed = cached ? JSON.parse(cached) : null;
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    } catch (_) {}
-    return typeof DEFAULT_PRODUCTS !== 'undefined' && Array.isArray(DEFAULT_PRODUCTS) ? [...DEFAULT_PRODUCTS] : [];
-  })();
-        let settings = (() => {
-            const base = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+        function readLegacyCache(key, valid) {
             try {
-                const raw = localStorage.getItem('wreals_settings_cache');
-                return raw ? { ...base, ...JSON.parse(raw) } : base;
-            } catch (e) {
-                return base;
-            }
-        })();
+                const raw = localStorage.getItem(key);
+                const value = raw === null ? null : JSON.parse(raw);
+                return valid(value) ? value : null;
+            } catch (_) { return null; }
+        }
+        const legacyProducts = readLegacyCache('wreals_products_cache', Array.isArray);
+        const legacySettings = readLegacyCache('wreals_settings_cache', v => v && typeof v === 'object' && !Array.isArray(v));
+        let products = legacyProducts || [];
+        let settings = { ...DEFAULT_SETTINGS, ...(legacySettings || {}) };
+        let productsConfirmed = false;
+        let settingsConfirmed = false;
         let cart = [];
         let favorites = [];
         let selectedComboIds = [];
@@ -1871,36 +1873,6 @@
         }
 
         function loadLocalState() {
-            try {
-                const rawSettings = localStorage.getItem('wreals_settings_cache');
-                if (rawSettings) {
-                    const parsedSettings = JSON.parse(rawSettings);
-                    if (parsedSettings && typeof parsedSettings === 'object') {
-                        settings = { ...DEFAULT_SETTINGS, ...parsedSettings };
-                    }
-                }
-            } catch (_) {}
-
-            try {
-                const rawProducts = localStorage.getItem('wreals_products_cache');
-                if (rawProducts) {
-                    const parsedProducts = JSON.parse(rawProducts);
-                    if (Array.isArray(parsedProducts) && parsedProducts.length > 0) {
-                        products = parsedProducts;
-                    }
-                }
-            } catch (_) {}
-
-            try {
-                const rawProducts = localStorage.getItem('wreals_products_cache');
-                if (rawProducts) {
-                    const parsedProducts = JSON.parse(rawProducts);
-                    if (Array.isArray(parsedProducts) && parsedProducts.length > 0) {
-                        products = parsedProducts;
-                    }
-                }
-            } catch (_) {}
-
             try {
                 const rawCart = localStorage.getItem(STORAGE_KEYS.cart);
                 if (rawCart) cart = JSON.parse(rawCart) || [];
@@ -2454,7 +2426,7 @@
 
             grid.innerHTML = prioritized.length
                 ? prioritized.map(p => renderProductCard(p, true)).join('')
-                : '<p class="col-span-full text-center text-xs text-charcoal/60 py-8">Pronto agregaremos nuevas piezas.</p>';
+                : `<p class="col-span-full text-center text-xs text-charcoal/60 py-8">${productsConfirmed ? 'Pronto agregaremos nuevas piezas.' : 'Consultando catálogo…'}</p>`;
         }
 
         function quickAddCardProduct(prodId, size, event) {
@@ -3549,7 +3521,7 @@
         }
 
         // Esperar a que Firebase entregue tus datos reales (máximo 4.5 segundos si el internet está lento)
-        setTimeout(hideWrealsLoader, 4000);
+        // El inicio ya no depende de un temporizador de cuatro segundos.
 
         function compressImageFile(file, maxW = 900, quality = 0.72) {
             return new Promise((resolve) => {
@@ -3777,6 +3749,7 @@
 
        /* Ajustes Generales en Firestore (settings/store) + Caché Instantánea */
         async function persistSettings(nextSettings) {
+            if (!settingsConfirmed) { showToast('Espera a que se sincronicen los ajustes de la tienda'); return; }
             settings = { ...DEFAULT_SETTINGS, ...nextSettings };
             try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
             renderAll();
@@ -4326,6 +4299,7 @@
 
         /* Exportar / Importar Respaldo */
         function exportFlatFileJSON() {
+            if (!productsConfirmed || !settingsConfirmed) { showToast('Espera a que Firebase confirme los datos antes de exportar'); return; }
             const payload = {
                 exportedAt: new Date().toISOString(),
                 settings,
@@ -4382,16 +4356,18 @@
             __wrealsRenderRaf = requestAnimationFrame(() => {
                 __wrealsRenderRaf = null;
                 if (typeof renderAll === 'function') renderAll();
-                if (typeof hideWrealsLoader === 'function') hideWrealsLoader();
             });
         }
 
         /* Suscripción en Tiempo Real a Firestore */
         function initRealtimeListeners() {
-            onSnapshot(doc(db, 'settings', 'store'), (snap) => {
+            onSnapshot(doc(db, 'settings', 'store'), { includeMetadataChanges: true }, (snap) => {
+                if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) settingsConfirmed = true;
                 if (snap.exists()) {
                     settings = { ...DEFAULT_SETTINGS, ...snap.data() };
-                    try { localStorage.setItem('wreals_settings_cache', JSON.stringify(settings)); } catch (e) {}
+                    if (settingsConfirmed && !snap.metadata.fromCache) {
+                        try { localStorage.removeItem('wreals_settings_cache'); } catch (_) {}
+                    }
                 }
                 scheduleRender();
             }, (err) => {
@@ -4399,16 +4375,15 @@
                 scheduleRender();
             });
 
-           onSnapshot(collection(db, 'products'), (snap) => {
-                const docs = [];
-                snap.forEach((d) => {
-                    docs.push({ id: d.id, ...d.data() });
-                });
-                products = docs;
-                try {
-                    localStorage.setItem('wreals_products_cache', JSON.stringify(products));
-                } catch (e) {}
-                if (typeof renderAll === 'function') renderAll();
+            onSnapshot(collection(db, 'products'), { includeMetadataChanges: true }, (snap) => {
+                // Una caché vacía inicial no equivale a un catálogo vacío en el servidor.
+                if (snap.metadata.fromCache && snap.empty && !productsConfirmed && products.length) return;
+                if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) productsConfirmed = true;
+                products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (productsConfirmed && !snap.metadata.fromCache) {
+                    try { localStorage.removeItem('wreals_products_cache'); } catch (_) {}
+                }
+                scheduleRender();
                 dismissWrealsLoaderNow();
             }, (err) => {
                 console.warn('Firestore products:', err);
@@ -4462,8 +4437,15 @@
         setupGalleryTouchSwipe();
         pushNavState({ view: 'home', sectionId: null });
         renderAll();
-        setTimeout(dismissWrealsLoaderNow, 5000);
+        // La tienda queda disponible sin esperar a toda la colección.
+        dismissWrealsLoaderNow();
         initRealtimeListeners();
+        if (new URLSearchParams(window.location.search).get("admin") === "1") {
+            openAdminModal();
+        }
     </script>
 </body>
 </html>
+
+
+
