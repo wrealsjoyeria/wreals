@@ -874,7 +874,7 @@
                     </div>
 
                     <details class="bg-white border border-cream-300 rounded-xl p-3.5 text-xs" open>
-                        <summary class="font-bold uppercase tracking-wider text-charcoal cursor-pointer flex justify-between items-center">
+                        <summary id="pdp-accordion-specs-title" class="font-bold uppercase tracking-wider text-charcoal cursor-pointer flex justify-between items-center">
                             <span>Características y Cuidados</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-charcoal/50"></i>
                         </summary>
@@ -1892,6 +1892,16 @@
             } catch (_) {}
 
             try {
+                const rawProducts = localStorage.getItem('wreals_products_cache');
+                if (rawProducts) {
+                    const parsedProducts = JSON.parse(rawProducts);
+                    if (Array.isArray(parsedProducts) && parsedProducts.length > 0) {
+                        products = parsedProducts;
+                    }
+                }
+            } catch (_) {}
+
+            try {
                 const rawCart = localStorage.getItem(STORAGE_KEYS.cart);
                 if (rawCart) cart = JSON.parse(rawCart) || [];
             } catch (_) { cart = []; }
@@ -2361,9 +2371,27 @@
             return sortProductsByManualOrder(filtered);
         }
 
+        function getCategoryFallbackImage(categoryName, excludeId = null) {
+            const cleanCat = String(categoryName || '').trim().toLowerCase();
+            if (cleanCat && Array.isArray(products)) {
+                const matchProd = products.find(item =>
+                    item.id !== excludeId &&
+                    item.status !== 'paused' &&
+                    String(item.category || '').trim().toLowerCase() === cleanCat &&
+                    getProductImages(item)[0]
+                );
+                if (matchProd) return getProductImages(matchProd)[0];
+            }
+            const catObj = (typeof getActiveCategories === 'function' ? getActiveCategories() : [])
+                .find(c => String(c.name || '').trim().toLowerCase() === cleanCat);
+            if (catObj?.img) return catObj.img;
+            return settings.heroImg || '';
+        }
+
         function renderProductCard(p, compact = false) {
             const imgs = getProductImages(p);
             const mainImg = imgs[0];
+            const fallbackImg = getCategoryFallbackImage(p.category, p.id);
             const isSoldOut = p.status === 'soldout';
             const isFav = favorites.some(f => f.id === p.id);
             const hasOldPrice = Number(p.oldPrice) > Number(p.price);
@@ -2379,8 +2407,8 @@
 
             return `
                 <article onclick="openProductDetail('${escapeHtml(p.id)}')" class="group bg-white rounded-2xl border border-cream-200 hover:border-gold-400 transition overflow-hidden flex flex-col justify-between cursor-pointer card-editorial min-w-0">
-                    <div class="relative aspect-square bg-cream-100 overflow-hidden">
-                        <img src="${escapeHtml(mainImg)}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                   <div class="relative aspect-square bg-cream-100 overflow-hidden">
+                        <img src="${escapeHtml(mainImg)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" ${fallbackImg && fallbackImg !== mainImg ? `onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';"` : ''} class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         ${badgeText ? `<span class="absolute top-2.5 left-2.5 ${isSoldOut ? 'bg-charcoal/85' : 'bg-wine-600'} text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">${escapeHtml(badgeText)}</span>` : ''}
                         <button type="button" onclick="toggleLikeProduct('${escapeHtml(p.id)}', event)" aria-label="Guardar en favoritos" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 border border-cream-300 flex items-center justify-center shadow-xs transition">
                             <i class="${isFav ? 'fa-solid text-wine-600' : 'fa-regular text-charcoal/70'} fa-heart text-xs"></i>
@@ -2657,11 +2685,24 @@
             prevBtn?.classList.toggle('hidden', imgs.length <= 1);
             nextBtn?.classList.toggle('hidden', imgs.length <= 1);
 
+            const specsTitleEl = document.querySelector('#pdp-accordion-specs-title span');
+            const specsEl = document.getElementById('pdp-accordion-specs');
+            const isSneaker = typeof isSneakerCategory === 'function' && isSneakerCategory(prod.category);
+
+            if (specsTitleEl) {
+                specsTitleEl.textContent = isSneaker ? 'Características de Tenis y Cuidados' : 'Características y Cuidados';
+            }
+            if (specsEl) {
+                specsEl.textContent = isSneaker
+                    ? 'Diseño urbano, suela con buen agarre y capellada pensada para el uso diario. Límpialos con cepillo de cerdas suaves o paño ligeramente húmedo, no los metas a lavadora ni los seques al sol directo y guárdalos en un lugar ventilado.'
+                    : 'Acabado de alta calidad W Reals Joyería. Evita el contacto directo con perfumes, cremas o agua de mar para conservar su brillo impecable por mucho más tiempo.';
+            }
+
             const thumbsRow = document.getElementById('pdp-thumbs-row');
             if (imgs.length > 1) {
                 thumbsRow.innerHTML = imgs.map((src, idx) => `
                     <button type="button" onclick="setGalleryIndex(${idx})" class="w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition ${idx === currentGalleryIndex ? 'border-wine-600' : 'border-cream-300 opacity-75 hover:opacity-100'}">
-                        <img src="${escapeHtml(src)}" alt="${escapeHtml(prod.name)} ${idx + 1}" class="w-full h-full object-cover">
+                        <img src="${escapeHtml(src)}" alt="${escapeHtml(prod.name)} ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover">
                     </button>
                 `).join('');
             } else {
@@ -4417,6 +4458,21 @@
             }
         }
 
+       let __wrealsLoaderDismissed = false;
+        function dismissWrealsLoaderNow() {
+            if (__wrealsLoaderDismissed) return;
+            __wrealsLoaderDismissed = true;
+            try {
+                if (typeof hideWrealsLoader === 'function') hideWrealsLoader();
+            } catch (_) {}
+            const loader = document.getElementById('wreals-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                loader.style.pointerEvents = 'none';
+                setTimeout(() => { loader.style.display = 'none'; }, 200);
+            }
+        }
+
         loadLocalState();
         setupGalleryTouchSwipe();
         pushNavState({ view: 'home', sectionId: null });
@@ -4424,5 +4480,7 @@
         setTimeout(dismissWrealsLoaderNow, 5000);
         initRealtimeListeners();
     </script>
+</body>
+</html>
 </body>
 </html>
