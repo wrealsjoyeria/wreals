@@ -4358,7 +4358,7 @@
                 scheduleRender();
             });
 
-            onSnapshot(collection(db, 'products'), (snap) => {
+           onSnapshot(collection(db, 'products'), (snap) => {
                 const docs = [];
                 snap.forEach((d) => {
                     docs.push({ id: d.id, ...d.data() });
@@ -4367,13 +4367,14 @@
                 try {
                     localStorage.setItem('wreals_products_cache', JSON.stringify(products));
                 } catch (e) {}
-                scheduleRender();
+                if (typeof renderAll === 'function') renderAll();
+                dismissWrealsLoaderNow();
             }, (err) => {
                 console.warn('Firestore products:', err);
                 scheduleRender();
+                dismissWrealsLoaderNow();
             });
         }
-
         /* Exponer funciones necesarias en window para atributos onclick */
         Object.assign(window, {
             navigateToHome, openPrimaryCatalog, openCategoryView, handleSmartBack,
@@ -4401,21 +4402,26 @@
             startEditAdvisor, cancelAdvisorEdit, deleteAdvisorById, saveSocialsAndCreator,
             saveStoreSettings, exportFlatFileJSON, exportFlatFileCSV, importFlatFile
         });
-        loadLocalState();
-        setupGalleryTouchSwipe();
-        pushNavState({ view: 'home', sectionId: null });
-        renderAll();
-        if (typeof hideWrealsLoader === 'function') {
-            setTimeout(() => hideWrealsLoader(), 400);
-        }
-        setTimeout(() => {
+        let __wrealsLoaderDismissed = false;
+        function dismissWrealsLoaderNow() {
+            if (__wrealsLoaderDismissed) return;
+            __wrealsLoaderDismissed = true;
+            try {
+                if (typeof hideWrealsLoader === 'function') hideWrealsLoader();
+            } catch (_) {}
             const loader = document.getElementById('wreals-loader');
             if (loader) {
                 loader.style.opacity = '0';
                 loader.style.pointerEvents = 'none';
                 setTimeout(() => { loader.style.display = 'none'; }, 200);
             }
-        }, 800);
+        }
+
+        loadLocalState();
+        setupGalleryTouchSwipe();
+        pushNavState({ view: 'home', sectionId: null });
+        renderAll();
+        setTimeout(dismissWrealsLoaderNow, 5000);
         initRealtimeListeners();
     </script>
 </body>
