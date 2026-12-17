@@ -174,11 +174,7 @@
   @keyframes wrealsSpin { to { transform: rotate(360deg); } }
 </style>
 <script>
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted) {
-      window.location.reload();
-    }
-  });
+  setTimeout(() => { const el = document.getElementById('wreals-loader'); if (el) { el.style.pointerEvents = 'none'; el.style.opacity = '0'; setTimeout(() => el.remove(), 200); } }, 300);
 </script>
 
     <!-- Encabezado Principal -->
@@ -1638,6 +1634,7 @@
             persistentLocalCache,
             persistentMultipleTabManager,
             collection,
+            query, where, limit, getDocsFromServer,
             doc,
             setDoc,
             deleteDoc,
@@ -1790,6 +1787,7 @@
         let products = legacyProducts || [];
         let settings = { ...DEFAULT_SETTINGS, ...(legacySettings || {}) };
         let productsConfirmed = false;
+        let initialPreview = false;
         let settingsConfirmed = false;
         let cart = [];
         let favorites = [];
@@ -2416,16 +2414,17 @@
             const grid = document.getElementById('home-featured-grid');
             const countEl = document.getElementById('home-total-products-count');
             const visible = getVisibleProducts();
-            if (countEl) countEl.textContent = visible.length;
+            if (countEl) countEl.textContent = productsConfirmed ? visible.length : (visible.length ? `${visible.length}+` : '…');
             if (!grid) return;
 
             const prioritized = [
                 ...visible.filter(p => p.bestseller),
                 ...visible.filter(p => !p.bestseller)
-            ].slice(0, 4);
+            ];
+            const featured = initialPreview ? getActiveCategories().flatMap(c => prioritized.filter(p => p.category === c.name).slice(0, 4)) : prioritized.slice(0, 4);
 
-            grid.innerHTML = prioritized.length
-                ? prioritized.map(p => renderProductCard(p, true)).join('')
+            grid.innerHTML = featured.length
+                ? featured.map(p => renderProductCard(p, true)).join('')
                 : `<p class="col-span-full text-center text-xs text-charcoal/60 py-8">${productsConfirmed ? 'Pronto agregaremos nuevas piezas.' : 'Consultando catálogo…'}</p>`;
         }
 
@@ -2576,7 +2575,7 @@
             if (currentSort === 'price-asc') list.sort((a, b) => Number(a.price) - Number(b.price));
             else if (currentSort === 'price-desc') list.sort((a, b) => Number(b.price) - Number(a.price));
 
-            document.getElementById('cat-view-count').textContent = `${list.length} ${list.length === 1 ? 'referencia disponible' : 'referencias disponibles'}`;
+            document.getElementById('cat-view-count').textContent = productsConfirmed ? `${list.length} ${list.length === 1 ? 'referencia disponible' : 'referencias disponibles'}` : 'Cargando referencias…';
 
             const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
             if (currentPage > totalPages) currentPage = totalPages;
@@ -2586,7 +2585,7 @@
             const grid = document.getElementById('products-grid');
             grid.innerHTML = pageItems.length
                 ? pageItems.map(p => renderProductCard(p, false)).join('')
-                : '<div class="col-span-full bg-cream-100 border border-cream-200 rounded-2xl p-10 text-center text-xs text-charcoal/65">No encontramos productos con ese filtro en esta colección.</div>';
+                : `<div class="col-span-full bg-cream-100 border border-cream-200 rounded-2xl p-10 text-center text-xs text-charcoal/65">${productsConfirmed ? 'No encontramos productos con ese filtro en esta colección.' : 'Cargando productos…'}</div>`;
 
             const pagEl = document.getElementById('pagination-controls');
             if (!pagEl) return;
@@ -4375,9 +4374,18 @@
                 scheduleRender();
             });
 
-            onSnapshot(collection(db, 'products'), { includeMetadataChanges: true }, (snap) => {
+            let fullStarted = false;
+            let fullReceived = false;
+            const preview = new Map();
+            const adminVisit = new URLSearchParams(location.search).get('admin') === '1';
+            function startFull() {
+                if (fullStarted) return;
+                fullStarted = true;
+                onSnapshot(collection(db, 'products'), { includeMetadataChanges: true }, (snap) => {
                 // Una caché vacía inicial no equivale a un catálogo vacío en el servidor.
-                if (snap.metadata.fromCache && snap.empty && !productsConfirmed && products.length) return;
+                if (snap.metadata.fromCache && !productsConfirmed && (initialPreview || (snap.empty && products.length))) return;
+                fullReceived = true;
+                initialPreview = false;
                 if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) productsConfirmed = true;
                 products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                 if (productsConfirmed && !snap.metadata.fromCache) {
@@ -4390,6 +4398,34 @@
                 scheduleRender();
                 dismissWrealsLoaderNow();
             });
+            }
+            if (adminVisit || products.length) { startFull(); return; }
+            // Wait briefly for the actual category settings, never indefinitely.
+            const deadline = performance.now() + 450;
+            function startPreview() {
+                if (fullStarted) return;
+                if (!settingsConfirmed && performance.now() < deadline) {
+                    setTimeout(startPreview, 40); return;
+                }
+                if (!settingsConfirmed) { startFull(); return; }
+                const cats = getActiveCategories().slice(0, 12);
+                if (!cats.length) { startFull(); return; }
+                const tasks = cats.map(async c => {
+                    try {
+                        const snap = await getDocsFromServer(query(collection(db, 'products'), where('category', '==', c.name), limit(4)));
+                        if (fullReceived) return;
+                        snap.docs.forEach(d => preview.set(d.id, {id: d.id, ...d.data()}));
+                        if (preview.size) {
+                            initialPreview = true;
+                            products = [...preview.values()];
+                            scheduleRender();
+                        }
+                    } catch (err) { console.warn('Vista inicial:', err); }
+                });
+                Promise.allSettled(tasks).then(startFull);
+                setTimeout(startFull, 650);
+            }
+            startPreview();
         }
         /* Exponer funciones necesarias en window para atributos onclick */
         Object.assign(window, {
@@ -4446,6 +4482,3 @@
     </script>
 </body>
 </html>
-
-
-
